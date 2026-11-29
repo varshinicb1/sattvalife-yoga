@@ -53,6 +53,14 @@ jobs:
       - name: Build
         run: npm run build
 
+      # Booking and payment flow (Stripe and the CMS are stubbed). A failure
+      # here stops the deploy, so a broken "Book" button never goes live.
+      - name: Install Playwright browser
+        run: npx playwright install --with-deps chromium
+
+      - name: Smoke-test booking flow
+        run: npx playwright test
+
       - name: Stop if no deploy credentials
         if: env.HAS_SERVICE_ACCOUNT != 'true' && env.HAS_FIREBASE_TOKEN != 'true'
         run: |

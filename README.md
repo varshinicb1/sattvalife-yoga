@@ -30,17 +30,18 @@ No environment variables are required. Optional ones are listed in [.env.example
 | `npm run lint` | ESLint (must be clean) |
 | `npm run build` | `tsc -b` type-check, then Vite build into `dist/` |
 | `npm run check` | `lint` then `build`. This is the project's test gate. |
+| `npm run test:e2e` | Build, then Playwright smoke tests of the booking and Stripe payment flow (phone + desktop). Runs in CI before every deploy. |
 | `npm run preview` | Serve `dist/` as production would |
 | `npm run deploy` | Manual build + Firebase deploy from your machine (needs `firebase login`). Normally CI does this. |
 
-There is no unit test suite yet. `npm run check` plus a click-through of the pages in `npm run preview` is the current verification.
+Automated tests cover the booking and payment flow only (`e2e/`, Stripe stubbed). First run on a new machine: `npx playwright install chromium`. For everything else, `npm run check` plus a click-through in `npm run preview` is the verification.
 
 ## Deployment
 
 Automatic through GitHub Actions ([.github/workflows/deploy-hosting.yml](.github/workflows/deploy-hosting.yml)):
 
-- Pull request into `master`: build, then a 7-day Firebase preview URL posted on the PR.
-- Push/merge into `master`: build, deploy to the live Firebase site, then smoke-test key pages.
+- Pull request into `master`: build, booking-flow tests, then a 7-day Firebase preview URL posted on the PR.
+- Push/merge into `master`: build, booking-flow tests, deploy to the live Firebase site, then smoke-test key pages.
 - [.github/workflows/connect-domain.yml](.github/workflows/connect-domain.yml): manual "Run workflow" button that connects `sattvalife.yoga` to Firebase and prints the GoDaddy DNS records.
 
 Both need the repository secret `FIREBASE_SERVICE_ACCOUNT_SATTVALIFE_YOGA`. Setup steps and the go-live checklist are in [DEPLOYMENT.md](DEPLOYMENT.md).
@@ -50,7 +51,7 @@ Both need the repository secret `FIREBASE_SERVICE_ACCOUNT_SATTVALIFE_YOGA`. Setu
 ```
 src/
   App.tsx            routes (React Router); pages other than Home are lazy-loaded
-  config.ts          Stripe defaults (TEST-mode Payment Links)
+  config.ts          Stripe defaults (TEST-mode Payment Links); see docs/STRIPE.md
   data/content.ts    all site copy: classes, timetable, reviews, FAQs, blog, contact
   data/photos.ts     photo slot registry (which real photo goes where)
   pages/             one file per route
@@ -60,6 +61,8 @@ src/
   hooks/useCmsContent.ts   overlays owner edits from the CMS Worker
   lib/api.ts         form submissions to the CMS Worker
 public/              static files, images, sitemap.xml, rss.xml, sw.js (service worker)
+e2e/                 Playwright smoke tests (booking + Stripe flow)
+docs/STRIPE.md       how payments work, what is verified, owner's Stripe to-do list
 firebase.json        hosting config, 301 redirects from old WordPress URLs, headers
 ```
 

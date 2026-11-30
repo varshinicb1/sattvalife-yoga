@@ -4,7 +4,7 @@
  * - Same-origin static assets (hashed JS/CSS, images, fonts): stale-while-revalidate.
  * - Everything else (Worker API, Stripe, analytics, POSTs) is never touched.
  */
-const CACHE = 'sattvalife-v9';
+const CACHE = 'sattvalife-v10';
 const SHELL = ['/', '/manifest.json', '/favicon-32.png'];
 
 self.addEventListener('install', (e) => {

@@ -23,6 +23,9 @@ import {
   AlertCircle
 } from 'lucide-react'
 
+// Served from public/models (MoveNet SinglePose Lightning v4, Apache-2.0).
+const MOVENET_MODEL_URL = '/models/movenet-singlepose-lightning-4/model.json'
+
 export default function PostureLabPage() {
   const videoRef = useRef<HTMLVideoElement | null>(null)
   const canvasRef = useRef<HTMLCanvasElement | null>(null)
@@ -135,17 +138,28 @@ export default function PostureLabPage() {
       setModelLoading(true)
       setModelStatus('Initializing neural model...')
 
-      // Lazy load MoveNet detector once
+      // Lazy load MoveNet detector once. The model is self-hosted under
+      // public/models/ so the lab does not depend on tfhub.dev, which now
+      // redirects to Kaggle and fails for many visitors.
       if (!detectorRef.current) {
         try {
-          await tf.setBackend('webgl').catch(() => tf.setBackend('cpu'))
+          const webglReady = await tf.setBackend('webgl').catch(() => false)
+          if (!webglReady) await tf.setBackend('cpu')
           await tf.ready()
           detectorRef.current = await poseDetection.createDetector(
             poseDetection.SupportedModels.MoveNet,
-            { modelType: poseDetection.movenet.modelType.SINGLEPOSE_LIGHTNING }
+            {
+              modelType: poseDetection.movenet.modelType.SINGLEPOSE_LIGHTNING,
+              modelUrl: MOVENET_MODEL_URL
+            }
           )
         } catch (tfErr) {
-          console.warn('MoveNet load warning:', tfErr)
+          console.error('MoveNet failed to load:', tfErr)
+          stopSession()
+          setCameraError(
+            'The posture model could not load. Check your internet connection and press Start Camera Session to try again.'
+          )
+          return
         }
       }
 

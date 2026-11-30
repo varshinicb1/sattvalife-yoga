@@ -1,13 +1,12 @@
 import { useState, useRef, useEffect, useCallback } from 'react'
 import { Link } from 'react-router'
-import * as tf from '@tensorflow/tfjs'
-import * as poseDetection from '@tensorflow-models/pose-detection'
-import '@tensorflow/tfjs-backend-webgl'
+import type { Keypoint } from '@tensorflow-models/pose-detection'
 
 import PageHero from '@/components/PageHero'
 import { CameraView } from '@/components/posture-lab/camera-view'
 import { ASANA_LIBRARY, analyzePosture, type PostureAnalysisResult } from '@/components/posture-lab/pose-analysis'
 import { drawSkeleton } from '@/components/posture-lab/skeleton-renderer'
+import type { WorkerRequest, WorkerResponse } from '@/components/posture-lab/pose-worker-protocol'
 import {
   Camera,
   CameraOff,
@@ -26,11 +25,64 @@ import {
 // Served from public/models (MoveNet SinglePose Lightning v4, Apache-2.0).
 const MOVENET_MODEL_URL = '/models/movenet-singlepose-lightning-4/model.json'
 
+// Frames are shrunk to this width before going to the worker. MoveNet only
+// looks at a 192x192 crop, so full 720p frames are wasted copying.
+const FRAME_WIDTH = 480
+// At most ~12 inferences a second; the worker also gets a new frame only
+// after it has answered the last one, so slow phones simply run slower.
+const MIN_FRAME_INTERVAL_MS = 80
+const MODEL_LOAD_TIMEOUT_MS = 60_000
+
+function loadPoseWorker(): Promise<{ worker: Worker; backend: string }> {
+  return new Promise((resolve, reject) => {
+    const worker = new Worker(new URL('../components/posture-lab/pose-worker.ts', import.meta.url), {
+      type: 'module'
+    })
+    const fail = (message: string) => {
+      clearTimeout(timer)
+      worker.terminate()
+      reject(new Error(message))
+    }
+    const timer = setTimeout(() => fail('Timed out loading the pose model'), MODEL_LOAD_TIMEOUT_MS)
+    worker.onerror = (e) => fail(e.message || 'Pose worker failed to start')
+    worker.onmessage = (e: MessageEvent<WorkerResponse>) => {
+      if (e.data.type === 'ready') {
+        clearTimeout(timer)
+        worker.onerror = null
+        worker.onmessage = null
+        resolve({ worker, backend: e.data.backend })
+      } else if (e.data.type === 'error') {
+        fail(e.data.message)
+      }
+    }
+    const init: WorkerRequest = { type: 'init', modelUrl: MOVENET_MODEL_URL }
+    worker.postMessage(init)
+  })
+}
+
+async function grabFrame(video: HTMLVideoElement): Promise<{ bitmap: ImageBitmap; scale: number }> {
+  const scale = video.videoWidth > FRAME_WIDTH ? video.videoWidth / FRAME_WIDTH : 1
+  if (scale > 1) {
+    try {
+      const bitmap = await createImageBitmap(video, {
+        resizeWidth: FRAME_WIDTH,
+        resizeHeight: Math.round(video.videoHeight / scale),
+        resizeQuality: 'low'
+      })
+      return { bitmap, scale }
+    } catch {
+      // Older Safari ignores or rejects resize options; send full size.
+    }
+  }
+  return { bitmap: await createImageBitmap(video), scale: 1 }
+}
+
 export default function PostureLabPage() {
   const videoRef = useRef<HTMLVideoElement | null>(null)
   const canvasRef = useRef<HTMLCanvasElement | null>(null)
   const streamRef = useRef<MediaStream | null>(null)
-  const detectorRef = useRef<poseDetection.PoseDetector | null>(null)
+  const workerRef = useRef<Worker | null>(null)
+  const frameScaleRef = useRef<number>(1)
   const animFrameRef = useRef<number | null>(null)
   const isProcessingRef = useRef<boolean>(false)
   const isRunningRef = useRef<boolean>(false)
@@ -51,6 +103,7 @@ export default function PostureLabPage() {
   const [posesCompleted, setPosesCompleted] = useState<string[]>([])
   const [voiceGuidance, setVoiceGuidance] = useState(false)
 
+  const speakCueRef = useRef<(cue: string) => void>(() => {})
   const lastSpokenRef = useRef<string>('')
   const lastSpokenTimeRef = useRef<number>(0)
   const selectedAsanaIdRef = useRef(selectedAsanaId)
@@ -81,6 +134,10 @@ export default function PostureLabPage() {
       }
     }
   }, [voiceGuidance])
+
+  useEffect(() => {
+    speakCueRef.current = speakCue
+  }, [speakCue])
 
   // Stable 1-second interval for hold timer (Zero React churn)
   useEffect(() => {
@@ -138,23 +195,16 @@ export default function PostureLabPage() {
       setModelLoading(true)
       setModelStatus('Initializing neural model...')
 
-      // Lazy load MoveNet detector once. The model is self-hosted under
-      // public/models/ so the lab does not depend on tfhub.dev, which now
-      // redirects to Kaggle and fails for many visitors.
-      if (!detectorRef.current) {
+      // Load MoveNet once, inside a Web Worker so inference never blocks
+      // the page. The model is self-hosted under public/models/.
+      if (!workerRef.current) {
         try {
-          const webglReady = await tf.setBackend('webgl').catch(() => false)
-          if (!webglReady) await tf.setBackend('cpu')
-          await tf.ready()
-          detectorRef.current = await poseDetection.createDetector(
-            poseDetection.SupportedModels.MoveNet,
-            {
-              modelType: poseDetection.movenet.modelType.SINGLEPOSE_LIGHTNING,
-              modelUrl: MOVENET_MODEL_URL
-            }
-          )
-        } catch (tfErr) {
-          console.error('MoveNet failed to load:', tfErr)
+          const { worker, backend } = await loadPoseWorker()
+          console.info(`Posture Lab: pose model ready (${backend} backend)`)
+          worker.onmessage = handleWorkerMessage
+          workerRef.current = worker
+        } catch (loadErr) {
+          console.error('MoveNet failed to load:', loadErr)
           stopSession()
           setCameraError(
             'The posture model could not load. Check your internet connection and press Start Camera Session to try again.'
@@ -162,6 +212,7 @@ export default function PostureLabPage() {
           return
         }
       }
+      if (!isRunningRef.current) return
 
       setModelLoading(false)
       setModelStatus('Live Neural Tracking')
@@ -184,52 +235,67 @@ export default function PostureLabPage() {
     }
   }
 
-  // Optimized Loop: Throttled inference (15 FPS) + Throttled React State (3 Hz) + Smooth Canvas (60 FPS)
+  // Results come back from the worker asynchronously. Keypoints are in the
+  // shrunken frame's pixels, so scale them back to the video size.
+  const handleWorkerMessage = (e: MessageEvent<WorkerResponse>) => {
+    if (e.data.type !== 'poses') return
+    isProcessingRef.current = false
+    if (!isRunningRef.current) return
+
+    const video = videoRef.current
+    const canvas = canvasRef.current
+    const scale = frameScaleRef.current
+    const keypoints: Keypoint[] | null = e.data.keypoints
+      ? e.data.keypoints.map(kp => ({ ...kp, x: kp.x * scale, y: kp.y * scale }))
+      : null
+
+    if (!keypoints) {
+      if (canvas) {
+        const ctx = canvas.getContext('2d')
+        if (ctx) ctx.clearRect(0, 0, canvas.width, canvas.height)
+      }
+      return
+    }
+
+    const result = analyzePosture(keypoints, selectedAsanaIdRef.current)
+    analysisRef.current = result
+    if (canvas && video) {
+      drawSkeleton(canvas, video, keypoints, result.jointStatus, result.jointAngles)
+    }
+
+    // Throttle React state updates to ~3 Hz
+    const now = performance.now()
+    if (now - lastStateUpdateTimeRef.current >= 300) {
+      setUiAnalysis(result)
+      lastStateUpdateTimeRef.current = now
+      if (result.cues && result.cues.length > 0) {
+        speakCueRef.current(result.cues[0])
+      }
+    }
+  }
+
+  // Frame pump: sends the next camera frame only when the worker is idle.
   const startOptimizedLoop = () => {
     const loop = async () => {
       if (!isRunningRef.current) return
 
       const video = videoRef.current
-      const canvas = canvasRef.current
-      const detector = detectorRef.current
+      const worker = workerRef.current
       const now = performance.now()
 
-      // Throttle neural inference to ~15 FPS (every 65ms) to keep CPU under 15%
-      const shouldRunInference = now - lastDetectionTimeRef.current >= 65
-
-      if (video && video.readyState >= 2 && detector && shouldRunInference && !isProcessingRef.current) {
+      if (
+        video && worker && video.readyState >= 2 && video.videoWidth > 0 &&
+        !isProcessingRef.current &&
+        now - lastDetectionTimeRef.current >= MIN_FRAME_INTERVAL_MS
+      ) {
         isProcessingRef.current = true
         lastDetectionTimeRef.current = now
-
         try {
-          const poses = await detector.estimatePoses(video, { maxPoses: 1, flipHorizontal: false })
-          if (poses.length > 0 && isRunningRef.current) {
-            const pose = poses[0]
-            const currentTarget = selectedAsanaIdRef.current
-            const result = analyzePosture(pose.keypoints, currentTarget)
-            analysisRef.current = result
-
-            // Draw skeleton directly on canvas (Zero React re-render)
-            if (canvas) {
-              drawSkeleton(canvas, video, pose.keypoints, result.jointStatus, result.jointAngles)
-            }
-
-            // Throttle React state update to 3 Hz (every 300ms) to eliminate UI freezing
-            if (now - lastStateUpdateTimeRef.current >= 300) {
-              setUiAnalysis(result)
-              lastStateUpdateTimeRef.current = now
-
-              if (result.cues && result.cues.length > 0) {
-                speakCue(result.cues[0])
-              }
-            }
-          } else if (canvas) {
-            const ctx = canvas.getContext('2d')
-            if (ctx) ctx.clearRect(0, 0, canvas.width, canvas.height)
-          }
+          const { bitmap, scale } = await grabFrame(video)
+          frameScaleRef.current = scale
+          const msg: WorkerRequest = { type: 'frame', bitmap, timestamp: now }
+          worker.postMessage(msg, [bitmap])
         } catch {
-          // Skip frame error
-        } finally {
           isProcessingRef.current = false
         }
       }
@@ -238,7 +304,6 @@ export default function PostureLabPage() {
         animFrameRef.current = requestAnimationFrame(loop)
       }
     }
-
     animFrameRef.current = requestAnimationFrame(loop)
   }
 
@@ -274,7 +339,7 @@ export default function PostureLabPage() {
       isRunningRef.current = false
       if (animFrameRef.current) cancelAnimationFrame(animFrameRef.current)
       if (streamRef.current) streamRef.current.getTracks().forEach(t => t.stop())
-      if (detectorRef.current) detectorRef.current.dispose()
+      if (workerRef.current) workerRef.current.terminate()
     }
   }, [])
 

@@ -1,37 +1,48 @@
 # Deploying sattvalife.yoga
 
-Deployment is automatic once the two one-time steps below are done.
+The same build (`npm run build` → `dist/`) is published to two hosts:
 
-| What happens | When |
-| --- | --- |
-| A preview URL is built and posted on the PR (expires after 7 days) | Every pull request into `master` |
-| The site goes live on https://sattvalife.yoga and https://sattvalife-yoga.web.app, then key pages are checked | Every merge into `master` |
-| A manual redeploy | Actions → "Deploy to Firebase Hosting" → Run workflow |
+| Host | URL | Role |
+| --- | --- | --- |
+| Cloudflare Pages, project `sattvalife-yoga` | **https://sattvalife.yoga** (www redirects to it), also https://sattvalife-yoga.pages.dev | The public site |
+| Firebase Hosting, project `sattvalife-yoga` | https://sattvalife-yoga.web.app | Pull request previews, and a backup copy of the live site |
 
-## One-time step 1: let GitHub deploy to Firebase
+| What happens | When | Workflow |
+| --- | --- | --- |
+| Build, deploy to Cloudflare Pages, smoke-test https://sattvalife.yoga | Every merge into `master` | [deploy-cloudflare.yml](.github/workflows/deploy-cloudflare.yml) |
+| Build, deploy to Firebase live channel, smoke-test sattvalife-yoga.web.app | Every merge into `master` | [deploy-hosting.yml](.github/workflows/deploy-hosting.yml) |
+| A 7-day Firebase preview URL posted on the PR | Every pull request into `master` | [deploy-hosting.yml](.github/workflows/deploy-hosting.yml) |
+| Manual redeploy | Actions → pick the workflow → Run workflow | either |
 
-1. Open the Firebase console for the `sattvalife-yoga` project → Project settings → Service accounts → **Generate new private key**. This downloads a JSON file.
-2. In GitHub: repository → Settings → Secrets and variables → Actions → **New repository secret**.
-   - Name: `FIREBASE_SERVICE_ACCOUNT_SATTVALIFE_YOGA`
-   - Value: paste the whole JSON file.
-3. Delete the downloaded JSON from your computer. Never commit it or send it in chat.
-4. Re-run the latest "Deploy to Firebase Hosting" run, or merge any PR.
+## Repository secrets
 
-## One-time step 2: point sattvalife.yoga at Firebase
+| Secret | Used by | How to make it |
+| --- | --- | --- |
+| `CLOUDFLARE_API_TOKEN` | deploy-cloudflare.yml | Cloudflare dashboard → My Profile → API Tokens → Create Token → Custom token, permission **Account › Cloudflare Pages › Edit**, account resources: the account that owns `sattvalife.yoga`. |
+| `FIREBASE_SERVICE_ACCOUNT_SATTVALIFE_YOGA` | deploy-hosting.yml | Firebase console → Project settings → Service accounts → Generate new private key; paste the whole JSON. Delete the downloaded file afterwards. |
 
-The domain is registered at GoDaddy and currently serves the old WordPress site from Bluehost.
+Add them in GitHub → repository → Settings → Secrets and variables → Actions → New repository secret. Never commit them or paste them in chat. The Cloudflare account ID is not secret and is set in `deploy-cloudflare.yml`.
 
-1. GitHub → Actions → **Connect custom domain** → Run workflow (needs the step 1 secret). It adds `sattvalife.yoga` and `www.sattvalife.yoga` (redirecting to the apex) to Firebase Hosting and lists the exact DNS records in the run summary. Re-run it any time to see the current status.
-   (Manual alternative: Firebase console → Hosting → **Add custom domain** → `sattvalife.yoga`, tick "Redirect www.sattvalife.yoga to sattvalife.yoga", then add `www.sattvalife.yoga`.)
-2. The run summary (or Firebase console) shows a TXT record (ownership) and A record(s). In GoDaddy → My Products → sattvalife.yoga → **DNS**:
-   - Add the TXT record exactly as Firebase shows it.
-   - Replace the existing `@` **A** record(s) with the Firebase IP(s).
-   - Change the `www` record to what Firebase shows.
-   - **Do not change the nameservers, and do not touch the MX, SPF, DKIM or other email records.** `info@sattvalife.yoga` keeps working only if those stay as they are.
-3. Re-run **Connect custom domain** (or click Verify in Firebase). DNS usually switches within an hour (up to 24h). Firebase then issues the HTTPS certificate on its own.
-4. Keep the Bluehost plan until the new site has been live for a couple of weeks, so the old WordPress site can be restored by switching the A record back.
+Manual deploy from a machine with a token (same as CI):
 
-Old WordPress URLs (`/about-us`, `/terms-and-conditions`, the three blog posts, `/feed`, sitemaps) are already 301-redirected to their new pages in `firebase.json`, so Google rankings carry over.
+```bash
+npm run build
+CLOUDFLARE_API_TOKEN=... CLOUDFLARE_ACCOUNT_ID=... npx wrangler@4 pages deploy dist --project-name sattvalife-yoga --branch master
+```
+
+## How the domain is set up (Cloudflare, done 2026-12-01)
+
+The domain is registered at GoDaddy with nameservers on Cloudflare (`aria` / `reese.ns.cloudflare.com`). All DNS is edited in the Cloudflare dashboard, not at GoDaddy.
+
+- `sattvalife.yoga` and `www.sattvalife.yoga`: proxied CNAMEs to `sattvalife-yoga.pages.dev`, both added as custom domains on the Pages project (Cloudflare issues the certificates).
+- `www` → apex: a zone Redirect Rule ("www to apex") sends a 301 to `https://sattvalife.yoga` + path, keeping the query string.
+- "Always Use HTTPS" is on for the zone.
+- `cpanel`, `ftp` and `webmail` used to be CNAMEs to the apex; they now point at `mail.sattvalife.yoga` so they keep reaching the old Bluehost server (162.214.81.12).
+- Mail records (MX, SPF, DKIM, DMARC, `mail`, `autodiscover`, SRV) were not changed. Do not change them or the nameservers without the owner.
+
+Rollback to the old WordPress site: in Cloudflare DNS, change the `sattvalife.yoga` record back to `A 162.214.81.12` (proxied). Keep the Bluehost plan until the new site has been live for a couple of weeks.
+
+Old WordPress URLs (`/about-us`, `/terms-and-conditions`, the three blog posts, `/feed`, sitemaps) are 301-redirected to their new pages. The rules exist twice and must be kept in sync: `firebase.json` (Firebase) and `public/_redirects` (Cloudflare Pages). Response headers likewise live in `firebase.json` and `public/_headers`. Unknown paths fall back to `index.html` on both hosts, so client-side routes work.
 
 ## Before announcing the site
 

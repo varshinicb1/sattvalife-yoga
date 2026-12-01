@@ -1,0 +1,29 @@
+# Cloudflare Pages redirects. Mirrors the 301s in firebase.json (old WordPress URLs).
+# Keep both files in sync when adding a redirect.
+/shop / 301
+/courses /classes 301
+/timetable /classes 301
+/about-us /teachers 301
+/about-us/ /teachers 301
+/classes-timetable /classes 301
+/classes-timetable/ /classes 301
+/terms-and-conditions /terms 301
+/terms-and-conditions/ /terms 301
+/blog-standard /blog 301
+/blog-standard/ /blog 301
+/3-quick-yoga-asanas-to-get-relief-from-back-pain /blog/3-quick-yoga-asanas-for-back-pain 301
+/3-quick-yoga-asanas-to-get-relief-from-back-pain/ /blog/3-quick-yoga-asanas-for-back-pain 301
+/yoga-and-meditation /blog/yoga-and-meditation 301
+/yoga-and-meditation/ /blog/yoga-and-meditation 301
+/conclusion-empowering-children-through-yoga /blog/empowering-children-through-yoga 301
+/conclusion-empowering-children-through-yoga/ /blog/empowering-children-through-yoga 301
+/timetable-for-wordpress /classes 301
+/timetable-for-wordpress/ /classes 301
+/feed /rss.xml 301
+/feed/ /rss.xml 301
+/sitemap_index.xml /sitemap.xml 301
+/post-sitemap.xml /sitemap.xml 301
+/page-sitemap.xml /sitemap.xml 301
+/timetable-for-wordpress-sample-* /classes 301
+/about /teachers 301
+/about/ /teachers 301

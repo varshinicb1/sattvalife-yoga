@@ -62,7 +62,7 @@ Needs the owner or client:
 - Add the `CLOUDFLARE_API_TOKEN` repository secret (above).
 - `mail.sattvalife.yoga` (the MX target) is a *proxied* record in Cloudflare, so it resolves to Cloudflare IPs, which do not carry mail. Inbound email and IMAP to `info@` likely fail until the owner sets it to "DNS only". Not changed by agents because it is a mail record.
 - Create live Stripe Payment Links (Drop-in £10, Monthly Flow £35, Sattvalife@Work) with redirect `https://sattvalife.yoga/?checkout=success`, and set them in the admin app.
-- Allow `https://sattvalife.yoga` and `https://www.sattvalife.yoga` in the CMS Worker's CORS list, then send a test form from the live site.
+- Send a test form from https://sattvalife.yoga and confirm it arrives. (The CMS Worker answers CORS with `Access-Control-Allow-Origin: *`, checked 2026-12-01, so no allow-list change is needed.)
 - Add the domain to Google Search Console and submit `/sitemap.xml`.
 - Content still missing: TikTok and YouTube URLs (`SOCIALS` in `content.ts`), Instagram grid images (`COMMUNITY_POSTS`), real photos for sound bath, private sessions and the Tuesday hall (slots with `src: null` in `photos.ts`).
 

@@ -31,19 +31,18 @@ No environment variables are required. Optional ones are listed in [.env.example
 | `npm run build` | `tsc -b` type-check, then Vite build into `dist/` |
 | `npm run check` | `lint` then `build`. This is the project's test gate. |
 | `npm run preview` | Serve `dist/` as production would |
-| `npm run deploy` | Manual build + Firebase deploy from your machine (needs `firebase login`). Normally CI does this. |
+| `npm run deploy` | Manual build + Firebase deploy from your machine (needs `firebase login`). Normally CI does this; for the Cloudflare deploy see DEPLOYMENT.md. |
 
 There is no unit test suite yet. `npm run check` plus a click-through of the pages in `npm run preview` is the current verification.
 
 ## Deployment
 
-Automatic through GitHub Actions ([.github/workflows/deploy-hosting.yml](.github/workflows/deploy-hosting.yml)):
+Automatic through GitHub Actions on every merge into `master`:
 
-- Pull request into `master`: build, then a 7-day Firebase preview URL posted on the PR.
-- Push/merge into `master`: build, deploy to the live Firebase site, then smoke-test key pages.
-- [.github/workflows/connect-domain.yml](.github/workflows/connect-domain.yml): manual "Run workflow" button that connects `sattvalife.yoga` to Firebase and prints the GoDaddy DNS records.
+- [.github/workflows/deploy-cloudflare.yml](.github/workflows/deploy-cloudflare.yml): build, deploy to Cloudflare Pages (project `sattvalife-yoga`), which serves **https://sattvalife.yoga**, then smoke-test the domain. Needs the secret `CLOUDFLARE_API_TOKEN`.
+- [.github/workflows/deploy-hosting.yml](.github/workflows/deploy-hosting.yml): build, deploy to Firebase Hosting (https://sattvalife-yoga.web.app). On pull requests it posts a 7-day Firebase preview URL. Needs the secret `FIREBASE_SERVICE_ACCOUNT_SATTVALIFE_YOGA`.
 
-Both need the repository secret `FIREBASE_SERVICE_ACCOUNT_SATTVALIFE_YOGA`. Setup steps and the go-live checklist are in [DEPLOYMENT.md](DEPLOYMENT.md).
+Secrets, the Cloudflare DNS layout, rollback and the go-live checklist are in [DEPLOYMENT.md](DEPLOYMENT.md).
 
 ## Where things live
 

@@ -1,0 +1,88 @@
+name: Deploy to Cloudflare Pages (sattvalife.yoga)
+
+# The public domain https://sattvalife.yoga is served by the Cloudflare Pages
+# project "sattvalife-yoga" (DNS for the domain is on Cloudflare).
+# Every merge into master builds the site and deploys it there, then the live
+# domain is smoke-tested. Pull request previews come from the Firebase workflow.
+#
+# One-time setup (owner): add the repository secret CLOUDFLARE_API_TOKEN, a
+# Cloudflare API token with "Account > Cloudflare Pages > Edit". See DEPLOYMENT.md.
+
+on:
+  push:
+    branches:
+      - master
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-cloudflare
+  cancel-in-progress: false
+
+env:
+  # Not a secret: the Cloudflare account that owns the sattvalife.yoga zone.
+  CLOUDFLARE_ACCOUNT_ID: eb752e5583be446361c38bbf05b22517
+  PAGES_PROJECT: sattvalife-yoga
+  LIVE_URL: https://sattvalife.yoga
+
+jobs:
+  deploy:
+    name: Build & deploy
+    runs-on: ubuntu-latest
+    env:
+      HAS_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      - name: Stop if no deploy credentials
+        if: env.HAS_TOKEN != 'true'
+        run: |
+          echo "::error::Add the CLOUDFLARE_API_TOKEN repository secret (see DEPLOYMENT.md). The build passed; sattvalife.yoga was not updated."
+          exit 1
+
+      - name: Deploy to Cloudflare Pages
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: >
+          npx --yes wrangler@4 pages deploy dist
+          --project-name "$PAGES_PROJECT"
+          --branch master
+          --commit-hash "$GITHUB_SHA"
+          --commit-message "$(git log -1 --pretty=%s | head -c 300)"
+
+      - name: Smoke-test sattvalife.yoga
+        run: |
+          sleep 15
+          status=0
+          for path in / /classes /experiences /corporate /contact /posture-lab /og-image.jpg /sitemap.xml; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' -L --max-time 20 "$LIVE_URL$path" || echo 000)
+            echo "$code  $LIVE_URL$path"
+            [ "$code" = "200" ] || status=1
+          done
+          code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "$LIVE_URL/about-us")
+          echo "$code  $LIVE_URL/about-us (expect 301)"
+          [ "$code" = "301" ] || status=1
+          code=$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' --max-time 20 "https://www.sattvalife.yoga/")
+          echo "$code  https://www.sattvalife.yoga/ (expect 301 to the apex)"
+          if curl -s -L --max-time 20 "$LIVE_URL/" | grep -q '/assets/index-'; then
+            echo "ok    $LIVE_URL serves the new site"
+          else
+            echo "::error::$LIVE_URL is not serving the new site."
+            status=1
+          fi
+          exit $status

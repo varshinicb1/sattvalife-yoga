@@ -14,6 +14,8 @@ test('the first screen introduces the brand, not a sale, and the page has one bo
   await expect(hero.getByRole('heading', { level: 1 })).toHaveText(/Mind-body mastery/)
   await expect(hero.getByRole('link', { name: 'Discover Sattvalife' })).toBeInViewport({ ratio: 1 })
   await expect(hero.locator('.btn-primary')).toHaveCount(0)
+  // The owner found it loaded with text: a headline, one line and one button
+  expect((await hero.innerText()).split(/\s+/).length).toBeLessThan(18)
   await expect(page.locator('main .btn-primary:visible')).toHaveCount(1)
 })
 

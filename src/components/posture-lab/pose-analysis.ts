@@ -348,7 +348,7 @@ const CHECKS: Record<string, (b: Body) => Check[]> = {
     { key: true, weight: 45, score: within(mean(seen(b.kneeAngle.l, b.kneeAngle.r)), 80, 140, 18), cue: 'Bend your knees and sink your hips back, as if into a chair.', joint: 'knees' },
     { key: true, weight: 25, score: atLeast(armsUp(b), 0.45, 0.4), cue: 'Raise your arms, shoulder-width apart.' },
     { weight: 15, score: within(b.lean, 5, 50, 15), cue: 'Lift your chest and keep your back long.', joint: 'hips' },
-    { weight: 15, score: atMost(b.feetApart, 0.7, 0.4), cue: 'Bring your feet closer together.' },
+    { key: true, weight: 15, score: atMost(b.feetApart, 0.7, 0.4), cue: 'Bring your feet closer together.' },
   ],
 
   goddess: (b) => {

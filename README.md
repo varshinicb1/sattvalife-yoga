@@ -1,6 +1,6 @@
 # Sattvalife Yoga website
 
-The public website for **Sattvalife Yoga** (Amisha Soni, Leicester UK): classes, celebrations and events, corporate wellness, teachers, reviews, blog, registration and a browser-based Posture Lab.
+The public website for **Sattvalife Yoga** (Amisha Soni, Leicester UK): classes, celebrations and events, corporate wellness, teachers, reviews, blog and registration. A browser-based Posture Lab is included but closed to the public.
 
 | | |
 | --- | --- |

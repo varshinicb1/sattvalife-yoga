@@ -7,6 +7,7 @@ import HomePage from '@/pages/HomePage'
 // Home ships in the main bundle; every other page loads on demand
 const ClassesPage = lazy(() => import('@/pages/ClassesPage'))
 const ContactPage = lazy(() => import('@/pages/ContactPage'))
+const FeedbackPage = lazy(() => import('@/pages/FeedbackPage'))
 const CookiesPage = lazy(() => import('@/pages/CookiesPage'))
 const AccessibilityPage = lazy(() => import('@/pages/AccessibilityPage'))
 const TeachersPage = lazy(() => import('@/pages/TeachersPage'))
@@ -38,6 +39,7 @@ export default function App() {
         <Route path="courses" element={<Navigate to="/classes" replace />} />
         <Route path="timetable" element={<Navigate to="/classes" replace />} />
         <Route path="contact" element={page(<ContactPage />)} />
+        <Route path="feedback" element={page(<FeedbackPage />)} />
         <Route path="cookies" element={page(<CookiesPage />)} />
         <Route path="accessibility" element={page(<AccessibilityPage />)} />
         <Route path="teachers" element={page(<TeachersPage />)} />

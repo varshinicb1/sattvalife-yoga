@@ -11,12 +11,17 @@ export function ContactForm({
   messageLabel = 'How can we help?',
   messagePlaceholder = 'Tell us a little about yourself and what you are looking for.',
   submitLabel = 'Send message',
+  sentText = 'Your message is with us. Amisha or Nish will reply as soon as they can, usually within a day or two.',
+  brief = false,
   extraFields,
 }: {
-  type?: 'contact' | 'corporate' | 'event'
+  type?: 'contact' | 'corporate' | 'event' | 'feedback'
   messageLabel?: string
   messagePlaceholder?: string
   submitLabel?: string
+  sentText?: string
+  /** Only name and email, without last name and phone. */
+  brief?: boolean
   extraFields?: React.ReactNode
 }) {
   const id = useId()
@@ -61,9 +66,9 @@ export function ContactForm({
       <div role="status" className="panel p-6 text-center sm:p-8">
         <CheckCircle2 className="mx-auto h-12 w-12 text-forest-600" strokeWidth={1.5} />
         <h3 className="mt-4 text-3xl">Thank you</h3>
-        <p className="mx-auto mt-2 max-w-sm text-ink-700">Your message is with us. Amisha or Nish will reply as soon as they can, usually within a day or two.</p>
+        <p className="mx-auto mt-2 max-w-sm text-ink-700">{sentText}</p>
         <button type="button" onClick={() => setStatus('idle')} className="btn-outline mt-5">
-          Send another message
+          {type === 'feedback' ? 'Send more feedback' : 'Send another message'}
         </button>
       </div>
     )
@@ -71,25 +76,29 @@ export function ContactForm({
 
   return (
     <form onSubmit={onSubmit} className="panel card-pad">
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className={`grid gap-4 sm:grid-cols-2 ${brief ? '' : 'lg:grid-cols-4'}`}>
         <div>
           <label htmlFor={`${id}-first`} className="field-label">First name</label>
           <input id={`${id}-first`} name="firstName" required autoComplete="given-name" className="field" />
         </div>
-        <div>
-          <label htmlFor={`${id}-last`} className="field-label">Last name</label>
-          <input id={`${id}-last`} name="lastName" autoComplete="family-name" className="field" />
-        </div>
+        {!brief && (
+          <div>
+            <label htmlFor={`${id}-last`} className="field-label">Last name</label>
+            <input id={`${id}-last`} name="lastName" autoComplete="family-name" className="field" />
+          </div>
+        )}
         <div>
           <label htmlFor={`${id}-email`} className="field-label">Email</label>
           <input id={`${id}-email`} name="email" type="email" required autoComplete="email" inputMode="email" className="field" />
         </div>
-        <div>
-          <label htmlFor={`${id}-phone`} className="field-label">
-            Phone <span className="font-normal text-ink-700">(optional)</span>
-          </label>
-          <input id={`${id}-phone`} name="phone" type="tel" autoComplete="tel" inputMode="tel" className="field" />
-        </div>
+        {!brief && (
+          <div>
+            <label htmlFor={`${id}-phone`} className="field-label">
+              Phone <span className="font-normal text-ink-700">(optional)</span>
+            </label>
+            <input id={`${id}-phone`} name="phone" type="tel" autoComplete="tel" inputMode="tel" className="field" />
+          </div>
+        )}
         {extraFields}
         <div className="col-span-full">
           <label htmlFor={`${id}-message`} className="field-label">{messageLabel}</label>

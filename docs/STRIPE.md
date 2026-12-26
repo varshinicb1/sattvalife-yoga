@@ -1,6 +1,6 @@
 # Stripe payments
 
-How booking and payment work on the site, what was verified, and what only the Stripe account owner can change. Test payments last made: 2026-11-29. Go-live steps last reviewed: 2026-12-26.
+How booking and payment work on the site, what was verified, and what only the Stripe account owner can change. Test payments last made: 2026-12-26 (drop-in and monthly paid, corporate page opened). Go-live steps last reviewed: 2026-12-26.
 
 ## How it works
 

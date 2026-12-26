@@ -8,13 +8,13 @@ import { useMotionOk } from '@/hooks/useMotionOk'
 import { ring } from '@/lib/bowl'
 
 /**
- * Rooms: a picture from edge to edge with words on its wall. The veil darkens
- * the wall only as much as the words need. A photograph the studio puts in
+ * Rooms: a picture from edge to edge with words on its wall. The words
+ * stand on smoked glass, so the veil only settles the top of the picture. A photograph the studio puts in
  * instead has no plain wall, so it gets an even, darker veil.
  */
 const VEILS = {
-  breath: 'bg-[linear-gradient(180deg,rgb(28_29_14/0.9),rgb(28_29_14/0.8)_34%,transparent_58%)]',
-  sound: 'bg-[linear-gradient(180deg,rgb(28_30_14/0.9),rgb(28_30_14/0.8)_40%,transparent_64%)]',
+  breath: 'bg-[linear-gradient(180deg,rgb(28_29_14/0.45),transparent_60%)]',
+  sound: 'bg-[linear-gradient(180deg,rgb(28_30_14/0.45),transparent_60%)]',
 }
 
 /** The same picture in its other light, laid over the first. Fill a `relative` parent. */
@@ -39,7 +39,7 @@ function Room({ slot, veil, crop, label, picture, children }: {
   children: ReactNode
 }) {
   return (
-    <section aria-label={label} className="room section-y min-h-[35rem] sm:min-h-[80svh] lg:min-h-[44rem]">
+    <section aria-label={label} className="room section-y min-h-[30rem] sm:min-h-[32rem] lg:min-h-[36rem]">
       {picture ?? <Photo slot={slot} className="room-picture" imgClassName={crop} />}
       <div aria-hidden="true" className={`room-veil pointer-events-none ${PHOTOS[slot].scene ? VEILS[veil] : 'bg-forest-900/75'}`} />
       {/* Taps beside the words must reach the picture */}
@@ -99,18 +99,18 @@ export function BreathRoom() {
         </>
       }
     >
-      <div ref={box}>
-        <Reveal className="max-w-xl">
+      <div ref={box} className="glass-dark card-pad w-fit max-w-lg rounded">
+        <Reveal>
           <h2 className="text-4xl leading-[1.12] sm:text-5xl lg:text-6xl">{title}</h2>
           <p className="lead mt-3 max-w-[40ch]">{text}</p>
         </Reveal>
         {moves && (
-          <div className="mt-4 flex min-h-12 items-center gap-4">
+          <div className="mt-3 flex min-h-12 items-center gap-4">
             <button
               type="button"
               onClick={() => setPaused((p) => !p)}
               aria-label={paused ? 'Play the candles' : 'Pause the candles'}
-              className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-cream-50/60 text-cream-50 transition-colors hover:border-amber-300 hover:bg-amber-300 hover:text-ink-950"
+              className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-white/30 bg-white/[0.14] text-cream-50 transition-colors hover:border-amber-300 hover:bg-metal hover:text-ink-950"
             >
               {paused ? <Play className="h-5 w-5" /> : <Pause className="h-5 w-5" />}
             </button>
@@ -178,7 +178,7 @@ export function SoundRoom() {
         )
       }
     >
-      <Reveal className="max-w-xl">
+      <Reveal className="glass-dark card-pad max-w-lg rounded">
         <h2 className="text-4xl leading-[1.12] sm:text-5xl lg:text-6xl">{title}</h2>
         <p className="lead mt-3 max-w-[42ch]">{text}</p>
         <button type="button" onClick={() => strike(0)} className="btn-ghost-light btn-lg mt-5">

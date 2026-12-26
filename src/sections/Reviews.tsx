@@ -10,7 +10,7 @@ export function RatingSummary() {
   return (
     <div>
       <div className="flex items-end gap-4">
-        <span className="font-display text-7xl leading-none text-gold-pale sm:text-8xl">{RATING.value.toFixed(1)}</span>
+        <span className="font-display text-7xl leading-none text-metal sm:text-8xl">{RATING.value.toFixed(1)}</span>
         <div className="pb-2">
           <Stars className="h-5 w-5" label={`Rated ${RATING.value} out of 5`} />
           <p className="mt-1.5 flex items-center gap-2 text-sm">
@@ -73,10 +73,10 @@ export function ReviewsShowcase() {
     return () => window.clearInterval(timer)
   }, [playing, go])
 
-  const round = 'flex h-12 w-12 items-center justify-center rounded-full border border-forest-900/15 text-ink-700 transition-colors hover:border-amber-400 hover:bg-amber-300 hover:text-ink-950'
+  const round = 'flex h-12 w-12 items-center justify-center rounded-full border border-forest-900/15 text-ink-700 transition-colors hover:border-amber-400 hover:bg-metal hover:text-ink-950'
 
   return (
-    <section className="section-y bg-cream-100" aria-label="Google reviews">
+    <section className="section-y" aria-label="Google reviews">
       <div className="container-page">
         <Reveal className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div>
@@ -135,7 +135,7 @@ function ReviewCard({ review, short = false }: { review: Review; short?: boolean
       <blockquote className="mt-3 flex-1 text-lg leading-relaxed text-ink-900">
         <p className={short ? 'line-clamp-6' : ''}>“{review.text}”</p>
       </blockquote>
-      <figcaption className="mt-4 flex items-center justify-between gap-3 border-t border-amber-500/40 pt-3">
+      <figcaption className="mt-4 flex items-center justify-between gap-3 rule-metal border-t pt-3">
         <span>
           <span className="block font-semibold text-ink-900">{review.author}</span>
           {review.context && <span className="text-sm text-ink-700">{review.context}</span>}

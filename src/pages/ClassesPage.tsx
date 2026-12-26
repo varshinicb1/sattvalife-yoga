@@ -35,11 +35,11 @@ function ClassRow({ entry, index }: { entry: ClassEntry; index: number }) {
         <div className="card-pad flex flex-col">
           <h2 className="text-3xl sm:text-4xl">{entry.name}</h2>
           <p className="mt-2 max-w-[56ch] text-base leading-relaxed text-ink-700">{entry.blurb}</p>
-          <p className="mt-3 inline-flex items-center gap-2 self-start rounded-full bg-cream-100 px-3.5 py-1.5 text-sm font-medium text-ink-700">
+          <p className="mt-3 inline-flex items-center gap-2 self-start rounded-full bg-forest-900/[0.045] px-3.5 py-1.5 text-sm font-medium text-ink-700">
             <Users className="h-4 w-4 text-amber-600" strokeWidth={1.8} />
             Small group, personal attention
           </p>
-          <div className="mt-3 rounded bg-cream-100 px-4 py-2.5 text-sm text-ink-700">
+          <div className="mt-3 rounded bg-forest-900/[0.045] px-4 py-2.5 text-sm text-ink-700">
             {sessions.length > 0 ? (
               <p>
                 Next class <span className="font-semibold text-ink-900">{relativeDay(sessions[0])}</span>
@@ -165,7 +165,7 @@ export default function ClassesPage() {
           )}
 
           <Reveal className="mt-4">
-            <p className="border-l-2 border-amber-400 bg-cream-50 px-5 py-4 text-base text-ink-700">
+            <p className="glass-light rounded px-5 py-4 text-base text-ink-700">
               New to Sattvalife? Please fill in the{' '}
               <Link to="/registration" className="link-underline font-semibold">
                 short registration and health form
@@ -180,7 +180,7 @@ export default function ClassesPage() {
         </div>
       </section>
 
-      <section className="section-y bg-cream-50">
+      <section className="section-y">
         <div className="container-page">
           <SectionHeading align="center" title="Ways to pay" intro="Drop in whenever it suits you, or practise every week with Monthly Flow and cancel any time." />
           <div className="section-body">
@@ -216,7 +216,7 @@ export default function ClassesPage() {
         </div>
       </section>
 
-      <section className="band-y border-t border-forest-900/[0.07]">
+      <section className="band-y">
         <div className="container-page flex flex-wrap items-center justify-center gap-x-10 gap-y-4 text-center">
           <p className="max-w-none text-lg text-ink-700">
             <Check className="mr-2 inline h-5 w-5 text-amber-600" strokeWidth={2.2} />

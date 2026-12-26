@@ -14,9 +14,9 @@ export default function Footer() {
   const year = new Date().getFullYear()
 
   return (
-    <footer className="on-dark relative overflow-hidden bg-forest-800">
+    <footer className="on-dark olive relative isolate overflow-hidden">
       <img
-        src="/images/opt/lotus-mark-900.webp"
+        src="/images/opt/lotus-gold-900.webp"
         alt=""
         aria-hidden="true"
         loading="lazy"
@@ -27,7 +27,7 @@ export default function Footer() {
 
       <div className="container-page relative">
         {/* Newsletter */}
-        <div id="newsletter" className="grid scroll-mt-24 gap-4 border-b border-gold-pale/40 py-7 md:grid-cols-2 md:items-center md:gap-8">
+        <div id="newsletter" className="grid scroll-mt-24 gap-4 rule-metal border-b py-7 md:grid-cols-2 md:items-center md:gap-8">
           <div>
             <h2 className="text-4xl leading-tight sm:text-5xl">Stay in the flow</h2>
             <p className="mt-2 max-w-md text-cream-100">New classes, workshops and seasonal wellbeing tips from Amisha and Nish.</p>
@@ -49,7 +49,7 @@ export default function Footer() {
 
           {/* 2. Explore */}
           <nav aria-label="Explore" className="col-span-2 sm:col-span-1">
-            <h2 className="text-[1.6rem] leading-tight">Explore</h2>
+            <h2 className="text-[1.28rem] leading-tight">Explore</h2>
             <ul className="mt-2 grid grid-cols-2 gap-x-6 text-base sm:mt-2.5 sm:block sm:space-y-0.5">
               {[BOOK_LINK, ...FOOTER_EXPLORE].map((l) => (
                 <li key={l.to}>
@@ -63,7 +63,7 @@ export default function Footer() {
 
           {/* 3. Services */}
           <nav aria-label="Our services" className="col-span-2 sm:col-span-1">
-            <h2 className="text-[1.6rem] leading-tight">Our services</h2>
+            <h2 className="text-[1.28rem] leading-tight">Our services</h2>
             <ul className="mt-2 grid grid-cols-2 gap-x-6 text-base sm:mt-2.5 sm:block sm:space-y-0.5">
               {SERVICES.map((l) => (
                 <li key={l.slug}>
@@ -77,7 +77,7 @@ export default function Footer() {
 
           {/* 4. Socials + where we teach */}
           <div className="col-span-2 sm:col-span-1">
-            <h2 className="text-[1.6rem] leading-tight">Contact &amp; follow</h2>
+            <h2 className="text-[1.28rem] leading-tight">Contact &amp; follow</h2>
             <ul className="mt-2.5 space-y-0.5 text-base">
               <li>
                 <a href={whatsappHref(settings.whatsappNumber)} target="_blank" rel="noreferrer" className="flex items-center gap-2 py-1 text-cream-100 transition-colors hover:text-gold-pale">
@@ -93,7 +93,7 @@ export default function Footer() {
               </li>
             </ul>
             <SocialLinks tone="dark" className="-ml-2.5 mt-1.5" />
-            <h2 className="mt-4 text-[1.6rem] leading-tight">Weekly classes</h2>
+            <h2 className="mt-4 text-[1.28rem] leading-tight">Weekly classes</h2>
             <ul className="mt-2.5 space-y-2 text-base">
               {TIMETABLE.venues.map((v) => (
                 <li key={v.id}>
@@ -113,7 +113,7 @@ export default function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div className="flex flex-col gap-2.5 border-t border-gold-pale/40 py-4 text-sm text-cream-100/90 md:flex-row md:items-center md:justify-between">
+        <div className="flex flex-col gap-2.5 rule-metal border-t py-4 text-sm text-cream-100/90 md:flex-row md:items-center md:justify-between">
           <ul className="grid grid-cols-2 gap-x-6 gap-y-1 sm:flex sm:flex-wrap">
             {LEGAL_LINKS.map((l) => (
               <li key={l.to}>

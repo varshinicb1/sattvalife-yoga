@@ -67,7 +67,7 @@ export default function CheckoutPage() {
           </Reveal>
 
           <Reveal className="mt-4">
-            <p className="border-l-2 border-amber-400 bg-cream-50 px-5 py-4 text-base text-ink-700">
+            <p className="glass-light rounded px-5 py-4 text-base text-ink-700">
               First time with us? Please fill in the{' '}
               <Link to="/registration" className="link-underline font-semibold">
                 short registration and health form
@@ -78,7 +78,7 @@ export default function CheckoutPage() {
         </div>
       </section>
 
-      <section className="section-y border-t border-forest-900/[0.07] bg-cream-50">
+      <section className="section-y">
         <div className="container-page">
           <SectionHeading align="center" title="Ways to pay" intro="Drop in whenever it suits you, or practise every week with Monthly Flow and cancel any time." />
           <div className="section-body">

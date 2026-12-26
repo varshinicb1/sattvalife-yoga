@@ -155,7 +155,7 @@ export default function BookingSheet({ request }: { request: BookingRequest }) {
                       }`}
                     >
                       <input type="radio" name="session" value={s.id} checked={active} disabled={closed} onChange={() => { setChosen(s.id); setError('') }} className="sr-only" />
-                      <span className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border ${active ? 'border-amber-400 bg-amber-300' : 'border-forest-900/25'}`}>
+                      <span className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border ${active ? 'border-amber-400 bg-metal' : 'border-forest-900/25'}`}>
                         {active && <span className="h-2 w-2 rounded-full bg-ink-950" />}
                       </span>
                       <span className="flex-1">

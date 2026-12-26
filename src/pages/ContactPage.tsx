@@ -81,7 +81,7 @@ export default function ContactPage() {
       </section>
 
       {/* Direct channels, as a slim band rather than a tall section of mostly air */}
-      <section aria-label="Ways to reach us" className="band-y border-y border-forest-900/[0.07] bg-cream-50">
+      <section aria-label="Ways to reach us" className="band-y">
         <ul className="container-page grid gap-5 md:grid-cols-2">
           {[
             {
@@ -127,7 +127,7 @@ export default function ContactPage() {
         </ul>
       </section>
 
-      <section className="section-y bg-cream-50">
+      <section className="section-y">
         <div className="container-page grid gap-5">
           <SectionHeading title="Where we teach" intro={`Classes in ${new Intl.ListFormat('en-GB').format(TIMETABLE.venues.map((v) => v.area))}, on the edge of Leicester. We send you the full address once your place is booked.`} />
           <div className="grid gap-4 lg:grid-cols-[1fr_1.4fr]">

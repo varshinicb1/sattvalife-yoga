@@ -153,8 +153,7 @@ export function ContactSection() {
   return (
     <EnquirySection
       id="get-in-touch"
-      className="bg-cream-50"
-      title="We would love to hear from you"
+            title="We would love to hear from you"
       text="Not sure which class suits you, or have an injury to mention? Ask us anything. We reply personally."
       aside={
         <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-1 lg:justify-self-end">

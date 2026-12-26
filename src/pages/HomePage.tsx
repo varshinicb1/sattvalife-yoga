@@ -24,7 +24,7 @@ export default function HomePage() {
       <Story />
       <Founders />
 
-      <section className="on-dark section-y bg-forest-600" aria-label="Our services">
+      <section className="on-dark section-y olive" aria-label="Our services">
         <ServiceMenu />
       </section>
 
@@ -34,7 +34,7 @@ export default function HomePage() {
       <WeeklySummary />
       <SoundRoom />
 
-      <section className="section-y bg-cream-100" aria-label="From the journal">
+      <section className="section-y" aria-label="From the journal">
         <div className="container-page">
           <div className="flex flex-col justify-between gap-3 md:flex-row md:items-end">
             <SectionHeading title="From the journal" intro="Simple practices you can use at home and at your desk." />

@@ -99,7 +99,7 @@ export default function CorporatePage() {
         </div>
       </section>
 
-      <section className="on-dark section-y bg-forest-600">
+      <section className="on-dark section-y olive">
         <div className="container-page grid gap-7 md:grid-cols-2 md:gap-12">
           {quotes.map((q, i) => (
             <Reveal key={q.author} delay={i * 0.1}>

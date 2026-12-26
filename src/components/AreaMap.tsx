@@ -23,7 +23,7 @@ export default function AreaMap() {
     )
   }
   return (
-    <div className={`${shell} flex flex-col items-center justify-center bg-cream-100 px-6 text-center`}>
+    <div className={`${shell} flex flex-col items-center justify-center bg-forest-900/[0.045] px-6 text-center`}>
       <MapPin className="h-9 w-9 text-amber-600" strokeWidth={1.5} aria-hidden="true" />
       <p className="mt-2 font-display text-2xl text-ink-900">{MAP.heading}</p>
       <button type="button" onClick={() => setShown(true)} className="btn-outline mt-4">

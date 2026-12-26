@@ -14,19 +14,19 @@ import { SERVICES, servicePath, type Service } from '@/data/content'
 export function ServiceMenu() {
   const [active, setActive] = useState(0)
   return (
-    <div className="container-page grid lg:grid-cols-[1.35fr_1fr] lg:gap-12">
+    <div className="container-page grid lg:grid-cols-[1.35fr_1fr] lg:gap-5">
       <div>
         <SectionHeading title="Our services" intro="On your own, as a couple, with friends, at work or for a day worth remembering." />
-        <ul className="section-body divide-y divide-gold-pale/40 border-y border-gold-pale/40">
+        <ul className="section-body panel rule-metal-rows divide-y px-4 sm:px-5">
           {SERVICES.map((s, i) => (
             <li key={s.slug}>
               <Link
                 to={servicePath(s.slug)}
                 onPointerEnter={() => setActive(i)}
                 onFocus={() => setActive(i)}
-                className="group grid grid-cols-[5rem_1fr] items-center gap-4 py-3.5 sm:grid-cols-[7rem_1fr] lg:grid-cols-[1fr_1.05fr_1.5rem] lg:gap-6 lg:py-4"
+                className="group grid grid-cols-[5rem_1fr] items-center gap-4 py-3.5 sm:grid-cols-[7rem_1fr] lg:grid-cols-[1fr_1.05fr_1.5rem] lg:gap-6 lg:py-3.5"
               >
-                <Photo slot={s.photo} className="!aspect-square w-full rounded lg:hidden" imgClassName="object-[50%_30%]" />
+                <Photo slot={s.photo} className="!aspect-square w-full rounded-xl lg:hidden" imgClassName="object-[50%_30%]" />
                 <div className="lg:contents">
                   <h3 className="text-xl leading-tight transition-colors group-hover:text-cream-50 sm:text-2xl">{s.name}</h3>
                   <p className="mt-1 text-base leading-snug text-cream-100 lg:mt-0">{s.summary}</p>
@@ -94,7 +94,7 @@ function ServiceCard({ service: s, as: Tag }: { service: Service; as: 'h2' | 'h3
 /** Closes every service page, so a visitor can move between services without the menu. */
 export function OtherServices({ current }: { current: string }) {
   return (
-    <section aria-label="Our other services" className="band-y border-t border-forest-900/[0.07] bg-cream-50">
+    <section aria-label="Our other services" className="band-y">
       <div className="container-page flex flex-col gap-3 lg:flex-row lg:items-center lg:gap-8">
         <h2 className="shrink-0 text-2xl">Our other services</h2>
         <ul className="flex flex-wrap gap-2">

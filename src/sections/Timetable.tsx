@@ -34,7 +34,7 @@ export function NextClass({ className = '' }: { className?: string }) {
 export function WeeklySummary() {
   const dates = useClassDates()
   return (
-    <section className="section-y bg-cream-50" aria-label="Weekly classes">
+    <section className="section-y" aria-label="Weekly classes">
       <div className="container-page section-split grid lg:grid-cols-2">
         <Reveal className="grid">
           <NextClass className="min-h-[15rem]" />
@@ -42,7 +42,7 @@ export function WeeklySummary() {
         <Reveal delay={0.1} className="lg:self-center">
           <h2 className="text-4xl leading-[1.12] sm:text-5xl lg:text-6xl">Practise with us each week</h2>
           <p className="lead mt-3 max-w-[46ch]">Small evening classes on the edge of Leicester. Every ability welcome, mats and props provided.</p>
-          <ul className="mt-5 divide-y divide-amber-500/50 border-y border-amber-500/50">
+          <ul className="mt-4 panel rule-metal-rows divide-y px-4 sm:px-5">
             {TIMETABLE.venues.map((v) => (
               <li key={v.id} className="grid gap-x-6 gap-y-0.5 py-3 sm:grid-cols-[11rem_1fr]">
                 <div>
@@ -57,7 +57,7 @@ export function WeeklySummary() {
               </li>
             ))}
           </ul>
-          <Link to={BOOK_LINK.to} className="btn-primary btn-lg mt-5 w-full sm:w-auto">
+          <Link to={BOOK_LINK.to} className="btn-primary btn-lg mt-4 w-full sm:w-auto">
             {BOOK_LINK.label}
           </Link>
         </Reveal>

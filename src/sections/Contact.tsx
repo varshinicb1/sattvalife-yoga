@@ -61,7 +61,7 @@ export function ContactForm({
       <div role="status" className="panel p-6 text-center sm:p-8">
         <CheckCircle2 className="mx-auto h-12 w-12 text-forest-600" strokeWidth={1.5} />
         <h3 className="mt-4 text-3xl">Thank you</h3>
-        <p className="mx-auto mt-2 max-w-sm text-ink-700/80">Your message is with us. Amisha or Nish will reply as soon as they can, usually within a day or two.</p>
+        <p className="mx-auto mt-2 max-w-sm text-ink-700">Your message is with us. Amisha or Nish will reply as soon as they can, usually within a day or two.</p>
         <button type="button" onClick={() => setStatus('idle')} className="btn-outline mt-5">
           Send another message
         </button>
@@ -86,7 +86,7 @@ export function ContactForm({
         </div>
         <div>
           <label htmlFor={`${id}-phone`} className="field-label">
-            Phone <span className="font-normal text-ink-700/80">(optional)</span>
+            Phone <span className="font-normal text-ink-700">(optional)</span>
           </label>
           <input id={`${id}-phone`} name="phone" type="tel" autoComplete="tel" inputMode="tel" className="field" />
         </div>
@@ -134,8 +134,8 @@ export function EnquirySection({
       <div className="container-page">
         <Reveal className="grid gap-5 lg:grid-cols-[1.2fr_0.8fr] lg:items-end lg:gap-12">
           <div>
-            <h2 className="text-4xl leading-[1.08] sm:text-5xl">{title}</h2>
-            <p className="mt-3 max-w-[60ch] text-lg leading-relaxed text-ink-700/80">{text}</p>
+            <h2 className="text-4xl leading-[1.1] sm:text-5xl">{title}</h2>
+            <p className="mt-3 max-w-[60ch] text-base leading-relaxed sm:text-lg sm:leading-relaxed text-ink-700">{text}</p>
           </div>
           {aside}
         </Reveal>
@@ -153,8 +153,7 @@ export function ContactSection() {
   return (
     <EnquirySection
       id="get-in-touch"
-      className="bg-cream-50"
-      title="We would love to hear from you"
+            title="We would love to hear from you"
       text="Not sure which class suits you, or have an injury to mention? Ask us anything. We reply personally."
       aside={
         <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-1 lg:justify-self-end">

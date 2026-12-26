@@ -10,7 +10,7 @@ export function RatingSummary() {
   return (
     <div>
       <div className="flex items-end gap-4">
-        <span className="font-serif text-7xl leading-none text-gold-pale sm:text-8xl">{RATING.value.toFixed(1)}</span>
+        <span className="font-display text-7xl leading-none text-metal sm:text-8xl">{RATING.value.toFixed(1)}</span>
         <div className="pb-2">
           <Stars className="h-5 w-5" label={`Rated ${RATING.value} out of 5`} />
           <p className="mt-1.5 flex items-center gap-2 text-sm">
@@ -73,14 +73,14 @@ export function ReviewsShowcase() {
     return () => window.clearInterval(timer)
   }, [playing, go])
 
-  const round = 'flex h-12 w-12 items-center justify-center rounded-full border border-forest-900/15 text-ink-700 transition-colors hover:border-amber-400 hover:bg-amber-300 hover:text-ink-950'
+  const round = 'flex h-11 w-11 items-center justify-center rounded-full border border-forest-900/15 text-ink-700 transition-colors hover:border-amber-400 hover:bg-metal hover:text-ink-950'
 
   return (
-    <section className="section-y bg-cream-100" aria-label="Google reviews">
+    <section className="section-y" aria-label="Google reviews">
       <div className="container-page">
-        <Reveal className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+        <Reveal className="flex flex-col gap-2 sm:gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <h2 className="text-4xl leading-[1.05] sm:text-5xl lg:text-6xl">Loved in Leicester</h2>
+            <h2 className="text-4xl leading-[1.12] sm:text-5xl lg:text-6xl">Loved in Leicester</h2>
             <a href={RATING.googleUrl} target="_blank" rel="noreferrer" className="group mt-3 flex w-fit flex-wrap items-center gap-x-2.5 gap-y-1 text-base text-ink-700">
               <GoogleG className="h-5 w-5" />
               <span className="font-semibold text-ink-900">{RATING.value.toFixed(1)}</span>
@@ -88,11 +88,11 @@ export function ReviewsShowcase() {
               <span className="link-underline group-hover:text-amber-700">{RATING.total} Google reviews</span>
             </a>
           </div>
-          <div className="flex items-center gap-3">
-            <button type="button" onClick={() => go(-1)} aria-label="Previous review" className={round}>
+          <div className="flex items-center gap-3 max-sm:flex-row-reverse max-sm:justify-between">
+            <button type="button" onClick={() => go(-1)} aria-label="Previous review" className={`${round} max-sm:hidden`}>
               <ArrowLeft className="h-5 w-5" />
             </button>
-            <button type="button" onClick={() => go(1)} aria-label="Next review" className={round}>
+            <button type="button" onClick={() => go(1)} aria-label="Next review" className={`${round} max-sm:hidden`}>
               <ArrowRight className="h-5 w-5" />
             </button>
             {!reduce && (
@@ -100,7 +100,7 @@ export function ReviewsShowcase() {
                 {paused ? <Play className="h-5 w-5" /> : <Pause className="h-5 w-5" />}
               </button>
             )}
-            <Link to="/reviews" className="link-underline ml-2 font-semibold text-ink-700">
+            <Link to="/reviews" className="link-underline font-semibold text-ink-700 max-sm:mr-auto sm:ml-2">
               Read them all
             </Link>
           </div>
@@ -132,13 +132,13 @@ function ReviewCard({ review, short = false }: { review: Review; short?: boolean
   return (
     <figure className="flex h-full flex-col panel card-pad">
       <Stars className="h-4 w-4" label={`${review.rating} out of 5 stars`} n={review.rating} />
-      <blockquote className="mt-3 flex-1 text-lg leading-relaxed text-ink-900">
+      <blockquote className="mt-3 flex-1 text-base leading-relaxed sm:text-lg sm:leading-relaxed text-ink-900">
         <p className={short ? 'line-clamp-6' : ''}>“{review.text}”</p>
       </blockquote>
-      <figcaption className="mt-4 flex items-center justify-between gap-3 border-t border-amber-500/40 pt-3">
+      <figcaption className="mt-4 flex items-center justify-between gap-3 rule-metal border-t pt-3">
         <span>
           <span className="block font-semibold text-ink-900">{review.author}</span>
-          {review.context && <span className="text-sm text-ink-700/70">{review.context}</span>}
+          {review.context && <span className="text-sm text-ink-700">{review.context}</span>}
         </span>
         <GoogleG className="h-5 w-5 shrink-0" />
       </figcaption>

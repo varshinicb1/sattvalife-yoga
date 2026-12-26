@@ -9,10 +9,9 @@ module.exports = {
         xs: '400px',
       },
       fontFamily: {
-        /* Self-hosted (@fontsource), imported in main.tsx. Display is drawn for large sizes only:
-           h1, h2 and big figures. Everything else, h3 included, is set in Text. */
-        serif: ['"Libre Caslon Display"', '"Libre Caslon Text Variable"', 'Georgia', 'serif'],
-        sans: ['"Libre Caslon Text Variable"', '"Libre Caslon Text"', 'Georgia', 'serif'],
+        /* Apple's own face on Apple devices, self-hosted Inter elsewhere; named in index.css */
+        display: ['var(--font-display)'],
+        sans: ['var(--font-text)'],
       },
       /* z-index scale: nav 40 · floating buttons 30 · cookie banner 50 · sheets/modals 60 · toasts 70 · grain overlay 80 */
       zIndex: {
@@ -27,9 +26,16 @@ module.exports = {
         /* Bumped up from Tailwind defaults — body copy read too small */
         xs: ['0.8125rem', { lineHeight: '1.25rem' }],    /* 13px, small labels */
         sm: ['0.9375rem', { lineHeight: '1.55rem' }],    /* 15px, small print */
-        base: ['1.0625rem', { lineHeight: '1.75rem' }],  /* 17px body: Caslon runs large */
+        base: ['1.0625rem', { lineHeight: '1.75rem' }],  /* 17px body */
         lg: ['1.1875rem', { lineHeight: '1.9rem' }],     /* 19px */
-        xl: ['1.3125rem', { lineHeight: '2rem' }],       /* 21px lead */
+        xl: ['1.25rem', { lineHeight: '1.85rem' }],      /* 20px lead */
+        /* Headings: the system face is drawn larger than a book serif, so these run a step below Tailwind's */
+        '2xl': ['1.3125rem', { lineHeight: '1.65rem' }],
+        '3xl': ['1.5rem', { lineHeight: '1.8rem' }],
+        '4xl': ['1.875rem', { lineHeight: '2.15rem' }],
+        '5xl': ['2.375rem', { lineHeight: '2.6rem' }],
+        '6xl': ['2.875rem', { lineHeight: '3.1rem' }],
+        '7xl': ['3.375rem', { lineHeight: '3.55rem' }],
       },
       colors: {
         /* Sage & Brass palette */
@@ -74,24 +80,24 @@ module.exports = {
           50: '#FDF7E8',
           100: '#F8EDD2',
           200: '#F0DCA8',
-          300: '#E3B95F',
-          400: '#C89018',
-          500: '#A8760F',
+          300: '#E0B04C',
+          400: '#C88E27',
+          500: '#A87312',
           600: '#7D5510',
           700: '#66450A',
         },
         gold: {
           /* Headings on olive: 5:1 on forest-600 */
-          pale: '#EBC878',
+          pale: '#F0CB78',
           /* One master gold, sampled from the lotus artwork (#C89018).
              400 is the mark; 600/700 are the legible text tints on cream
              (5.4:1 / 7.4:1); 200/300 are the tints that read on dark sections. */
           50: '#FDF7E8',
           100: '#F8EDD2',
           200: '#F0DCA8',
-          300: '#E3B95F',
-          400: '#C89018',
-          500: '#A8760F',
+          300: '#E0B04C',
+          400: '#C88E27',
+          500: '#A87312',
           600: '#7D5510',
           700: '#66450A',
         },
@@ -102,9 +108,9 @@ module.exports = {
           50: '#FDF7E8',
           100: '#F8EDD2',
           200: '#F0DCA8',
-          300: '#E3B95F',
-          400: '#C89018',
-          500: '#A8760F',
+          300: '#E0B04C',
+          400: '#C88E27',
+          500: '#A87312',
           600: '#7D5510',
           700: '#66450A',
         },
@@ -153,14 +159,15 @@ module.exports = {
         },
       },
       borderRadius: {
-        /* Panels, pictures and fields are cut almost square; only buttons and chips are round. */
-        '3xl': '3px',
-        '2xl': '3px',
-        xl: '3px',
-        lg: '3px',
-        md: '3px',
-        sm: '2px',
-        xs: '2px',
+        /* Soft, even corners, so glass reads as glass. Buttons and chips stay fully round. */
+        DEFAULT: '20px',
+        '3xl': '26px',
+        '2xl': '16px',
+        xl: '12px',
+        lg: '10px',
+        md: '8px',
+        sm: '6px',
+        xs: '4px',
       },
       boxShadow: {
         xs: "0 1px 2px 0 rgb(0 0 0 / 0.05)",

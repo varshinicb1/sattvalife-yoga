@@ -362,7 +362,7 @@ export default function PostureLabPage() {
             </div>
             <div>
               <p className="text-xs font-semibold uppercase tracking-wider text-forest-900/75">Your pose</p>
-              <h2 className="text-base font-serif font-bold text-forest-950">
+              <h2 className="text-base font-display font-bold text-forest-950">
                 {selectedAsanaId === 'auto' ? 'Any pose' : `${selectedAsana.name} (${selectedAsana.sanskritName})`}
               </h2>
             </div>
@@ -430,7 +430,7 @@ export default function PostureLabPage() {
               )}
 
               {cameraActive && (
-                <div className="pointer-events-none absolute top-4 right-4 z-20 hidden items-center sm:flex gap-1.5 rounded-full bg-forest-950/80 px-3.5 py-1.5 text-xs text-cream-100/80 backdrop-blur-md border border-cream-50/10">
+                <div className="pointer-events-none absolute top-4 right-4 z-20 hidden items-center sm:flex gap-1.5 rounded-full bg-forest-950/80 px-3.5 py-1.5 text-xs text-cream-100/90 backdrop-blur-md border border-cream-50/10">
                   <Shield className="h-3.5 w-3.5 text-emerald-400" />
                   <span>Stays on your device</span>
                 </div>
@@ -443,8 +443,8 @@ export default function PostureLabPage() {
                     <div className="absolute inset-0 rounded-full border-4 border-amber-500/20 border-t-amber-400 animate-spin" />
                     <Sparkles className="h-6 w-6 text-amber-400 animate-pulse" />
                   </div>
-                  <h2 className="font-serif text-lg text-cream-50">{modelStatus}</h2>
-                  <p className="mt-1 text-xs text-cream-100/70">This can take a few seconds the first time.</p>
+                  <h2 className="font-display text-lg text-cream-50">{modelStatus}</h2>
+                  <p className="mt-1 text-xs text-cream-100/90">This can take a few seconds the first time.</p>
                 </div>
               )}
 
@@ -454,8 +454,8 @@ export default function PostureLabPage() {
                   <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-amber-500/10 text-amber-400 border border-amber-500/20 shadow-inner">
                     <Camera className="h-8 w-8" />
                   </div>
-                  <h2 className="font-serif text-2xl text-cream-50 font-bold">Ready when you are</h2>
-                  <p className="mt-2 max-w-sm text-xs leading-relaxed text-cream-100/70">
+                  <h2 className="font-display text-2xl text-cream-50 font-bold">Ready when you are</h2>
+                  <p className="mt-2 max-w-sm text-xs leading-relaxed text-cream-100/90">
                     Pick a pose, then stand where the camera can see all of you, about 2 metres away. Your video never leaves your phone or computer.
                   </p>
 
@@ -543,7 +543,7 @@ export default function PostureLabPage() {
           {/* Asana Selector & Alignment Guidelines (5 Cols) */}
           <div className="space-y-4 lg:col-span-5">
             <div>
-              <h2 className="text-xl font-serif text-forest-900 font-bold">Pick a pose</h2>
+              <h2 className="text-xl font-display text-forest-900 font-bold">Pick a pose</h2>
               <p className="mt-1 text-sm text-forest-900/70">
                 Choose the pose you want to practise, or pick Any pose and we will work out which one you are in.
               </p>
@@ -561,7 +561,7 @@ export default function PostureLabPage() {
                 }`}
               >
                 <div className="flex w-full items-center justify-between">
-                  <span className="font-serif text-sm font-bold text-forest-950">Any pose</span>
+                  <span className="font-display text-sm font-bold text-forest-950">Any pose</span>
                   {selectedAsanaId === 'auto' && <CheckCircle2 className="h-4 w-4 text-amber-600" />}
                 </div>
                 <span className="text-xs text-forest-900/75 mt-1">We work out which one</span>
@@ -581,7 +581,7 @@ export default function PostureLabPage() {
                     }`}
                   >
                     <div className="flex w-full items-center justify-between">
-                      <span className="font-serif text-sm font-bold text-forest-950">{p.name}</span>
+                      <span className="font-display text-sm font-bold text-forest-950">{p.name}</span>
                       {isSelected && <CheckCircle2 className="h-4 w-4 text-amber-600" />}
                     </div>
                     <span className="text-xs italic text-forest-900/75">{p.sanskritName}</span>
@@ -599,7 +599,7 @@ export default function PostureLabPage() {
             <div className="card-pad rounded-3xl border border-forest-900/10 bg-white shadow-sm lg:col-span-7">
               <div className="border-b border-forest-900/10 pb-4">
                 <span className="text-xs uppercase tracking-wider text-amber-700 font-bold">{selectedAsana.category}</span>
-                <h3 className="font-serif text-2xl text-forest-950 mt-1 font-bold">{selectedAsana.name}</h3>
+                <h3 className="font-display text-2xl text-forest-950 mt-1 font-bold">{selectedAsana.name}</h3>
                 <p className="text-xs text-forest-900/75 italic">{selectedAsana.sanskritName} • {selectedAsana.difficulty}</p>
                 <p className="mt-3 text-xs sm:text-sm text-forest-900/80 leading-relaxed">{selectedAsana.description}</p>
                 <p className="mt-2 text-sm font-semibold text-forest-900/85">
@@ -638,8 +638,8 @@ export default function PostureLabPage() {
               <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-amber-400">
                 <Award className="h-4 w-4" /> Practise with a teacher
               </div>
-              <h3 className="font-serif text-xl text-cream-50 mt-2 font-bold">Practise it in class</h3>
-              <p className="mt-2 text-xs leading-relaxed text-cream-100/70">
+              <h3 className="font-display text-xl text-cream-50 mt-2 font-bold">Practise it in class</h3>
+              <p className="mt-2 text-xs leading-relaxed text-cream-100/90">
                 The Posture Lab is a practice aid. For hands-on corrections and a sequence built around your body, join a class or ask about private sessions.
               </p>
               <Link to="/services/individual-wellness" className="btn-ghost-light mt-4">

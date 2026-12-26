@@ -28,11 +28,7 @@ export default function CheckoutPage() {
     <>
       <PageHero
         compact
-        title={
-          <>
-            Save your <em>mat</em>
-          </>
-        }
+        title="Save your mat"
         intro="Pick a drop-in or Monthly Flow, pay securely through Stripe, and we will see you in class."
       />
 
@@ -67,7 +63,7 @@ export default function CheckoutPage() {
           </Reveal>
 
           <Reveal className="mt-4">
-            <p className="border-l-2 border-amber-400 bg-cream-50 px-5 py-4 text-base text-ink-700">
+            <p className="glass-light rounded px-5 py-4 text-base text-ink-700">
               First time with us? Please fill in the{' '}
               <Link to="/registration" className="link-underline font-semibold">
                 short registration and health form
@@ -78,14 +74,14 @@ export default function CheckoutPage() {
         </div>
       </section>
 
-      <section className="section-y border-t border-forest-900/[0.07] bg-cream-50">
+      <section className="section-y">
         <div className="container-page">
           <SectionHeading align="center" title="Ways to pay" intro="Drop in whenever it suits you, or practise every week with Monthly Flow and cancel any time." />
           <div className="section-body">
             <PlanCards />
           </div>
           <PaymentNote className="mt-6" />
-          <p className="mt-2 flex items-center justify-center gap-2 text-sm text-ink-700/70">
+          <p className="mt-2 flex items-center justify-center gap-2 text-sm text-ink-700">
             <ShieldCheck className="h-4 w-4 text-amber-600" strokeWidth={1.8} />
             Card details go straight to Stripe. We never see or store them.
           </p>

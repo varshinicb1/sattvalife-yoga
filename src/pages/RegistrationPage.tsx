@@ -10,7 +10,7 @@ function Field({ label, id, optional, children }: { label: string; id: string; o
   return (
     <div>
       <label htmlFor={id} className="field-label">
-        {label} {optional && <span className="font-normal text-ink-700/80">(optional)</span>}
+        {label} {optional && <span className="font-normal text-ink-700">(optional)</span>}
       </label>
       {children}
     </div>
@@ -20,7 +20,7 @@ function Field({ label, id, optional, children }: { label: string; id: string; o
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <fieldset className="border-t border-forest-900/[0.08] pt-5 first:border-t-0 first:pt-0">
-      <legend className="float-left mb-3 w-full font-serif text-2xl text-ink-900">{title}</legend>
+      <legend className="float-left mb-3 w-full font-display text-2xl text-ink-900">{title}</legend>
       <div className="clear-left grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{children}</div>
     </fieldset>
   )
@@ -72,7 +72,7 @@ export default function RegistrationPage() {
 
   if (status === 'sent') {
     return (
-      <section className="container-page flex min-h-[80dvh] items-center justify-center pt-[calc(84px+env(safe-area-inset-top))]">
+      <section className="container-page flex min-h-[80dvh] items-center justify-center pt-[calc(72px+env(safe-area-inset-top))] min-[1180px]:pt-20">
         <div role="status" className="max-w-lg py-16 text-center">
           <CheckCircle2 className="mx-auto h-14 w-14 text-forest-600" strokeWidth={1.4} />
           <h1 className="mt-6 text-5xl">Thank you for registering</h1>
@@ -204,9 +204,9 @@ export default function RegistrationPage() {
               </Section>
 
               <fieldset className="border-t border-forest-900/[0.08] pt-5">
-                <legend className="float-left mb-3 w-full font-serif text-2xl text-ink-900">Waiver & consent</legend>
+                <legend className="float-left mb-3 w-full font-display text-2xl text-ink-900">Waiver & consent</legend>
                 <div className="clear-left grid gap-4 lg:grid-cols-2 lg:gap-8">
-                <div className="max-h-64 space-y-3 overflow-y-auto rounded-2xl bg-cream-100 p-5 text-[0.95rem] leading-relaxed text-ink-700" data-lenis-prevent tabIndex={0} aria-label="Waiver text">
+                <div className="max-h-64 space-y-3 overflow-y-auto rounded-2xl bg-forest-900/[0.045] p-5 text-[0.95rem] leading-relaxed text-ink-700" data-lenis-prevent tabIndex={0} aria-label="Waiver text">
                   {REGISTRATION_FORM.waiver.map((p) => (
                     <p key={p.slice(0, 24)}>{p}</p>
                   ))}
@@ -229,7 +229,7 @@ export default function RegistrationPage() {
                   <label className="flex items-start gap-3 text-ink-900">
                     <input type="checkbox" name="photoConsent" className="mt-1 h-5 w-5 shrink-0 accent-forest-600" />
                     <span>
-                      {REGISTRATION_FORM.photoConsent} <span className="text-ink-700/80">(optional)</span>
+                      {REGISTRATION_FORM.photoConsent} <span className="text-ink-700">(optional)</span>
                     </span>
                   </label>
                 </div>

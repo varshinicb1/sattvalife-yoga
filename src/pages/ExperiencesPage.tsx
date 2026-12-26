@@ -30,7 +30,7 @@ function EventFields() {
       </div>
       <div>
         <label htmlFor={`${id}-date`} className="field-label">
-          Preferred date <span className="font-normal text-ink-700/80">(optional)</span>
+          Preferred date <span className="font-normal text-ink-700">(optional)</span>
         </label>
         <input id={`${id}-date`} name="x_Preferred_date" type="date" className="field" />
       </div>
@@ -72,11 +72,7 @@ export default function ExperiencesPage() {
     <>
       <PageHero
         eyebrow="Bespoke special occasion experiences"
-        title={
-          <>
-            Celebrate with <em>something calmer</em>
-          </>
-        }
+        title="Celebrate with something calmer"
         intro="Baby showers, birthdays, pre-wedding celebrations, wellness days and gatherings, hosted as a wellness experience your guests will remember. We come to you, across Leicestershire, London and UK wide, and curate the day around your group."
         photo="roomTable"
         crop="object-[60%_70%]"
@@ -89,12 +85,12 @@ export default function ExperiencesPage() {
 
       {/* Occasions */}
       <section className="section-y">
-        <div className="container-page grid gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+        <div className="container-page grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4 lg:gap-5">
           {CELEBRATION_OCCASIONS.map((o, i) => (
             <Reveal key={o.title} delay={i * 0.06}>
-              <article className="ruled h-full">
+              <article className="panel card-pad h-full">
                 <h2 className="text-3xl">{o.title}</h2>
-                <p className="mt-1.5 text-base leading-relaxed text-ink-700/85">{o.text}</p>
+                <p className="mt-1.5 text-base leading-relaxed text-ink-700">{o.text}</p>
               </article>
             </Reveal>
           ))}
@@ -102,18 +98,18 @@ export default function ExperiencesPage() {
       </section>
 
       {/* What we bring */}
-      <section className="section-y bg-cream-50">
+      <section className="section-y">
         <div className="container-page">
           <SectionHeading
             title="Build your session"
             intro="Mix movement, stillness and something to share. Every event is put together with you, so nothing here is a fixed package."
           />
-          <div className="section-body grid gap-6 lg:grid-cols-3 lg:gap-10">
+          <div className="section-body grid gap-3 sm:gap-4 lg:grid-cols-3 lg:gap-5">
             {CELEBRATION_MENU.map((group, i) => (
               <Reveal key={group.group} delay={i * 0.08}>
-                <article className="ruled h-full">
+                <article className="panel card-pad h-full">
                   <h3 className="text-2xl">{group.group}</h3>
-                  <p className="mt-1 text-base text-ink-700/75">{group.note}</p>
+                  <p className="mt-1 text-base text-ink-700">{group.note}</p>
                   <ul className="mt-3 space-y-2">
                     {group.items.map((item) => (
                       <li key={item} className="flex gap-3 text-base text-ink-900">
@@ -127,7 +123,7 @@ export default function ExperiencesPage() {
             ))}
           </div>
           <Reveal className="mt-5">
-            <p className="text-base text-ink-700/75">
+            <p className="text-base text-ink-700">
               Tell us the occasion and roughly how long you have, and we will suggest a shape for the session, then send a quote.
             </p>
           </Reveal>
@@ -140,7 +136,7 @@ export default function ExperiencesPage() {
         title="Tell us about your event"
         text="Every celebration is quoted individually, because they are all different. Share a few details and we will come back with ideas, availability and a price. No obligation."
         aside={
-          <ul className="space-y-1.5 text-base text-ink-700/85">
+          <ul className="space-y-1.5 text-base text-ink-700">
             {['We come to you, at home or a venue of your choice', 'Adapted for every guest, including complete beginners', 'We confirm what we bring and what the venue needs'].map((t) => (
               <li key={t} className="flex gap-3">
                 <Check className="mt-1.5 h-4 w-4 shrink-0 text-forest-600" strokeWidth={2.2} />

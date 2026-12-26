@@ -8,13 +8,13 @@ import { WeeklySummary } from '@/sections/Timetable'
 import { ReviewsShowcase } from '@/sections/Reviews'
 import { JournalTeaser } from '@/sections/Blog'
 import { ContactSection } from '@/sections/Contact'
-import { BreathRoom, SoundRoom } from '@/components/Rooms'
+import { SoundRoom } from '@/components/Rooms'
 import { SectionHeading } from '@/components/motion-primitives'
 
 /**
  * Brand first, booking last (client, 26 December 2026): what Sattva means, who is
  * behind it, what they offer, what people say, then this week's classes with the
- * page's one booking button. Olive rooms to look at stand between the cream
+ * page's one booking button. An olive room to look at stands between the cream
  * sections to read.
  */
 export default function HomePage() {
@@ -24,17 +24,16 @@ export default function HomePage() {
       <Story />
       <Founders />
 
-      <section className="on-dark section-y bg-forest-600" aria-label="Our services">
+      <section className="on-dark section-y olive" aria-label="Our services">
         <ServiceMenu />
       </section>
 
       <FocusAreas />
-      <BreathRoom />
       <ReviewsShowcase />
       <WeeklySummary />
       <SoundRoom />
 
-      <section className="section-y bg-cream-100" aria-label="From the journal">
+      <section className="section-y" aria-label="From the journal">
         <div className="container-page">
           <div className="flex flex-col justify-between gap-3 md:flex-row md:items-end">
             <SectionHeading title="From the journal" intro="Simple practices you can use at home and at your desk." />

@@ -3,12 +3,14 @@
 @tailwind utilities;
 
 /*
- * The look (26 December 2026, from the owner's homepage design): olive rooms and warm
- * cream paper, gold for headings on olive, Libre Caslon throughout.
- *   buttons & chips         full pill
- *   pictures, panels, forms cut square (3px)
- *   lists of text           ruled with a gold line (.ruled), not boxed
- *   .on-dark                put on any olive section: headings, links and buttons follow
+ * The look (26 December 2026, from the owner): olive rooms and warm cream light, polished
+ * gold, Apple's system font and frosted glass.
+ *   buttons & chips   full pill
+ *   .panel            a card: pale glass on the cream page
+ *   .glass-dark       smoked olive glass, for words over a picture or an olive band
+ *   .glass-light      pale glass that floats over moving content (menus, pop-ups)
+ *   .olive            an olive band, lit so that glass on it has something to catch
+ *   .on-dark          put on anything olive: headings, links and buttons follow
  */
 
 @layer base {
@@ -26,14 +28,19 @@
     --secondary-foreground: 78 20% 27%;
     --muted: 38 30% 94%;
     --muted-foreground: 78 10% 40%;
-    --accent: 42 79% 44%;             /* gold-400 #C89018, the master brand gold */
+    --accent: 42 79% 44%;             /* gold-400 #C88E27, the master brand gold */
     --accent-foreground: 26 40% 12%;
     --destructive: 0 72% 45%;
     --destructive-foreground: 38 30% 96%;
     --border: 78 15% 80%;
     --input: 78 15% 80%;
     --ring: 78 20% 27%;
-    --radius: 0.1875rem;
+    --radius: 0.625rem;
+    /* San Francisco may not be served from a website, so it is asked for by its system names,
+       which only Apple devices answer. Everyone else gets Inter, the closest open match. */
+    --font-text: -apple-system, BlinkMacSystemFont, 'Inter Variable', Inter, system-ui, sans-serif;
+    --font-display: var(--font-text);
+    --display-weight: 700;
     --sidebar-background: 38 30% 96%;
     --sidebar-foreground: 26 40% 12%;
     --sidebar-primary: 78 20% 27%;
@@ -54,7 +61,7 @@
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
     overscroll-behavior-y: none;
-    scroll-padding-top: 6rem;
+    scroll-padding-top: 5rem;
   }
 
   body {
@@ -65,30 +72,38 @@
     text-rendering: optimizeLegibility;
   }
 
+  /* One light behind the whole page: cream, with sun from the top right and sage from below.
+     Sections have no colour of their own, so words, cards and page always belong together. */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    height: 100lvh;
+    z-index: -1;
+    background:
+      radial-gradient(60rem 44rem at 96% -6%, rgb(240 203 120 / 0.55), transparent 70%),
+      radial-gradient(52rem 46rem at -8% 58%, rgb(171 180 131 / 0.5), transparent 70%),
+      radial-gradient(46rem 40rem at 104% 104%, rgb(200 176 120 / 0.42), transparent 70%),
+      #F4EEDF;
+  }
+
+  /* Headings are heavy enough to read at arm's length on a phone, on a picture too */
   h1, h2, h3, h4 {
-    @apply font-serif text-ink-900;
-    font-weight: 400;
-    letter-spacing: -0.014em;
+    @apply font-display text-ink-900;
+    font-weight: var(--display-weight);
+    letter-spacing: -0.024em;
     text-wrap: balance;
   }
-  h3, h4 {
-    @apply font-sans;
-    letter-spacing: -0.025em;
-  }
-  /* The display cut has no italic of its own, so a browser would fake one */
-  :is(h1, h2) em {
-    @apply font-sans;
-    letter-spacing: -0.045em;
+
+  .font-display {
+    font-weight: var(--display-weight);
+    letter-spacing: -0.024em;
   }
 
-  /* Nor a bold one, and small italics need the sturdier cut */
-  .font-serif:is(.italic, .font-medium, .font-semibold, .font-bold) {
-    @apply font-sans;
-  }
-
-  /* Its italic joins s and t with an old-fashioned loop that reads as a stray accent */
-  .italic, em, i {
-    font-variant-ligatures: no-common-ligatures;
+  /* Quotes run to several lines, so they sit one step lighter than headings */
+  blockquote.font-display {
+    font-weight: 600;
+    text-wrap: balance;
   }
 
   p {
@@ -126,27 +141,27 @@
      section-y: a full section. band-y: a slim band. section-body: from a heading to
      what it introduces. section-split: the gap in a two-column section. card-pad: inside a card. */
   .section-y {
-    @apply py-9 sm:py-10 lg:py-12;
+    @apply py-5 sm:py-6 lg:py-8;
   }
   .band-y {
-    @apply py-6 sm:py-7;
+    @apply py-4 sm:py-5;
   }
   .section-body {
-    @apply mt-5 sm:mt-7;
+    @apply mt-4 sm:mt-5;
   }
   .section-split {
-    @apply gap-6 lg:gap-12;
+    @apply gap-4 lg:gap-8;
   }
   .card-pad {
-    @apply p-5 sm:p-6;
+    @apply p-4 sm:p-5;
   }
 
   .eyebrow {
-    @apply text-base italic text-amber-600;
+    @apply text-base font-semibold text-amber-600;
   }
 
   .lead {
-    @apply text-lg leading-relaxed text-ink-700/85 sm:text-xl sm:leading-relaxed;
+    @apply text-base leading-normal text-ink-700 sm:text-lg sm:leading-normal;
   }
 
   /* ───── Buttons ───── */
@@ -160,18 +175,18 @@
      Every other action is an outline (btn-ghost-light on dark bands). Gold stays
      as the hover, current-page and selected-chip tint the client asked for. */
   .btn-primary {
-    @apply btn border border-amber-400/40 bg-amber-300 text-ink-950 shadow-soft hover:border-amber-300 hover:bg-amber-200 hover:shadow-lift;
+    @apply btn bg-metal border border-[#7A4C0B]/80 text-ink-950 hover:brightness-[1.07];
   }
   .btn-outline {
-    @apply btn border border-forest-600/70 text-ink-800 hover:border-amber-400 hover:bg-amber-300 hover:text-ink-950;
+    @apply btn border border-forest-900/20 bg-white/50 text-ink-800 shadow-[inset_0_1px_0_rgb(255_255_255/0.9)] hover:bg-metal hover:border-[#7A4C0B]/80 hover:text-ink-950;
   }
   .btn-ghost-light {
-    @apply btn border border-cream-50/60 text-cream-50 hover:border-amber-300 hover:bg-amber-300 hover:text-ink-950;
+    @apply btn border border-white/30 bg-white/[0.14] text-cream-50 shadow-[inset_0_1px_0_rgb(255_255_255/0.35)] hover:bg-metal hover:border-[#7A4C0B]/80 hover:text-ink-950;
   }
 
   /* Pill used for filters and checkbox/radio options. Hover = gold tint, selected = gold capsule. */
   .chip {
-    @apply inline-flex cursor-pointer items-center rounded-full border border-forest-900/15 px-5 py-2 text-[0.95rem] font-medium text-ink-700 transition-colors duration-200 hover:border-amber-300/70 hover:bg-amber-50 hover:text-amber-700;
+    @apply inline-flex cursor-pointer items-center rounded-full border border-forest-900/15 bg-white/50 px-4 py-2 text-[0.95rem] font-medium text-ink-700 transition-colors duration-200 hover:border-amber-300/70 hover:bg-amber-50 hover:text-amber-700;
   }
   .chip[aria-pressed='true'],
   .peer:checked + .chip {
@@ -190,22 +205,96 @@
     @apply mb-1.5 block text-sm font-semibold text-ink-700;
   }
   .field {
-    @apply w-full rounded-xl border border-forest-300/70 bg-white px-4 py-3 text-base text-ink-900 shadow-xs outline-none transition placeholder:text-ink-500/80 focus:border-forest-600 focus:ring-4 focus:ring-forest-600/15;
+    @apply w-full rounded-xl border border-forest-900/15 bg-white/80 px-4 py-3 text-base text-ink-900 shadow-xs outline-none transition placeholder:text-ink-500/80 focus:border-forest-600 focus:ring-4 focus:ring-forest-600/15;
   }
   .field-dark {
-    @apply w-full rounded-xl border border-cream-50/25 bg-cream-50/10 px-4 py-3 text-base text-cream-50 outline-none transition placeholder:text-cream-100/60 focus:border-amber-300 focus:ring-4 focus:ring-amber-300/20;
+    @apply w-full rounded-xl border border-white/25 bg-white/[0.12] px-4 py-3 text-base text-cream-50 outline-none transition placeholder:text-cream-100/80 focus:border-amber-300 focus:ring-4 focus:ring-amber-300/20;
   }
   .field-help {
-    @apply mt-1.5 text-sm text-ink-600/80;
+    @apply mt-1.5 text-sm text-ink-700;
   }
 
-  /* A box, for things you act on: a class to book, a plan, a form. */
+  /* ───── Glass ─────
+     Panels sit on the page's own soft light, where a blur would show nothing, so they skip it:
+     blurring many cards makes a phone stutter. Only glass over pictures or moving content blurs. */
   .panel {
-    @apply rounded border border-forest-900/15 bg-cream-50;
+    @apply rounded border border-white/80;
+    background: linear-gradient(160deg, rgb(255 255 255 / 0.78), rgb(255 255 255 / 0.46));
+    box-shadow: inset 0 1px 0 #fff, 0 1px 2px rgb(60 44 16 / 0.05), 0 10px 28px -14px rgb(60 44 16 / 0.22);
   }
-  /* Words that belong side by side: a gold line above each instead of a box around it. */
-  .ruled {
-    @apply border-t border-amber-500/70 pt-4;
+  .glass-light {
+    @apply border border-white/80;
+    background: linear-gradient(170deg, rgb(255 253 247 / 0.86), rgb(250 245 233 / 0.74));
+    -webkit-backdrop-filter: blur(24px) saturate(1.8);
+    backdrop-filter: blur(24px) saturate(1.8);
+    box-shadow: inset 0 1px 0 #fff, 0 12px 32px -12px rgb(40 32 12 / 0.3);
+  }
+  .glass-dark {
+    @apply border border-white/20;
+    background: linear-gradient(160deg, rgb(52 57 33 / 0.66), rgb(30 33 18 / 0.72));
+    -webkit-backdrop-filter: blur(22px) saturate(1.6);
+    backdrop-filter: blur(22px) saturate(1.6);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.28), 0 14px 36px -14px rgb(12 14 6 / 0.6);
+  }
+  /* The menu bar. On phones and tablets it is a solid strip, so words passing under it
+     never read through; on wide screens it floats as a capsule. */
+  .menu-glass {
+    border-width: 0 0 1px;
+  }
+  .glass-light.menu-glass { background: rgb(250 245 233); box-shadow: 0 1px 0 rgb(60 44 16 / 0.08); }
+  .glass-dark.menu-glass { background: rgb(47 52 30); box-shadow: none; }
+  @media (min-width: 1180px) {
+    .menu-glass { @apply rounded-full border; }
+    .glass-light.menu-glass {
+      background: linear-gradient(170deg, rgb(255 253 247 / 0.94), rgb(250 245 233 / 0.88));
+      box-shadow: inset 0 1px 0 #fff, 0 12px 32px -12px rgb(40 32 12 / 0.3);
+    }
+    .glass-dark.menu-glass {
+      background: linear-gradient(160deg, rgb(52 57 33 / 0.78), rgb(30 33 18 / 0.84));
+      box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.28), 0 14px 36px -14px rgb(12 14 6 / 0.6);
+    }
+  }
+  /* Depth. On wide screens cards swing up into place as they scroll in and lean towards a mouse (useTilt.ts);
+     pictures behind words drift slower than the page. All of it runs off the main thread. */
+  @media (prefers-reduced-motion: no-preference) {
+    main .panel:not(form) {
+      transform: perspective(1000px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+      transition: --tilt-x 0.35s ease-out, --tilt-y 0.35s ease-out, border-color 0.3s;
+    }
+    @supports (animation-timeline: view()) {
+      @media (min-width: 1024px) {
+      main .panel:not(form) {
+        animation: cardRise linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 90%;
+      }
+      }
+      .room > :is(.room-picture, .bowl-frame) {
+        animation: roomDrift linear both;
+        animation-timeline: view();
+      }
+    }
+  }
+
+  /* No blur to rely on, or a visitor who asked for less see-through: nearly solid instead */
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .glass-light { background: #FAF5E9; }
+    .glass-dark { background: #2C311D; }
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    .panel, .glass-light { background: #FAF5E9; }
+    .glass-dark { background: #2C311D; }
+  }
+  .olive .panel {
+    @apply border-white/20;
+    background: linear-gradient(160deg, rgb(255 255 255 / 0.15), rgb(255 255 255 / 0.06));
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.28), 0 14px 32px -16px rgb(12 14 6 / 0.6);
+  }
+  .olive {
+    background:
+      radial-gradient(40rem 26rem at 92% -10%, rgb(224 176 76 / 0.34), transparent 70%),
+      radial-gradient(36rem 28rem at 4% 110%, rgb(133 144 92 / 0.55), transparent 70%),
+      linear-gradient(165deg, #4B5036, #2F3520);
   }
 
   /* ───── Olive sections ───── */
@@ -214,6 +303,10 @@
   }
   .on-dark :is(h1, h2, h3) {
     @apply text-gold-pale;
+  }
+  /* Gold lettering catches the light like the lotus. Headings given their own colour keep it. */
+  .on-dark:not(.room) :is(h1, h2, h3):not([class*='text-ink'], [class*='text-cream']) {
+    @apply text-metal;
   }
   .on-dark :focus-visible {
     outline-color: #EBC878;
@@ -225,13 +318,16 @@
     @apply text-cream-100;
   }
   .on-dark .btn-outline {
-    @apply border-cream-50/60 text-cream-50 hover:border-amber-300 hover:text-ink-950;
+    @apply border-white/30 bg-white/[0.14] text-cream-50 shadow-[inset_0_1px_0_rgb(255_255_255/0.35)] hover:text-ink-950;
   }
 
   /* ───── Rooms: a whole picture, edge to edge, with words on its wall ───── */
   .room {
     @apply on-dark relative isolate flex flex-col overflow-hidden bg-forest-800;
-    text-shadow: 0 1px 18px rgb(38 43 26 / 0.55);
+  }
+  /* Gold on a lit wall is too faint; words on a picture are cream */
+  .room :is(h1, h2, .lead) {
+    @apply text-cream-50;
   }
   .room :is(.btn, button) {
     text-shadow: none;
@@ -313,9 +409,6 @@
   .text-balance {
     text-wrap: balance;
   }
-  .glass {
-    @apply border border-white/60 bg-white/70 backdrop-blur-xl;
-  }
   .scrollbar-none {
     scrollbar-width: none;
   }
@@ -326,6 +419,33 @@
 
 /* ───── Metallic brass click shimmer (buttons only) ───── */
 @layer components {
+  /* ───── Polished gold, sampled from real gilding (dark #734100 to glint #FFED99) ─────
+     bg-metal fills, text-metal letters, rule-metal lines. Flat amber is for small marks only. */
+  .bg-metal {
+    background-color: #D29A35;
+    background-image: linear-gradient(100deg, #D9A441 0%, #E3B454 22%, #D19A36 48%, #C68D2A 68%, #DBA845 100%);
+    box-shadow: inset 0 0 0 1px rgb(255 226 140 / 0.55), 0 1px 2px rgb(60 38 4 / 0.28);
+  }
+  .text-metal {
+    color: #F0CB78;
+    padding-bottom: 0.14em;
+    margin-bottom: -0.14em;
+    background-image: linear-gradient(102deg, #E9BE62 0%, #DDAA45 24%, #F2D083 42%, #DFAE4C 62%, #D7A23C 78%, #EBC36B 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .rule-metal,
+  .rule-metal.rule-rows > *,
+  .rule-metal-rows > * {
+    border-image: linear-gradient(90deg, #B57F1D, #EFCB74 24%, #C88E27 52%, #F0CC76 78%, #B57F1D) 1;
+  }
+  @media (forced-colors: active) {
+    .text-metal {
+      -webkit-text-fill-color: currentColor;
+      background: none;
+    }
+  }
   .gold-click {
     overflow: hidden;
     isolation: isolate;
@@ -334,7 +454,7 @@
     content: '';
     position: absolute;
     inset: 0;
-    background: linear-gradient(135deg, transparent 30%, #E0B75A 45%, #F3E0AE 50%, #C89018 55%, transparent 70%);
+    background: linear-gradient(135deg, transparent 30%, #E0B04C 45%, #FFF0B8 50%, #C88E27 55%, transparent 70%);
     background-size: 300% 300%;
     opacity: 0;
     pointer-events: none;
@@ -342,6 +462,24 @@
   .gold-click:active::after {
     animation: goldShimmer 0.5s ease-out forwards;
   }
+}
+@property --tilt-x {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+@property --tilt-y {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+@keyframes cardRise {
+  from { transform: perspective(1000px) translateY(36px) rotateX(-16deg) scale(0.95); }
+  to   { transform: perspective(1000px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y)); }
+}
+@keyframes roomDrift {
+  from { transform: translateY(-5%) scale(1.12); }
+  to   { transform: translateY(5%) scale(1.12); }
 }
 @keyframes bowlRing {
   from { transform: translate(-50%, -50%) scale(0.9); opacity: 0.9; }

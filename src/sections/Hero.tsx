@@ -31,7 +31,7 @@ export default function Hero() {
   const enter = reduce ? {} : { initial: { y: 14 }, animate: { y: 0 }, transition: { duration: 0.8, ease: EASE } }
 
   return (
-    <section ref={room} className="room min-h-[min(100svh,46rem)] sm:min-h-[min(100svh,60rem)]">
+    <section ref={room} className="room min-h-[min(100svh,41rem)] sm:min-h-[min(100svh,46rem)]">
       <Photo slot="heroPortrait" priority tall className="room-picture" imgClassName="object-[60%_100%] sm:object-[70%_60%]" />
       {motionOk && (
         <m.div aria-hidden="true" className="room-picture" style={{ opacity: late }}>
@@ -42,23 +42,23 @@ export default function Hero() {
         aria-hidden="true"
         className={`room-veil ${
           scene
-            ? 'bg-[linear-gradient(180deg,rgb(38_42_24/0.66),rgb(38_42_24/0.46)_46%,transparent_68%)] sm:bg-[linear-gradient(100deg,rgb(38_42_24/0.66),rgb(38_42_24/0.36)_40%,transparent_64%),linear-gradient(180deg,rgb(38_42_24/0.5),transparent_150px)]'
-            : 'bg-[linear-gradient(180deg,rgb(38_42_24/0.75),rgb(38_42_24/0.45))] sm:bg-[linear-gradient(100deg,rgb(38_42_24/0.8),rgb(38_42_24/0.3)_70%)]'
+            ? 'sm:bg-[linear-gradient(100deg,rgb(28_31_16/0.4),transparent_60%)]'
+            : 'bg-[linear-gradient(180deg,rgb(28_31_16/0.86),rgb(28_31_16/0.7))] sm:bg-[linear-gradient(100deg,rgb(28_31_16/0.86),rgb(28_31_16/0.45)_70%)]'
         }`}
       />
 
-      <div className="container-page flex flex-1 flex-col pt-[calc(92px+env(safe-area-inset-top))] sm:justify-center sm:pb-[20svh]">
-        <m.div {...enter} className="max-w-[46rem]">
-          <p className="text-base italic text-cream-100 sm:text-xl">{brand.tagline}</p>
-          <h1 className="mt-1.5 text-[2.7rem] leading-[1.02] xs:text-[3rem] sm:mt-3 sm:text-7xl lg:text-[5.25rem]">{STORY.hero.title}</h1>
-          <p className="mt-3 max-w-[46ch] text-base text-cream-50 sm:mt-5 sm:text-lg">{STORY.hero.text}</p>
+      <div className="container-page flex flex-1 flex-col pb-6 pt-[calc(76px+env(safe-area-inset-top))] min-[1180px]:pt-20 sm:justify-center sm:pb-8">
+        <m.div {...enter} className="glass-dark w-fit max-w-[40rem] rounded-3xl p-4 sm:p-7">
+          <p className="text-base font-semibold text-gold-pale sm:text-xl">{brand.tagline}</p>
+          <h1 className="mt-1.5 text-[1.88rem] leading-[1.1] xs:text-[2.08rem] sm:mt-3 sm:text-6xl sm:leading-[1.08] lg:text-[3.4rem] lg:leading-[1.06]">{STORY.hero.title}</h1>
+          <p className="mt-3 max-w-[46ch] text-[1.0625rem] font-medium leading-relaxed text-cream-50 sm:mt-4 sm:text-lg sm:leading-relaxed">{STORY.hero.text}</p>
 
-          <div className="mt-4 flex flex-col items-start gap-4 sm:mt-7 sm:flex-row sm:items-center sm:gap-7">
+          <div className="mt-4 flex flex-col items-start gap-4 sm:mt-5 sm:flex-row sm:items-center sm:gap-7">
             <a href="#sattva" className="btn-ghost-light btn-lg">
               {STORY.hero.cta}
               <ArrowDown className="h-4 w-4" />
             </a>
-            <a href={RATING.googleUrl} target="_blank" rel="noreferrer" className="group flex w-fit items-center gap-2.5 text-sm text-cream-50">
+            <a href={RATING.googleUrl} target="_blank" rel="noreferrer" className="group flex w-fit items-center gap-2.5 text-sm font-semibold text-cream-50">
               <GoogleG className="h-5 w-5" />
               <Stars className="h-3.5 w-3.5" label={`Rated ${RATING.value} out of 5 on Google`} />
               <span className="group-hover:text-gold-pale">

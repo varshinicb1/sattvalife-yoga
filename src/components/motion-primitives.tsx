@@ -3,9 +3,12 @@ import { m, useReducedMotion } from 'framer-motion'
 
 const EASE = [0.22, 1, 0.36, 1] as const
 
+/* A thumb scrolls faster than a fade: on phones and tablets it left blank gaps, so content is simply there. */
+const WIDE = window.matchMedia('(min-width: 1024px)').matches
+
 /**
  * Fades content up as it enters the viewport (once). Collapses to a plain div
- * under prefers-reduced-motion. `amount` is kept low so tall blocks still trigger.
+ * on phones and under prefers-reduced-motion. `amount` is kept low so tall blocks still trigger.
  */
 export function Reveal({
   children,
@@ -19,7 +22,7 @@ export function Reveal({
   y?: number
 }) {
   const reduce = useReducedMotion()
-  if (reduce) return <div className={className}>{children}</div>
+  if (reduce || !WIDE) return <div className={className}>{children}</div>
   return (
     <m.div
       initial={{ opacity: 0, y }}
@@ -54,7 +57,7 @@ export function SectionHeading({
     <Reveal className={`${centered ? 'mx-auto text-center' : ''} max-w-3xl ${className}`}>
       {eyebrow && <p className="eyebrow mb-2.5">{eyebrow}</p>}
       <Tag
-        className="text-4xl leading-[1.05] sm:text-5xl lg:text-6xl"
+        className="text-4xl leading-[1.12] sm:text-5xl lg:text-6xl"
       >
         {title}
       </Tag>
@@ -91,12 +94,12 @@ export function GoogleG({ className = 'h-5 w-5' }: { className?: string }) {
   )
 }
 
-/** The original gold lotus from the Sattvalife logo, cropped from public/images/lotus.png. */
+/** The original Sattvalife lotus (public/images/lotus.png), same outline, finished in polished gold. */
 export function LotusMark({ className = 'h-6 w-auto' }: { className?: string }) {
   return (
     <img
-      src="/images/opt/lotus-mark-96.webp"
-      srcSet="/images/opt/lotus-mark-96.webp 96w, /images/opt/lotus-mark-192.webp 192w"
+      src="/images/opt/lotus-gold-96.webp"
+      srcSet="/images/opt/lotus-gold-96.webp 96w, /images/opt/lotus-gold-192.webp 192w, /images/opt/lotus-gold-288.webp 288w"
       sizes="80px"
       width={96}
       height={52}

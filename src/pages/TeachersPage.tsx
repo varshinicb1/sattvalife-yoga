@@ -13,7 +13,7 @@ export default function TeachersPage() {
         title="Who we are & what we stand for"
         intro="Sattvalife was founded to share yoga as it changed our own lives: gently, personally, and with room for every body."
         photo="serviceWomen"
-        crop="object-[50%_35%]"
+        crop="object-[50%_8%]"
       />
 
       <section className="section-y">
@@ -24,10 +24,10 @@ export default function TeachersPage() {
 
       <WelcomeFull />
 
-      <section className="on-dark section-y bg-forest-600 text-center">
+      <section className="on-dark section-y olive text-center">
         <div className="container-page">
           <Reveal>
-            <blockquote className="mx-auto max-w-3xl text-2xl italic leading-snug text-gold-pale sm:text-4xl sm:leading-snug">“{JOURNEY.quote}”</blockquote>
+            <blockquote className="mx-auto max-w-3xl font-display text-2xl leading-snug text-gold-pale sm:text-4xl sm:leading-snug">“{JOURNEY.quote}”</blockquote>
             <Link to="/services" className="btn-ghost-light btn-lg mt-5">
               Explore our services
             </Link>

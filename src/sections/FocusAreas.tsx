@@ -8,7 +8,7 @@ import { FOCUS_AREAS } from '@/data/content'
 export default function FocusAreas() {
   const [paused, setPaused] = useState(false)
   return (
-    <section className="section-y bg-cream-100" aria-label="Back, belly and breath">
+    <section className="section-y" aria-label="Back, belly and breath">
       <div className="container-page section-split grid lg:grid-cols-[1.1fr_1fr] lg:items-center">
         <Reveal className="relative overflow-hidden rounded">
           <Photo slot="homeMat" className="!aspect-[16/10] w-full lg:!aspect-[5/4]" />
@@ -16,14 +16,14 @@ export default function FocusAreas() {
           <FootageToggle slot="homeMat" paused={paused} onToggle={() => setPaused((p) => !p)} className="bottom-3 right-3" />
         </Reveal>
         <Reveal delay={0.1}>
-          <h2 className="text-4xl leading-[1.05] sm:text-5xl lg:text-6xl">
-            Back, belly <em className="mr-[0.08em]">&amp;</em> breath
+          <h2 className="text-4xl leading-[1.12] sm:text-5xl lg:text-6xl">
+            Back, belly &amp; breath
           </h2>
           <p className="lead mt-3 max-w-[46ch]">Every class is built around our three key focus areas, so each flow leaves you stronger, lighter and calmer.</p>
-          <dl className="mt-5 divide-y divide-amber-500/50 border-y border-amber-500/50">
+          <dl className="mt-4 panel rule-metal-rows divide-y px-4 sm:px-5">
             {FOCUS_AREAS.areas.map((area, i) => (
               <div key={area} className="grid grid-cols-[6.5rem_1fr] items-baseline gap-4 py-3 sm:grid-cols-[9rem_1fr]">
-                <dt className="font-serif text-3xl leading-tight text-ink-900 sm:text-4xl">{area}</dt>
+                <dt className="font-display text-3xl leading-tight text-ink-900 sm:text-4xl">{area}</dt>
                 <dd className="text-base text-ink-700 sm:text-lg">{FOCUS_AREAS.benefits[i]}.</dd>
               </div>
             ))}

@@ -45,7 +45,7 @@ export default function Photo({
         {/* Soft gold glow and a watermark lotus, so the plate has depth rather than a flat fill. */}
         <div className="pointer-events-none absolute -top-1/4 left-1/2 h-3/4 w-[140%] -translate-x-1/2 rounded-full bg-amber-300/15 blur-3xl" aria-hidden="true" />
         <img
-          src="/images/opt/lotus-192.png"
+          src="/images/opt/lotus-gold-192.webp"
           alt=""
           aria-hidden="true"
           width={192}
@@ -56,7 +56,7 @@ export default function Photo({
           <PlateIllustration art={photo.art} />
         </span>
         {photo.plateLine && (
-          <p className="relative mt-6 max-w-[15rem] text-lg italic leading-snug text-cream-100/90 sm:text-xl">
+          <p className="relative mt-6 max-w-[15rem] text-lg leading-snug text-cream-100/90 sm:text-xl">
             {photo.plateLine}
           </p>
         )}
@@ -73,7 +73,7 @@ export default function Photo({
         aria-label={photo.alt}
       >
         <img
-          src="/images/opt/lotus-192.png"
+          src="/images/opt/lotus-gold-192.webp"
           alt=""
           aria-hidden="true"
           width={192}

@@ -46,6 +46,6 @@ Old WordPress URLs (`/about-us`, `/terms-and-conditions`, the three blog posts, 
 
 ## Before announcing the site
 
-- **Stripe is still in test mode.** Create live Payment Links (Drop-in £10, Monthly Flow £35, Sattvalife@Work) in the Stripe dashboard, set each one's "After payment" redirect to `https://sattvalife.yoga/?checkout=success`, and paste them into the admin app (Settings → Stripe). Until then real cards are declined.
+- **Stripe is still in test mode**, so real cards are declined. Follow [docs/STRIPE.md](docs/STRIPE.md).
 - **Forms** (contact, newsletter, registration, events) post to the CMS Worker `sattvalife-cms.cbvarshini1.workers.dev`. It currently allows any origin (`Access-Control-Allow-Origin: *`, checked 2026-12-01). Send a test message from the live site and confirm it arrives.
 - **Google Search Console:** add `sattvalife.yoga` and submit `https://sattvalife.yoga/sitemap.xml`.

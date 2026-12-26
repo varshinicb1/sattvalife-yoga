@@ -26,3 +26,7 @@ dist-ssr
 # Firebase deploy cache
 .firebase/
 .superpowers/
+
+# Playwright
+test-results/
+playwright-report/

@@ -14,13 +14,13 @@ Guide for coding agents and developers picking up this repository. Read [README.
 2. You looked at the affected pages in `npm run preview` at phone width (390px) and desktop width.
 3. Copy follows the brand rules below. No stock photos, no invented reviews, prices or claims.
 4. If you changed how static assets are cached or which files the app shell needs, bump `CACHE` in `public/sw.js` (for example `sattvalife-v8` to `sattvalife-v9`), otherwise returning visitors get stale files.
-5. If you add or rename a route, update `src/App.tsx`, `public/sitemap.xml`, the nav in `src/lib/nav.ts` if it belongs there, and add a 301 in `firebase.json` and `public/_redirects` for any URL that used to exist.
+5. If you add or rename a route, update `src/App.tsx`, `src/lib/pageMeta.ts` (without an entry there the URL answers 404), `public/sitemap.xml`, the nav in `src/lib/nav.ts` if it belongs there, and add a 301 in `firebase.json` and `public/_redirects` for any URL that used to exist.
 
 ## Architecture
 
 Static single-page app. No server code in this repo.
 
-- **Routing:** `src/App.tsx` (React Router 7). Home is eager; other pages are `lazy()`. Both hosts fall back to `index.html`. The 301 redirects from the old WordPress URLs (`/about-us`, blog posts, `/feed`, sitemaps) live in `firebase.json` (Firebase) **and** `public/_redirects` (Cloudflare Pages); headers in `firebase.json` and `public/_headers`. Keep both copies in sync; the redirects preserve Google rankings.
+- **Routing:** `src/App.tsx` (React Router 7). Home is eager; other pages are `lazy()`. The build writes one HTML file per page (`build/page-html.ts`, a Vite plugin) with that page's title, description and link-preview tags from `src/lib/pageMeta.ts`, because WhatsApp, Facebook and similar do not run JavaScript. It also writes `404.html`, so both hosts answer unknown URLs with a real 404; there is no catch-all fallback to `index.html`. Blog posts added in the admin app get their own file on the next build; until then their URL shows the post but answers 404. The 301 redirects from the old WordPress URLs (`/about-us`, blog posts, `/feed`, sitemaps) live in `firebase.json` (Firebase) **and** `public/_redirects` (Cloudflare Pages); headers in `firebase.json` and `public/_headers`. Keep both copies in sync; the redirects preserve Google rankings.
 - **Content:** almost all copy is plain data in `src/data/content.ts` (brand, contact, socials, timetable, classes, practices, instructors, reviews, FAQs, celebrations, blog posts). Change copy there, not in JSX.
 - **Photos:** `src/data/photos.ts` is a registry of every image slot with its crop ratio and the shot it needs. Slots with `src: null` render a branded plate instead of a gap. Use `<Photo slot="..."/>` (`src/components/Photo.tsx`). Images live in `public/images/`; prefer WebP with a `srcSet`.
 - **CMS overlay:** `src/hooks/useCmsContent.ts` fetches owner edits from the CMS Worker at `https://sattvalife-cms.cbvarshini1.workers.dev` and overlays them on the defaults in `content.ts` and `config.ts`. If the Worker is down, the bundled defaults show. Public forms (contact, newsletter, registration, events) POST to the same Worker via `src/lib/api.ts`, with a honeypot field and a timeout.
@@ -44,7 +44,7 @@ Static single-page app. No server code in this repo.
 - Classes: the Thursday Thurnby class is retired. The only weekly class is Oadby, Tuesday 6:30-7:30pm, Trinity Methodist Church. Elsewhere say new classes are coming soon and invite sign-ups.
 - Real photos and real Google reviews only. No stock imagery, no made-up testimonials. No prices on celebration/event flyers.
 - Social icons in their original brand colours, no white discs, no floating social sidebar. Include Google Reviews.
-- Keep: dismissible newsletter popup with consent, sticky Book Now, a home link always reachable.
+- Keep: dismissible newsletter popup with consent (shown once per browser, never while booking, paying or in the Posture Lab), sticky Book Now, a home link always reachable.
 - Do not publish personal phone numbers. The public WhatsApp number is the one in `CONTACT` in `content.ts`.
 
 ## Deploy status (2026-12-01)

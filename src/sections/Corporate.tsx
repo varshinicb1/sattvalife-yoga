@@ -1,12 +1,12 @@
 import { Link } from 'react-router'
 import { ArrowRight } from 'lucide-react'
 import { Reveal } from '@/components/motion-primitives'
-import { CORPORATE, REVIEWS } from '@/data/content'
+import { CORPORATE, CORPORATE_REVIEW } from '@/data/content'
 
 /** Home: the one deep-forest band on the page, for Sattvalife@Work. */
 export function CorporateTeaser() {
   const photo = CORPORATE.images[0]
-  const quote = REVIEWS.find((r) => r.author === 'Sally Cook')
+  const quote = CORPORATE_REVIEW
 
   return (
     <section className="section-y relative overflow-hidden bg-forest-900 text-cream-50">

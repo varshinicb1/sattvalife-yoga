@@ -4,10 +4,12 @@ import { ArrowRight, Check, X } from 'lucide-react'
 import { HONEYPOT, submitForm } from '@/lib/api'
 import { useConsent } from '@/lib/consent'
 import { ANALYTICS_ENABLED } from '@/hooks/usePostHog'
+import { useBookingRequest } from '@/lib/bookingStore'
+import { CHECKOUT_RETURN_PARAM } from '@/config'
 
 const KEY = 'sattvalife_newsletter_prompt'
-/** Pages where the visitor is already filling something in; do not interrupt. */
-const QUIET = ['/registration', '/contact', '/privacy', '/cookies', '/terms', '/accessibility']
+/** Pages where the visitor is booking, filling something in or on camera; do not interrupt. */
+const QUIET = ['/checkout', '/join', '/book', '/posture-lab', '/registration', '/contact', '/privacy', '/cookies', '/terms', '/accessibility']
 
 function alreadyAnswered(): boolean {
   try {
@@ -18,7 +20,7 @@ function alreadyAnswered(): boolean {
   }
 }
 
-function remember(value: 'dismissed' | 'subscribed') {
+function remember(value: 'shown' | 'dismissed' | 'subscribed') {
   try {
     localStorage.setItem(KEY, value)
   } catch {
@@ -32,19 +34,29 @@ function remember(value: 'dismissed' | 'subscribed') {
  * consent explicitly with a required checkbox rather than treating the email
  * address as permission on its own (UK PECR).
  *
- * It waits for a real signal of interest (time on site or half the page) and
- * remembers the answer, so nobody is asked twice.
+ * It waits for a real signal of interest (time on site or half the page) and is
+ * shown once per browser, answered or not. It never appears while someone is
+ * booking or paying: not on the quiet pages, not once the booking sheet has been
+ * opened, and not on the way back from Stripe. On phones it starts as a slim bar
+ * and only opens the form when asked.
  */
 export default function NewsletterPopup() {
   const id = useId()
   const { pathname } = useLocation()
   const consent = useConsent()
+  const booking = useBookingRequest()
   const [open, setOpen] = useState(false)
+  const [expanded, setExpanded] = useState(false)
+  /** True for the rest of the visit once the visitor has started, or just finished, a booking. */
+  const [booked, setBooked] = useState(() => new URLSearchParams(window.location.search).has(CHECKOUT_RETURN_PARAM))
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle')
   const [error, setError] = useState('')
   const closeRef = useRef<HTMLButtonElement>(null)
 
-  const quiet = QUIET.some((p) => pathname.startsWith(p))
+  if (booking && !booked) setBooked(true)
+  const quiet = booked || QUIET.some((p) => pathname.startsWith(p))
+  // Already open when the visitor starts booking or moves to a quiet page: close it for good.
+  if (open && quiet) setOpen(false)
   const blockedByBanner = ANALYTICS_ENABLED && consent === null
 
   useEffect(() => {
@@ -53,6 +65,7 @@ export default function NewsletterPopup() {
     const show = () => {
       if (done) return
       done = true
+      remember('shown')
       setOpen(true)
     }
     const timer = window.setTimeout(show, 25_000)
@@ -102,14 +115,14 @@ export default function NewsletterPopup() {
     }
   }
 
-  if (!open) return null
+  if (!open || quiet) return null
 
   return (
     <div
       role="dialog"
       aria-labelledby={`${id}-title`}
       data-print-hide
-      className="fixed bottom-[calc(5.75rem+env(safe-area-inset-bottom))] left-4 right-4 z-banner w-auto rounded-3xl border border-forest-900/10 bg-cream-50 p-5 shadow-lift sm:left-6 sm:right-auto sm:w-[23rem] lg:bottom-[calc(1.5rem+env(safe-area-inset-bottom))]"
+      className="fixed bottom-[calc(5.75rem+env(safe-area-inset-bottom))] left-4 right-4 z-banner w-auto rounded-3xl border border-forest-900/10 bg-cream-50 p-4 shadow-lift sm:p-5 sm:left-6 sm:right-auto sm:w-[23rem] lg:bottom-[calc(1.5rem+env(safe-area-inset-bottom))]"
     >
       <button
         ref={closeRef}
@@ -128,14 +141,26 @@ export default function NewsletterPopup() {
         </p>
       ) : (
         <>
-          <h2 id={`${id}-title`} className="pr-8 text-2xl leading-tight">
+          <h2 id={`${id}-title`} className="pr-8 text-xl leading-tight sm:text-2xl">
             Stay in the flow
           </h2>
-          <p className="mt-2 text-sm leading-relaxed text-ink-700/85">
+          {!expanded && (
+            <div className="mt-1 flex items-center justify-between gap-3 sm:hidden">
+              <p className="text-sm text-ink-700/85">Class news, a few times a year.</p>
+              <button
+                type="button"
+                onClick={() => setExpanded(true)}
+                className="shrink-0 rounded-full bg-amber-300 px-4 py-2.5 text-sm font-semibold text-ink-950"
+              >
+                Sign up
+              </button>
+            </div>
+          )}
+          <p className={`${expanded ? '' : 'hidden sm:block'} mt-2 text-sm leading-relaxed text-ink-700/85`}>
             New classes, workshops and seasonal wellbeing tips from Amisha and Nish. A few emails a year, never more.
           </p>
 
-          <form onSubmit={onSubmit} className="mt-4">
+          <form onSubmit={onSubmit} className={`${expanded ? '' : 'hidden sm:block'} mt-4`}>
             <label htmlFor={`${id}-email`} className="sr-only">
               Email address
             </label>

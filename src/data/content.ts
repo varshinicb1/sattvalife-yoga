@@ -182,7 +182,7 @@ export interface ClassEntry {
   venueId: Venue['id']
   price: number
   priceNote: string
-  /** How a place is held. No live seat count: bookings go through Stripe, not a seat map. */
+  /** How a place is held. Places left are shown when booking, once the studio sets a limit. */
   availability: string
   /** Named, not derived from the id: a new class without a slot would otherwise 404 the lookup. */
   photo: PhotoKey

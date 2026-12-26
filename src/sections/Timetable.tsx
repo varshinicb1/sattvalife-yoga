@@ -1,13 +1,14 @@
-import { useMemo } from 'react'
 import { CalendarPlus, MapPin } from 'lucide-react'
 import { Reveal } from '@/components/motion-primitives'
 import { TIMETABLE, type Venue } from '@/data/content'
 import { openBooking } from '@/lib/bookingStore'
-import { downloadIcs, formatRange, formatSessionDate, nextSessions, relativeDay } from '@/lib/schedule'
+import CancelledDates from '@/components/CancelledDates'
+import { comingClasses, useClassDates } from '@/lib/classDates'
+import { downloadIcs, formatRange, formatSessionDate, relativeDay } from '@/lib/schedule'
 
 function VenueRow({ venue, detailed, index }: { venue: Venue; detailed: boolean; index: number }) {
-  const sessions = useMemo(() => nextSessions(venue, detailed ? 4 : 1), [venue, detailed])
-  const next = sessions[0]
+  const { going: sessions, cancelled } = comingClasses(venue, detailed ? 4 : 1, useClassDates())
+  const next = sessions.at(0)
 
   return (
     <Reveal delay={index * 0.08}>
@@ -27,22 +28,25 @@ function VenueRow({ venue, detailed, index }: { venue: Venue; detailed: boolean;
             </span>
           </a>
           <p className="text-ink-700/80">
-            Next class: <span className="font-semibold text-ink-900">{relativeDay(next)}</span>
+            Next class: <span className="font-semibold text-ink-900">{next ? relativeDay(next) : 'new dates coming soon'}</span>
           </p>
           {detailed && sessions.length > 1 && (
             <p className="text-sm text-ink-700/70">
               Then {sessions.slice(1).map((d) => formatSessionDate(d, { day: 'numeric', month: 'short' })).join(', ')}
             </p>
           )}
+          <CancelledDates dates={cancelled} />
         </div>
         <div className="flex flex-col justify-center gap-2.5 sm:flex-row lg:flex-col lg:border-l lg:border-forest-900/[0.07] lg:pl-10">
           <button type="button" onClick={() => openBooking({ courseId: 'dropIn', venueId: venue.id })} className="btn-primary">
             Book this class
           </button>
-          <button type="button" onClick={() => downloadIcs(venue, next)} className="btn-outline">
-            <CalendarPlus className="h-4 w-4" strokeWidth={1.8} />
-            Add to calendar
-          </button>
+          {next && (
+            <button type="button" onClick={() => downloadIcs(venue, next)} className="btn-outline">
+              <CalendarPlus className="h-4 w-4" strokeWidth={1.8} />
+              Add to calendar
+            </button>
+          )}
         </div>
       </article>
     </Reveal>

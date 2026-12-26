@@ -165,7 +165,7 @@ export default function Navbar() {
       >
         {/* Slimmer ribbon once scrolled */}
         <div
-          className={`container-page flex items-center justify-between gap-2 transition-[height] sm:gap-6 duration-300 ${
+          className={`container-page flex items-center justify-between gap-1.5 transition-[height] sm:gap-6 duration-300 ${
             scrolled ? 'h-[68px]' : 'h-[84px]'
           }`}
         >
@@ -188,7 +188,7 @@ export default function Navbar() {
           <div className="flex items-center gap-1.5 sm:gap-3">
             <Link
               to={BOOK_LINK.to}
-              className="btn-primary !px-3.5 !py-2.5 !text-[0.8125rem] xs:!px-5 xs:!text-sm sm:!px-6"
+              className="btn-primary !px-3 !py-2.5 !text-[0.8125rem] xs:!px-5 xs:!text-sm sm:!px-6"
             >
               {BOOK_LINK.label}
             </Link>

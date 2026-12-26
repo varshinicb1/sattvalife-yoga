@@ -11,8 +11,8 @@ export default function PostureLabGate() {
   return (
     <PageHero
       eyebrow="Posture Lab"
-      title="Not open to everyone just yet"
-      intro="We are keeping Posture Lab for people on our longer programmes. If you would like to hear more, send us a message."
+      title="Not open to visitors just yet"
+      intro="We are still working on Posture Lab, so it is closed to visitors for now. If you would like to hear more, send us a message."
     >
       <div className="flex flex-wrap gap-3">
         <Link to="/contact#enquiry" className="btn-outline btn-lg">

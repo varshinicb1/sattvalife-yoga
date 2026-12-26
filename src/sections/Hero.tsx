@@ -27,7 +27,7 @@ export default function Hero() {
     <section className="pt-[calc(84px+env(safe-area-inset-top))]">
       <div className="container-page pt-1 sm:pt-3">
         <div className="grid overflow-hidden rounded-[2rem] bg-gradient-to-br from-forest-100/80 via-cream-100/70 to-cream-200/60 sm:rounded-[2.5rem] lg:grid-cols-[1.25fr_0.75fr] lg:items-center lg:gap-10 lg:p-10 xl:p-12">
-          <div className="relative aspect-[16/10] w-full overflow-hidden sm:aspect-[2/1] lg:order-2 lg:aspect-[4/5] lg:max-h-[34rem] lg:rounded-[999px_999px_1.5rem_1.5rem] lg:shadow-lift">
+          <div className="relative aspect-video w-full overflow-hidden sm:aspect-[2/1] lg:order-2 lg:aspect-[4/5] lg:max-h-[34rem] lg:rounded-[999px_999px_1.5rem_1.5rem] lg:shadow-lift">
             <Photo slot="heroPortrait" priority className="!aspect-auto h-full w-full" />
             <Footage slot="heroPortrait" paused={paused} />
             <FootageToggle paused={paused} onToggle={() => setPaused((p) => !p)} className="bottom-3 right-3 lg:bottom-4 lg:right-4" />

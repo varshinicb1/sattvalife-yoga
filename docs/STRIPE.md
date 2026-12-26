@@ -28,7 +28,7 @@ Which links are used:
 | --- | --- | --- | --- |
 | Drop-in | `buy.stripe.com/test_6oUfZg5PJ5tJ2Hl3v09sk00` | £10.00 one-off | Paid ("Thanks for your payment") |
 | Monthly Flow | `buy.stripe.com/test_bJe6oG91VcWb81F4z49sk01` | £35.00 / month subscription | Subscribed ("Thanks for subscribing") |
-| Sattvalife@Work | `buy.stripe.com/test_14A28qa5Z09pfu78Pk9sk02` | £250.00 one-off | Paid |
+| Sattvalife@Work ("Corporate Wellness" on the site) | `buy.stripe.com/test_14A28qa5Z09pfu78Pk9sk02` | £250.00 one-off | Paid |
 
 - The live site (`sattvalife-yoga.web.app`) and a local build both send each "Book" button to the right link with the right reference, and show the confirmation banner on `/?checkout=success`.
 - The CMS Worker currently serves the same three **test** links (and allows any origin via CORS).
@@ -46,7 +46,7 @@ Drafted 2026-12-26, not sent to the client. Nothing in any Stripe account has be
    | --- | --- | --- |
    | Drop-in class | £10.00 | One-off |
    | Monthly Flow | £35.00 per month | Recurring |
-   | Sattvalife@Work | £250.00 | One-off |
+   | Sattvalife@Work ("Corporate Wellness" on the site) | £250.00 | One-off |
 
    On the two class plans, put this in the product description: "Your class date is the one you chose on sattvalife.yoga. It is shown again after you pay."
 4. **Set the return page on each link:** After payment → Don't show confirmation page → redirect to `https://sattvalife.yoga/?checkout=success`. The site then confirms the payment and names the class date.

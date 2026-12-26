@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react'
-import { ArrowRight } from 'lucide-react'
 import { BrandIcon } from '@/components/BrandIcon'
 import { COURSES, TIMETABLE } from '@/data/content'
 import { useCmsContent, whatsappHref } from '@/hooks/useCmsContent'
@@ -10,8 +9,8 @@ import { formatTime } from '@/lib/schedule'
 
 /**
  * The mobile sticky booking action the brief asks us to consider. Below lg it
- * also carries WhatsApp, so it and the floating button never fight for the same
- * corner. It appears once the hero is behind you and steps aside at the footer,
+ * also carries WhatsApp; from lg up that sits in the nav, so nothing floats over
+ * the page. It appears once the hero is behind you and steps aside at the footer,
  * where the newsletter field and footer links live.
  */
 export default function StickyBook() {
@@ -51,9 +50,9 @@ export default function StickyBook() {
       <div className="flex items-center gap-3">
         <div className="min-w-0 flex-1">
           <p className="truncate text-sm font-semibold text-ink-900">
-            {tue.day}s {formatTime(tue.start)}, {tue.area}
+            {tue.day}s {formatTime(tue.start)}
           </p>
-          <p className="truncate text-xs text-ink-700/80">From £{from} · mats provided</p>
+          <p className="truncate text-xs text-ink-700/80">{tue.area}, from £{from}</p>
         </div>
         <a
           href={whatsappHref(settings.whatsappNumber)}
@@ -61,7 +60,7 @@ export default function StickyBook() {
           rel="noreferrer"
           tabIndex={shown ? undefined : -1}
           aria-label="Chat with Sattvalife on WhatsApp"
-          className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#25D366] text-white transition-transform active:scale-95"
+          className="hidden h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#25D366] text-white transition-transform active:scale-95 min-[380px]:flex"
         >
           <BrandIcon name="whatsapp" className="h-6 w-6" />
         </a>
@@ -71,8 +70,7 @@ export default function StickyBook() {
           onClick={() => openBooking({ courseId: 'dropIn', venueId: tue.id })}
           className="btn-primary shrink-0 !px-5"
         >
-          Book
-          <ArrowRight className="h-4 w-4" />
+          Book a class
         </button>
       </div>
     </div>

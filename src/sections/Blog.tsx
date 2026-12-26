@@ -37,8 +37,8 @@ export function JournalList({ posts }: { posts: BlogPost[] }) {
           {rest.map((post, i) => (
             <Reveal key={post.slug} delay={i * 0.08}>
               <Link to={`/blog/${post.slug}`} className="group grid grid-cols-[7.5rem_1fr] gap-5 sm:grid-cols-[10rem_1fr]">
-                <div className="overflow-hidden rounded-2xl bg-cream-200">
-                  <img src={post.image} alt="" loading="lazy" className="aspect-square w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
+                <div className="self-start overflow-hidden rounded-2xl bg-cream-200">
+                  <img src={post.image} alt="" loading="lazy" className="block aspect-square w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
                 </div>
                 <div>
                   <p className="text-sm text-ink-700/70">{readingMinutes(post)} min read</p>

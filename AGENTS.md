@@ -48,7 +48,10 @@ Static single-page app. No server code in this repo.
 - British spelling. No medical or healing claims (no "detox", "healing", "improves digestion"). Posture Lab text stays in plain words.
 - Real photos and real Google reviews only. No stock imagery, no made-up testimonials. No prices on celebration/event flyers.
 - Social icons in their original brand colours, no white discs, no floating social sidebar. Include Google Reviews.
-- Keep: dismissible newsletter popup with consent (shown once per browser, never while booking, paying or in the Posture Lab), sticky Book Now, a home link always reachable.
+- Keep: dismissible newsletter popup with consent (shown once per browser, never while booking, paying or in the Posture Lab), a sticky booking button, a home link always reachable.
+- **A filled gold button (`btn-primary`) means booking, and its label is "Book a class"** (the Monthly Flow and Sattvalife@Work plans keep their own labels, because they sell something else). Every other action, form submits included, is `btn-outline`, or `btn-ghost-light` on dark bands. Gold tints on hover, the current page and selected chips stay.
+- Social icons live in the footer only. WhatsApp is in the desktop menu bar and the phone booking bar; nothing floats over the page.
+- Pages people use to get something done, and the policies, use `<PageHero compact>`; the four policies share `src/components/PolicyPage.tsx`. No text under 12px. `e2e/design.spec.ts` checks these rules.
 - Do not publish personal phone numbers. The public WhatsApp number is the one in `CONTACT` in `content.ts`.
 
 ## Deploy status (2026-12-01)
@@ -68,7 +71,7 @@ Needs the owner or client:
 - Stripe live switch: the client's steps are in [docs/STRIPE.md](docs/STRIPE.md). Until live links are in place, sattvalife.yoga offers WhatsApp booking instead of a payment page that declines real cards.
 - Send a test form from https://sattvalife.yoga and confirm it arrives. (The CMS Worker answers CORS with `Access-Control-Allow-Origin: *`, checked 2026-12-01, so no allow-list change is needed.)
 - Add the domain to Google Search Console and submit `/sitemap.xml`.
-- Content still missing: TikTok and YouTube URLs (`SOCIALS` in `content.ts`), Instagram grid images (`COMMUNITY_POSTS`), real photos for sound bath, private sessions and the Tuesday hall (slots with `src: null` in `photos.ts`).
+- Content still missing: TikTok and YouTube URLs (`SOCIALS` in `content.ts`), real photos for the first screen, sound bath, private sessions and the Tuesday hall (slots with `src: null` in `photos.ts`, plus `heroPortrait`, which holds a 500px garden photo for now). The admin app's "pose image" is no longer shown: the Back, Belly and Breath cards are text only.
 
 Engineering backlog:
 

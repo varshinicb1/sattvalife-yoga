@@ -363,26 +363,26 @@ export default function PostureLabPage() {
               <Activity className="h-5 w-5" />
             </div>
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-forest-900/60">Your pose</p>
-              <h3 className="text-base font-serif font-bold text-forest-950">
+              <p className="text-xs font-semibold uppercase tracking-wider text-forest-900/75">Your pose</p>
+              <h2 className="text-base font-serif font-bold text-forest-950">
                 {selectedAsanaId === 'auto' ? 'Any pose' : `${selectedAsana.name} (${selectedAsana.sanskritName})`}
-              </h3>
+              </h2>
             </div>
           </div>
 
-          <div className="flex items-center gap-3 sm:gap-4">
-            <div className="flex items-center gap-2 rounded-2xl bg-cream-100/70 px-3.5 py-2">
+          <div className="flex flex-wrap items-center gap-2 sm:gap-4">
+            <div className="flex items-center gap-2 whitespace-nowrap rounded-2xl bg-cream-100/70 px-2.5 py-2 sm:px-3.5">
               <Timer className="h-4 w-4 text-amber-700" />
               <div>
-                <span className="text-[10px] font-bold uppercase tracking-wider text-forest-900/60 block">Hold</span>
+                <span className="text-xs font-bold uppercase text-forest-900/70 block sm:tracking-wider">Hold</span>
                 <span className="font-mono text-sm font-bold text-forest-950">{holdTimer}s / {targetHold}s</span>
               </div>
             </div>
 
-            <div className="flex items-center gap-2 rounded-2xl bg-cream-100/70 px-3.5 py-2">
+            <div className="flex items-center gap-2 whitespace-nowrap rounded-2xl bg-cream-100/70 px-2.5 py-2 sm:px-3.5">
               <Award className="h-4 w-4 text-amber-700" />
               <div>
-                <span className="text-[10px] font-bold uppercase tracking-wider text-forest-900/60 block">Poses held</span>
+                <span className="text-xs font-bold uppercase text-forest-900/70 block sm:tracking-wider">Poses held</span>
                 <span className="font-mono text-sm font-bold text-forest-950">{posesCompleted.length}</span>
               </div>
             </div>
@@ -440,7 +440,7 @@ export default function PostureLabPage() {
                     <div className="absolute inset-0 rounded-full border-4 border-amber-500/20 border-t-amber-400 animate-spin" />
                     <Sparkles className="h-6 w-6 text-amber-400 animate-pulse" />
                   </div>
-                  <h4 className="font-serif text-lg text-cream-50">{modelStatus}</h4>
+                  <h2 className="font-serif text-lg text-cream-50">{modelStatus}</h2>
                   <p className="mt-1 text-xs text-cream-100/70">This can take a few seconds the first time.</p>
                 </div>
               )}
@@ -451,7 +451,7 @@ export default function PostureLabPage() {
                   <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-amber-500/10 text-amber-400 border border-amber-500/20 shadow-inner">
                     <Camera className="h-8 w-8" />
                   </div>
-                  <h3 className="font-serif text-2xl text-cream-50 font-bold">Ready when you are</h3>
+                  <h2 className="font-serif text-2xl text-cream-50 font-bold">Ready when you are</h2>
                   <p className="mt-2 max-w-sm text-xs leading-relaxed text-cream-100/70">
                     Pick a pose, then stand where the camera can see all of you, about 2 metres away. Your video never leaves your phone or computer.
                   </p>
@@ -466,7 +466,7 @@ export default function PostureLabPage() {
                   <button
                     type="button"
                     onClick={startSession}
-                    className="mt-6 flex items-center gap-2 rounded-full bg-gradient-to-r from-amber-500 to-amber-600 px-7 py-3.5 text-sm font-semibold text-forest-950 shadow-lg hover:from-amber-400 hover:to-amber-500 transition-all hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
+                    className="btn btn-lg mt-6 bg-cream-50 text-ink-950 hover:bg-amber-200"
                   >
                     <Camera className="h-4 w-4" /> Start camera
                   </button>
@@ -514,7 +514,7 @@ export default function PostureLabPage() {
               <div className="flex items-center justify-between gap-3 rounded-2xl border border-forest-900/10 bg-white p-4 shadow-sm">
                 <div className="flex items-center gap-2 whitespace-nowrap sm:gap-3">
                   <Timer className="h-4 w-4 text-amber-600" />
-                  <span className="text-xs font-semibold uppercase text-forest-900/60">Hold:</span>
+                  <span className="text-xs font-semibold uppercase text-forest-900/75">Hold:</span>
                   <span className="font-mono text-sm font-bold text-forest-950">{holdTimer}s / {targetHold}s</span>
                 </div>
 
@@ -561,7 +561,7 @@ export default function PostureLabPage() {
                   <span className="font-serif text-sm font-bold text-forest-950">Any pose</span>
                   {selectedAsanaId === 'auto' && <CheckCircle2 className="h-4 w-4 text-amber-600" />}
                 </div>
-                <span className="text-[0.68rem] text-forest-900/60 mt-1">We work out which one</span>
+                <span className="text-xs text-forest-900/75 mt-1">We work out which one</span>
               </button>
 
               {ASANA_LIBRARY.slice(0, 7).map(p => {
@@ -581,8 +581,8 @@ export default function PostureLabPage() {
                       <span className="font-serif text-sm font-bold text-forest-950">{p.name}</span>
                       {isSelected && <CheckCircle2 className="h-4 w-4 text-amber-600" />}
                     </div>
-                    <span className="text-[0.68rem] italic text-forest-900/60">{p.sanskritName}</span>
-                    <span className="mt-1.5 rounded-full bg-forest-900/5 px-2 py-0.5 text-[0.65rem] font-medium text-forest-900/70">
+                    <span className="text-xs italic text-forest-900/75">{p.sanskritName}</span>
+                    <span className="mt-1.5 rounded-full bg-forest-900/5 px-2 py-0.5 text-xs font-medium text-forest-900/70">
                       {p.category}
                     </span>
                   </button>
@@ -595,7 +595,7 @@ export default function PostureLabPage() {
               <div className="border-b border-forest-900/10 pb-4">
                 <span className="text-xs uppercase tracking-wider text-amber-700 font-bold">{selectedAsana.category}</span>
                 <h3 className="font-serif text-2xl text-forest-950 mt-1 font-bold">{selectedAsana.name}</h3>
-                <p className="text-xs text-forest-900/60 italic">{selectedAsana.sanskritName} • {selectedAsana.difficulty}</p>
+                <p className="text-xs text-forest-900/75 italic">{selectedAsana.sanskritName} • {selectedAsana.difficulty}</p>
                 <p className="mt-3 text-xs sm:text-sm text-forest-900/80 leading-relaxed">{selectedAsana.description}</p>
               </div>
 
@@ -617,7 +617,7 @@ export default function PostureLabPage() {
                 <h4 className="text-xs font-bold uppercase tracking-wider text-forest-900/70 mb-2">Muscles you will use</h4>
                 <div className="flex flex-wrap gap-1.5">
                   {selectedAsana.targetMuscles.map(m => (
-                    <span key={m} className="rounded-full bg-amber-500/10 px-2.5 py-1 text-[0.7rem] font-medium text-amber-800">
+                    <span key={m} className="rounded-full bg-amber-500/10 px-2.5 py-1 text-xs font-medium text-amber-800">
                       {m}
                     </span>
                   ))}
@@ -636,7 +636,7 @@ export default function PostureLabPage() {
               </p>
               <Link
                 to="/checkout"
-                className="mt-4 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-amber-500 to-amber-600 px-5 py-2.5 text-xs font-bold text-forest-950 hover:from-amber-400 hover:to-amber-500 transition-all cursor-pointer"
+                className="btn-primary mt-4"
               >
                 Book a class <ArrowRight className="h-3.5 w-3.5" />
               </Link>

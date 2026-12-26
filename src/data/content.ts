@@ -33,12 +33,6 @@ export const SOCIALS: { id: 'instagram' | 'facebook' | 'tiktok' | 'youtube'; lab
   { id: 'youtube', label: 'YouTube', url: null },
 ]
 
-/**
- * Instagram posts for the community grid. Supply 4 images plus their post links
- * and the grid renders; until then the section shows the follow links alone.
- */
-export const COMMUNITY_POSTS: { image: string; url: string; alt: string }[] = []
-
 export const RATING = {
   value: 5.0,
   total: 62,

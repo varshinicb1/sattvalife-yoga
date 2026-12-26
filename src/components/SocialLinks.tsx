@@ -5,9 +5,9 @@ import { GoogleG } from '@/components/motion-primitives'
 type Tone = 'light' | 'dark'
 
 /**
- * The one social row used site-wide: every live account in its original brand
+ * The one social row, in the footer only: every live account in its original brand
  * colours, then the Google reviews link. Accounts without a URL are skipped, so
- * TikTok and YouTube appear everywhere at once when their links are added to
+ * TikTok and YouTube appear as soon as their links are added to
  * SOCIALS.
  *
  * The marks always stand on their own, in their own colours, with nothing
@@ -18,17 +18,14 @@ type Tone = 'light' | 'dark'
  */
 export default function SocialLinks({
   tone = 'light',
-  size = 'md',
   className = '',
 }: {
   tone?: Tone
-  size?: 'sm' | 'md'
   className?: string
 }) {
   const live = SOCIALS.filter((s) => s.url)
-  const box = size === 'sm' ? 'h-9 w-9' : 'h-11 w-11'
-  const icon = size === 'sm' ? 'h-[20px] w-[20px]' : 'h-6 w-6'
-  const disc = `flex ${box} items-center justify-center rounded-full transition duration-200 hover:-translate-y-0.5 ${
+  const icon = 'h-6 w-6'
+  const disc = `flex h-11 w-11 items-center justify-center rounded-full transition duration-200 hover:-translate-y-0.5 ${
     tone === 'dark' ? 'hover:bg-cream-50/10' : 'hover:bg-amber-50'
   }`
 

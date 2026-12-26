@@ -28,7 +28,7 @@ export class ErrorBoundary extends Component<Props, State> {
           </p>
           <button
             onClick={() => { window.location.href = '/' }}
-            className="btn-primary"
+            className="btn-outline"
           >
             Go to Home
           </button>

@@ -14,7 +14,7 @@ export default function ReviewsPage() {
       <section className="section-pb pt-2">
         <div className="container-page">
           <ReviewWall />
-          <div className="mt-16 text-center">
+          <div className="mt-12 text-center">
             <Link to="/classes" className="btn-primary btn-lg">
               Book a class
             </Link>

@@ -80,7 +80,7 @@ export default function RegistrationPage() {
             Your details are safely with us. If you have not booked yet, choose your first class below. We look forward to meeting you.
           </p>
           <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
-            <Link to="/classes" className="btn-primary btn-lg">Book a class</Link>
+            <Link to="/classes" className="btn-primary btn-lg">Book a Session</Link>
             <Link to="/" className="btn-outline btn-lg">Back to home</Link>
           </div>
         </div>

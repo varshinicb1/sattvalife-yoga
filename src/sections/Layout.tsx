@@ -3,7 +3,6 @@ import { AnimatePresence, LazyMotion, domAnimation } from 'framer-motion'
 import Navbar from '@/sections/Navbar'
 import Footer from '@/sections/Footer'
 import CookieConsent from '@/components/CookieConsent'
-import StickyBook from '@/components/StickyBook'
 import NewsletterPopup from '@/components/NewsletterPopup'
 import ScrollToTop from '@/components/ScrollToTop'
 import CheckoutNotice from '@/components/CheckoutNotice'
@@ -27,7 +26,6 @@ export default function Layout() {
         <Outlet />
       </main>
       <Footer />
-      <StickyBook />
       <NewsletterPopup />
       <CheckoutNotice />
       <CookieConsent />

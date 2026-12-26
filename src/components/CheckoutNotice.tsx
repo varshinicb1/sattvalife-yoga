@@ -51,7 +51,7 @@ export default function CheckoutNotice() {
                     </p>
                   )}
                   <p className="mt-1 text-[0.95rem] text-ink-700/80">
-                    Stripe has emailed your receipt. New to Sattvalife? Please complete the{' '}
+                    Stripe has emailed your receipt, and we will send you the venue before class. New to Sattvalife? Please complete the{' '}
                     <Link to="/registration" onClick={() => setOpen(false)} className="link-underline font-semibold">
                       registration form
                     </Link>{' '}

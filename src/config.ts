@@ -44,3 +44,16 @@ export const CHECKOUT_RETURN_PARAM = 'checkout'
  * can name the class that was paid for.
  */
 export const CHECKOUT_REFERENCE_PARAM = 'utm_content'
+
+/**
+ * Posture Lab is closed to the public (client, 26 December 2026): it is being kept
+ * as an extra for people on longer programmes. It opens only on a developer's
+ * machine and on preview links, so it can still be tested. Everywhere else,
+ * PostureLabGate shows a short notice and never loads the camera code.
+ *
+ * This hides it; it does not lock it. The site has no sign-in, so the files can
+ * still be fetched by someone who knows how. A real lock needs member accounts.
+ */
+export function isPostureLabOpen(host: string = window.location.hostname): boolean {
+  return host === 'localhost' || host === '127.0.0.1' || /^[\w-]+\.sattvalife-yoga\.pages\.dev$/.test(host) || /^sattvalife-yoga--[\w-]+\.web\.app$/.test(host)
+}

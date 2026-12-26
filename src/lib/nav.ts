@@ -1,28 +1,28 @@
 /**
- * Top-bar routes, in the order the client's brief names them. Home is an
- * explicit link as well as a clickable logo, so there is always an obvious way
- * back from an internal page. Reviews and Journal live in the footer to keep the
- * bar on one line.
+ * Top-bar routes. "Our Services" opens the menu of SERVICES (content.ts) and sits
+ * after About; "Book a Session" is the gold button beside these. The client asked
+ * for this set on 26 December 2026.
  */
 export const NAV_LINKS = [
   { label: 'Home', to: '/' },
-  { label: 'Classes', to: '/classes' },
-  { label: 'Posture Lab', to: '/posture-lab' },
-  { label: 'Experiences', to: '/experiences' },
-  { label: 'Sattvalife@Work', to: '/corporate' },
   { label: 'About', to: '/teachers' },
+  { label: 'Our Services', to: '/services' },
+  { label: 'Reviews', to: '/reviews' },
+  { label: 'Journal', to: '/blog' },
   { label: 'Contact', to: '/contact' },
 ]
 
+/** Where every "Book a Session" link in the menu and footer goes: the timetable. */
+export const BOOK_LINK = { label: 'Book a Session', to: '/classes' }
+
 /** Footer "Explore" column. */
 export const FOOTER_EXPLORE = [
-  { label: 'Classes & Timetable', to: '/classes' },
+  { label: 'About us', to: '/teachers' },
   { label: 'Online Wellness', to: '/classes#online' },
-  { label: 'Sattvalife@Work', to: '/corporate' },
-  { label: 'Wellness Experiences & Celebrations', to: '/experiences' },
-  { label: 'Posture Lab', to: '/posture-lab' },
   { label: 'Reviews', to: '/reviews' },
   { label: 'Journal', to: '/blog' },
+  { label: 'Register', to: '/registration' },
+  { label: 'Contact', to: '/contact' },
 ]
 
 /** The four policy pages, in the footer and at the end of each policy. */

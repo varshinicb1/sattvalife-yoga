@@ -44,7 +44,7 @@ export function usePageMeta() {
     setMeta('og:url', SITE_URL + (path === '/' ? '/' : path))
     setMeta('twitter:title', info.title)
     setMeta('twitter:description', info.desc)
-    setMeta('robots', info === NOT_FOUND ? 'noindex, follow' : 'index, follow')
+    setMeta('robots', info === NOT_FOUND || info.noindex ? 'noindex, follow' : 'index, follow')
     setCanonical(SITE_URL + (path === '/' ? '/' : path))
   }, [pathname, blogPosts])
 }

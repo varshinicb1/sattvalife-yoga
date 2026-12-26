@@ -14,7 +14,7 @@ import { choosePaymentLink } from '../src/lib/booking'
 const CMS = /sattvalife-cms\.cbvarshini1\.workers\.dev/
 const STRIPE = /^https:\/\/(buy|checkout)\.stripe\.com\//
 
-/** Every booking button says "Book a class", so tests find it through its price card. */
+/** Every booking button says "Book a Session", so tests find it through its price card. */
 const planCard = (page: Page, name: string) => page.getByRole('article').filter({ has: page.getByRole('heading', { name, exact: true }) })
 
 /** Serve the bundled defaults (CMS down) unless a test supplies settings. */
@@ -38,9 +38,9 @@ async function captureStripe(page: Page) {
 }
 
 const PLANS = [
-  { name: 'Drop-In Class', button: 'Book a class', price: '£10', link: STRIPE_CONFIG.paymentLinks.dropIn, ref: /^dropin-tue-\d{4}-\d{2}-\d{2}$/ },
+  { name: 'Drop-In Class', button: 'Book a Session', price: '£10', link: STRIPE_CONFIG.paymentLinks.dropIn, ref: /^dropin-tue-\d{4}-\d{2}-\d{2}$/ },
   { name: 'Monthly Flow', button: 'Start Monthly Flow', price: '£35', link: STRIPE_CONFIG.paymentLinks.monthly, ref: /^monthly-from-tue-\d{4}-\d{2}-\d{2}$/ },
-  { name: 'Sattvalife@Work', button: 'Book for your team', price: '£250', link: STRIPE_CONFIG.paymentLinks.corporate, ref: /^corporate-session$/ },
+  { name: 'Corporate Wellness', button: 'Book for your team', price: '£250', link: STRIPE_CONFIG.paymentLinks.corporate, ref: /^corporate-session$/ },
 ]
 
 for (const plan of PLANS) {
@@ -71,7 +71,7 @@ test('a Payment Link set in the admin app overrides the bundled one', async ({ p
   const settingsLoaded = page.waitForResponse((r) => r.url().endsWith('/api/settings'))
   await page.goto('/checkout')
   await settingsLoaded
-  await planCard(page, 'Drop-In Class').getByRole('button', { name: 'Book a class', exact: true }).click()
+  await planCard(page, 'Drop-In Class').getByRole('button', { name: 'Book a Session', exact: true }).click()
   await page.getByRole('button', { name: /Continue to payment/ }).click()
 
   await expect.poll(() => seen.length).toBeGreaterThan(0)
@@ -84,7 +84,7 @@ test('a link that is not a Stripe URL is never followed; WhatsApp booking is off
   const settingsLoaded = page.waitForResponse((r) => r.url().endsWith('/api/settings'))
   await page.goto('/checkout')
   await settingsLoaded
-  await planCard(page, 'Drop-In Class').getByRole('button', { name: 'Book a class', exact: true }).click()
+  await planCard(page, 'Drop-In Class').getByRole('button', { name: 'Book a Session', exact: true }).click()
   await expect(page.getByText('Online booking is paused at the moment.')).toBeVisible()
   await expect(page.getByRole('link', { name: 'Book on WhatsApp' })).toHaveAttribute('href', /^https:\/\/wa\.me\//)
   await expect(page.getByRole('button', { name: /Continue to payment/ })).toHaveCount(0)
@@ -115,7 +115,7 @@ test('the public site never sends a customer to a test-mode payment page', async
   await page.goto('https://sattvalife.yoga/checkout')
   await settingsLoaded
 
-  await planCard(page, 'Drop-In Class').getByRole('button', { name: 'Book a class', exact: true }).click()
+  await planCard(page, 'Drop-In Class').getByRole('button', { name: 'Book a Session', exact: true }).click()
   await expect(page.getByRole('button', { name: /Continue to payment/ })).toHaveCount(0)
   // The WhatsApp message carries the class date instead
   const whatsapp = await page.getByRole('link', { name: 'Book on WhatsApp' }).getAttribute('href')
@@ -130,7 +130,7 @@ test('the public site never sends a customer to a test-mode payment page', async
 test('the chosen class date is spelled out next to the payment button', async ({ page }) => {
   await stubCms(page)
   await page.goto('/checkout')
-  await planCard(page, 'Drop-In Class').getByRole('button', { name: 'Book a class', exact: true }).click()
+  await planCard(page, 'Drop-In Class').getByRole('button', { name: 'Book a Session', exact: true }).click()
   await expect(page.getByTestId('booking-summary')).toContainText(/Your class: \w+ \d{1,2} \w+, 6:30pm to 7:30pm/)
 })
 

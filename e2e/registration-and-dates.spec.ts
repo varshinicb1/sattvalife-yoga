@@ -33,7 +33,7 @@ async function stub(page: Page, dates: object[] | null, hold: { status: number; 
 const day = (id: string, over = {}) => ({ id, status: 'open', note: '', placesLeft: null, ...over })
 const openSheet = async (page: Page) => {
   await page.goto('/checkout')
-  await page.getByRole('article').filter({ hasText: 'Drop-In Class' }).getByRole('button', { name: 'Book a class', exact: true }).click()
+  await page.getByRole('article').filter({ hasText: 'Drop-In Class' }).getByRole('button', { name: 'Book a Session', exact: true }).click()
 }
 
 async function fillAdult(page: Page) {

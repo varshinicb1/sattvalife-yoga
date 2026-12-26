@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test'
+import { SERVICES, servicePath } from '../src/data/content'
 
 /** Layout rules that are easy to break by accident. */
 
@@ -7,18 +8,17 @@ test.beforeEach(async ({ page }) => {
   await page.route(/workers\.dev/, (route) => route.abort())
 })
 
-test('the first screen names the class, day, place and price, with one booking button', async ({ page }) => {
+test('the first screen introduces the brand, not a sale, and the page has one booking button', async ({ page }) => {
   await page.goto('/')
   const hero = page.locator('main section').first()
-  await expect(hero.getByRole('heading', { level: 1 })).toHaveText('Restorative & Vinyasa Yoga')
-  for (const fact of [/Tuesdays, 6:30pm to 7:30pm/, /Trinity Methodist Church, Oadby/, /£10 per class/]) {
-    await expect(hero.getByText(fact)).toBeInViewport()
-  }
-  await expect(hero.getByRole('button')).toHaveCount(1)
-  await expect(hero.getByRole('button', { name: 'Book a class' })).toBeInViewport({ ratio: 1 })
+  await expect(hero.getByRole('heading', { level: 1 })).toHaveText(/Mind-body mastery/)
+  await expect(hero.getByRole('link', { name: 'Discover Sattvalife' })).toBeInViewport({ ratio: 1 })
+  await expect(hero.locator('.btn-primary')).toHaveCount(0)
+  await expect(page.locator('main .btn-primary:visible')).toHaveCount(1)
 })
 
-const PAGES = ['/', '/classes', '/checkout', '/contact', '/experiences', '/corporate', '/teachers', '/reviews', '/blog', '/blog/yoga-and-meditation', '/privacy', '/terms', '/cookies', '/accessibility', '/posture-lab', '/registration']
+const SERVICE_PAGES = SERVICES.map((s) => servicePath(s.slug))
+const PAGES = ['/', '/classes', '/checkout', '/contact', '/services', ...SERVICE_PAGES, '/teachers', '/reviews', '/blog', '/blog/yoga-and-meditation', '/privacy', '/terms', '/cookies', '/accessibility', '/posture-lab', '/registration']
 
 test('no page scrolls sideways, uses tiny text or spends gold on anything but booking', async ({ page }) => {
   for (const path of PAGES) {
@@ -70,6 +70,6 @@ test('the menu bar fits at every width, down to the last button', async ({ page 
     await expect
       .poll(() => header.evaluate((el) => Math.max(...[...el.querySelectorAll('a, button')].map((b) => b.getBoundingClientRect().right)) <= window.innerWidth), { message: `${width}px` })
       .toBe(true)
-    await expect(header.getByText('Book a class', { exact: true }).first()).toBeInViewport({ ratio: 1 })
+    await expect(header.getByText('Book a Session', { exact: true }).first()).toBeInViewport({ ratio: 1 })
   }
 })

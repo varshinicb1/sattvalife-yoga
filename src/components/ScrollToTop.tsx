@@ -24,15 +24,21 @@ export default function ScrollToTop() {
     lastLocation.current = location
 
     if (hash) {
-      const el = document.getElementById(decodeURIComponent(hash.slice(1)))
-      if (el) {
-        // Wait a frame so the new page has rendered
-        requestAnimationFrame(() => {
+      const id = decodeURIComponent(hash.slice(1))
+      // Pages load on demand, so the target may not be on the page for a moment
+      const giveUp = performance.now() + 4000
+      let frame = 0
+      const find = () => {
+        const el = document.getElementById(id)
+        if (el) {
           if (lenis) lenis.scrollTo(el, { offset: -88 })
           else el.scrollIntoView()
-        })
-        return
+        } else if (performance.now() < giveUp) {
+          frame = requestAnimationFrame(find)
+        }
       }
+      frame = requestAnimationFrame(find)
+      return () => cancelAnimationFrame(frame)
     }
     if (lenis) lenis.scrollTo(0, { immediate: true, force: true })
     else window.scrollTo(0, 0)

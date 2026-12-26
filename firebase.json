@@ -12,6 +12,26 @@
     ],
     "redirects": [
       {
+        "source": "/corporate",
+        "destination": "/services/corporate-wellness",
+        "type": 301
+      },
+      {
+        "source": "/corporate/",
+        "destination": "/services/corporate-wellness",
+        "type": 301
+      },
+      {
+        "source": "/experiences",
+        "destination": "/services/special-occasions",
+        "type": 301
+      },
+      {
+        "source": "/experiences/",
+        "destination": "/services/special-occasions",
+        "type": 301
+      },
+      {
         "source": "/book",
         "destination": "/checkout",
         "type": 301

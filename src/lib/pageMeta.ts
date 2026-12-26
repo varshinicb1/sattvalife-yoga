@@ -10,18 +10,20 @@ import type { BlogPost } from '../data/content'
 export interface PageMeta {
   title: string
   desc: string
+  /** Keep the page out of search results. Leave it out of sitemap.xml too. */
+  noindex?: true
 }
 
 export const SITE_URL = 'https://sattvalife.yoga'
 
 export const ROUTE_META: Record<string, PageMeta> = {
   '/': {
-    title: 'Sattvalife Yoga | Yoga Classes in Oadby, Leicester',
-    desc: 'Restorative & Vinyasa yoga in Oadby, Leicester, plus Pilates, breathwork, corporate yoga and wellness celebrations. Rated 5.0 from 62 Google reviews.',
+    title: 'Sattvalife Yoga & Wellness | Leicester',
+    desc: 'Yoga, breath and stillness for people, couples, groups and teams in Leicester. Weekly classes in Oadby, private sessions and special occasions. Rated 5.0 on Google.',
   },
   '/classes': {
-    title: 'Classes & Timetable | Sattvalife Yoga Leicester',
-    desc: 'Tuesday evenings, 6:30pm at Trinity Methodist Church, Oadby. See what the class involves, who it suits and what it costs, then book online from £10.',
+    title: 'Book a Session: Classes & Timetable | Sattvalife Yoga Leicester',
+    desc: 'Tuesday evenings, 6:30pm in Oadby, with Wednesday evenings in Thurnby coming next. See what the class involves, who it suits and what it costs.',
   },
   '/contact': {
     title: 'Contact Us | Sattvalife Yoga Leicester',
@@ -36,15 +38,35 @@ export const ROUTE_META: Record<string, PageMeta> = {
     desc: 'Our accessibility statement: what we have done, where we fall short, and how to tell us about a problem.',
   },
   '/teachers': {
-    title: 'Our Teachers | Sattvalife Yoga Leicester',
-    desc: 'Meet Amisha Soni and Nish Soni, the teachers behind Sattvalife Yoga in Leicester.',
+    title: 'About Us: Amisha & Nish Soni | Sattvalife Yoga Leicester',
+    desc: 'Our story, and the two people behind Sattvalife Yoga in Leicester.',
   },
-  '/corporate': {
-    title: 'Corporate Yoga in Leicester | Sattvalife@Work',
+  '/services': {
+    title: 'Our Services | Sattvalife Yoga & Wellness, Leicester',
+    desc: 'Individual, couples, group, women’s and corporate wellness, and bespoke special occasions, from Sattvalife Yoga in Leicester.',
+  },
+  '/services/individual-wellness': {
+    title: 'Individual Wellness | Private Yoga in Leicester | Sattvalife',
+    desc: 'Private one-to-one yoga, Pilates, breathwork and meditation in Leicester, planned around your body, your goals and your week.',
+  },
+  '/services/couples-wellness': {
+    title: 'Couples Wellness | Yoga for Two in Leicester | Sattvalife',
+    desc: 'Private sessions for two in Leicester: gentle yoga side by side, breathwork, candle meditation and sound baths.',
+  },
+  '/services/group-wellness': {
+    title: 'Group Wellness | Classes & Workshops in Leicester | Sattvalife',
+    desc: 'Small weekly yoga classes, private groups for friends and family, and pop-up workshops across Leicestershire.',
+  },
+  '/services/womens-wellness': {
+    title: 'Women’s Wellness | Yoga for Women in Leicester | Sattvalife',
+    desc: 'Yoga, Pilates, breathwork and restorative sessions for women in Leicester, one to one or as a private group.',
+  },
+  '/services/corporate-wellness': {
+    title: 'Corporate Wellness | Workplace Yoga in Leicester | Sattvalife',
     desc: 'Yoga for teams in Leicester: on-site and online sessions, desk stretches and wellbeing mornings for teams across Leicestershire. Request a proposal.',
   },
-  '/experiences': {
-    title: 'Wellness Celebrations & Experiences | Sattvalife Yoga Leicester',
+  '/services/special-occasions': {
+    title: 'Bespoke Special Occasion Experiences | Sattvalife Leicester',
     desc: 'Baby showers, birthdays and hen parties hosted as a wellness experience in Leicester: Bollywood yoga and dance, Pilates, sound baths and breathwork.',
   },
   '/reviews': {
@@ -64,8 +86,9 @@ export const ROUTE_META: Record<string, PageMeta> = {
     desc: 'How Sattvalife Yoga collects, uses and protects your personal data under UK GDPR.',
   },
   '/posture-lab': {
-    title: 'Posture Lab: Free Yoga Practice Aid | Sattvalife Yoga',
-    desc: 'A free in-browser practice aid from Sattvalife Yoga: hold a pose in front of your camera and get simple tips as you go. Your video never leaves your device.',
+    title: 'Posture Lab | Sattvalife Yoga',
+    desc: 'Posture Lab is not open to the public at the moment.',
+    noindex: true,
   },
   '/checkout': {
     title: 'Book & Pay | Sattvalife Yoga Oadby, Leicester',

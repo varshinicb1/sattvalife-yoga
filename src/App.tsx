@@ -11,7 +11,9 @@ const AccessibilityPage = lazy(() => import('@/pages/AccessibilityPage'))
 const TeachersPage = lazy(() => import('@/pages/TeachersPage'))
 const CorporatePage = lazy(() => import('@/pages/CorporatePage'))
 const ExperiencesPage = lazy(() => import('@/pages/ExperiencesPage'))
-const PostureLabPage = lazy(() => import('@/pages/PostureLabPage'))
+const ServicesPage = lazy(() => import('@/pages/ServicesPage'))
+const ServicePage = lazy(() => import('@/pages/ServicePage'))
+const PostureLabGate = lazy(() => import('@/pages/PostureLabGate'))
 const CheckoutPage = lazy(() => import('@/pages/CheckoutPage'))
 const ReviewsPage = lazy(() => import('@/pages/ReviewsPage'))
 const BlogPage = lazy(() => import('@/pages/BlogPage'))
@@ -36,12 +38,17 @@ export default function App() {
         <Route path="cookies" element={page(<CookiesPage />)} />
         <Route path="accessibility" element={page(<AccessibilityPage />)} />
         <Route path="teachers" element={page(<TeachersPage />)} />
-        <Route path="posture-lab" element={page(<PostureLabPage />)} />
+        <Route path="posture-lab" element={page(<PostureLabGate />)} />
         <Route path="checkout" element={page(<CheckoutPage />)} />
         <Route path="join" element={<Navigate to="/checkout" replace />} />
         <Route path="book" element={<Navigate to="/checkout" replace />} />
-        <Route path="experiences" element={page(<ExperiencesPage />)} />
-        <Route path="corporate" element={page(<CorporatePage />)} />
+        <Route path="services" element={page(<ServicesPage />)} />
+        <Route path="services/corporate-wellness" element={page(<CorporatePage />)} />
+        <Route path="services/special-occasions" element={page(<ExperiencesPage />)} />
+        <Route path="services/:slug" element={page(<ServicePage />)} />
+        {/* Moved under Our Services on 26 December 2026 */}
+        <Route path="experiences" element={<Navigate to="/services/special-occasions" replace />} />
+        <Route path="corporate" element={<Navigate to="/services/corporate-wellness" replace />} />
         <Route path="reviews" element={page(<ReviewsPage />)} />
         <Route path="blog" element={page(<BlogPage />)} />
         <Route path="blog/:slug" element={page(<BlogPostPage />)} />

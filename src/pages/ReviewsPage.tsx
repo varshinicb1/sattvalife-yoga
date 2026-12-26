@@ -1,4 +1,3 @@
-import { Link } from 'react-router'
 import PageHero from '@/components/PageHero'
 import { RatingSummary, ReviewWall } from '@/sections/Reviews'
 
@@ -14,11 +13,6 @@ export default function ReviewsPage() {
       <section className="section-pb">
         <div className="container-page">
           <ReviewWall />
-          <div className="mt-6 text-center">
-            <Link to="/classes" className="btn-primary btn-lg">
-              Book a class
-            </Link>
-          </div>
         </div>
       </section>
     </>

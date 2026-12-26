@@ -4,7 +4,7 @@ import { INSTRUCTORS, type Instructor } from '@/data/content'
 
 function TeacherProfile({ teacher }: { teacher: Instructor }) {
   return (
-    <article className="grid gap-5 md:grid-cols-[16rem_1fr] md:gap-10 lg:grid-cols-[20rem_1fr] lg:gap-12">
+    <article id={teacher.id} className="grid scroll-mt-24 gap-5 md:grid-cols-[16rem_1fr] md:gap-10 lg:grid-cols-[20rem_1fr] lg:gap-12">
       <Reveal>
         <div className="arch mx-auto max-w-[18rem] overflow-hidden bg-cream-200 shadow-lift md:max-w-none">
           <img

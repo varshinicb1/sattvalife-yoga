@@ -11,11 +11,14 @@ import { openBooking } from '@/lib/bookingStore'
 import UpcomingClasses from '@/components/UpcomingClasses'
 import CancelledDates from '@/components/CancelledDates'
 import { comingClasses, useClassDates } from '@/lib/classDates'
-import { downloadIcs, formatDuration, formatRange, formatSessionDate, relativeDay } from '@/lib/schedule'
+import { useCmsContent, whatsappHref } from '@/hooks/useCmsContent'
+import { downloadIcs, formatDuration, formatRange, formatSessionDate, isRunning, relativeDay, venueNote } from '@/lib/schedule'
 
 function ClassRow({ entry, index }: { entry: ClassEntry; index: number }) {
   const venue = TIMETABLE.venues.find((v) => v.id === entry.venueId)!
   const { going: sessions, cancelled } = comingClasses(venue, 3, useClassDates())
+  const { settings } = useCmsContent()
+  const running = isRunning(venue)
   const slot = entry.photo
   /* No empty placeholder panel: the photo column only exists once a real photo does. */
   const hasPhoto = Boolean(PHOTOS[slot].src)
@@ -46,18 +49,26 @@ function ClassRow({ entry, index }: { entry: ClassEntry; index: number }) {
                 )}
               </p>
             ) : (
-              <p>New dates are coming soon.</p>
+              <p>{running ? 'New dates are coming soon.' : 'Start date to be confirmed.'}</p>
             )}
             <CancelledDates dates={cancelled} />
           </div>
-          <p className="mt-4 flex items-baseline gap-2.5">
-            <span className="font-serif text-3xl font-semibold text-ink-900">£{entry.price}</span>
-            <span className="text-sm text-ink-700/75">{entry.priceNote}</span>
-          </p>
+          {entry.price !== null && (
+            <p className="mt-4 flex items-baseline gap-2.5">
+              <span className="font-serif text-3xl font-semibold text-ink-900">£{entry.price}</span>
+              <span className="text-sm text-ink-700/75">{entry.priceNote}</span>
+            </p>
+          )}
           <div className="mt-3 grid gap-2.5 sm:flex sm:flex-wrap">
-            <button type="button" onClick={() => openBooking({ courseId: 'dropIn', venueId: venue.id })} className="btn-primary">
-              Book a class
-            </button>
+            {running ? (
+              <button type="button" onClick={() => openBooking({ courseId: 'dropIn', venueId: venue.id })} className="btn-primary">
+                Book a Session
+              </button>
+            ) : (
+              <a href={whatsappHref(settings.whatsappNumber, `Hi! Please let me know when the ${venue.day} class in ${venue.area} starts.`)} target="_blank" rel="noreferrer" className="btn-outline">
+                Ask about {venue.day}s
+              </a>
+            )}
             {sessions.length > 0 && (
               <button type="button" onClick={() => downloadIcs(venue, sessions[0])} className="btn-outline">
                 <CalendarPlus className="h-4 w-4" strokeWidth={1.8} />
@@ -76,12 +87,8 @@ function ClassRow({ entry, index }: { entry: ClassEntry; index: number }) {
             </dd>
             <dt>Where</dt>
             <dd>
-              <a href={venue.mapsUrl} target="_blank" rel="noreferrer" className="group">
-                <span className="font-semibold group-hover:underline">{venue.hall}</span>
-                <span className="block text-sm text-ink-700/75">
-                  {venue.area}, {venue.postcode}
-                </span>
-              </a>
+              <span className="font-semibold">{venue.area}</span>
+              <span className="block text-sm text-ink-700/75">{venueNote(venue)}</span>
             </dd>
             <dt>Level</dt>
             <dd className="font-semibold">{entry.audience}</dd>
@@ -96,12 +103,9 @@ function ClassRow({ entry, index }: { entry: ClassEntry; index: number }) {
   )
 }
 
-/** The filter the client's 23 Sep checklist asks for. Thurnby is retired, so it is All | Oadby | Online. */
-const FILTERS = ['All', 'Oadby', 'Online'] as const
-type Filter = (typeof FILTERS)[number]
-
 export default function ClassesPage() {
-  const [filter, setFilter] = useState<Filter>('All')
+  const [filter, setFilter] = useState('All')
+  const filters = ['All', ...new Set(TIMETABLE.venues.map((v) => v.area)), 'Online']
   const shown = CLASSES.filter((c) => {
     if (filter === 'All') return true
     if (filter === 'Online') return false
@@ -111,19 +115,19 @@ export default function ClassesPage() {
   return (
     <>
       <PageHero
-        eyebrow="Classes & Timetable"
+        eyebrow="Book a Session"
         title={
           <>
             Yoga that fits <em className="font-normal text-forest-600">your</em> week
           </>
         }
-        intro="A small evening class in Oadby, with personal attention for every body. See the next date and book in under a minute."
+        intro="Tuesday evenings in Oadby, with Wednesday evenings in Thurnby coming next. Small groups and personal attention for every body. See the next date and book in under a minute."
       />
 
       <section className="section-pb">
         <div className="container-page">
           <div role="group" aria-label="Filter classes by location" className="mb-4 flex flex-wrap gap-2">
-            {FILTERS.map((f) => (
+            {filters.map((f) => (
               <button
                 key={f}
                 type="button"
@@ -144,7 +148,6 @@ export default function ClassesPage() {
             </div>
           )}
 
-          {/* Replaces the Thursday row the client asked us to retire. */}
           {filter !== 'Online' && (
             <Reveal className="mt-4">
               <div id="upcoming" className="scroll-mt-28">
@@ -153,7 +156,7 @@ export default function ClassesPage() {
             </Reveal>
           )}
 
-          {filter !== 'Oadby' && (
+          {(filter === 'All' || filter === 'Online') && (
             <div id="online" className={`scroll-mt-28 ${filter === 'Online' ? '' : 'mt-4'}`}>
               <UpcomingClasses copy={ONLINE} />
             </div>
@@ -165,9 +168,9 @@ export default function ClassesPage() {
               <Link to="/registration" className="link-underline font-semibold">
                 short registration and health form
               </Link>{' '}
-              before your first class. Private and small-group sessions are also available,{' '}
-              <Link to="/experiences" className="link-underline font-semibold">
-                tell us what you have in mind
+              before your first class. For private, couples and group sessions,{' '}
+              <Link to="/services" className="link-underline font-semibold">
+                see all our services
               </Link>
               .
             </p>
@@ -217,9 +220,6 @@ export default function ClassesPage() {
             <Check className="mr-2 inline h-5 w-5 text-amber-600" strokeWidth={2.2} />
             Mats and props provided. Just bring water and clothes you can move in.
           </p>
-          <button type="button" onClick={() => openBooking({ courseId: 'dropIn' })} className="btn-primary btn-lg">
-            Book a class
-          </button>
         </div>
       </section>
     </>

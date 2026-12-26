@@ -15,7 +15,7 @@ function swap(html: string, pattern: RegExp, replacement: string): string {
   return html.replace(pattern, () => replacement)
 }
 
-function render(template: string, route: string | null, { title, desc }: PageMeta): string {
+function render(template: string, route: string | null, { title, desc, noindex }: PageMeta): string {
   const t = escapeHtml(title)
   const d = escapeHtml(desc)
   let html = swap(template, /<title>[^<]*<\/title>/, `<title>${t}</title>`)
@@ -24,8 +24,10 @@ function render(template: string, route: string | null, { title, desc }: PageMet
   html = swap(html, /<meta property="og:description"[^>]*>/, `<meta property="og:description" content="${d}" />`)
   html = swap(html, /<meta name="twitter:title"[^>]*>/, `<meta name="twitter:title" content="${t}" />`)
   html = swap(html, /<meta name="twitter:description"[^>]*>/, `<meta name="twitter:description" content="${d}" />`)
-  if (route === null) {
+  if (route === null || noindex) {
     html = swap(html, /<meta name="robots"[^>]*>/, '<meta name="robots" content="noindex, follow" />')
+  }
+  if (route === null) {
     html = swap(html, /\s*<link rel="canonical"[^>]*>/, '')
     return swap(html, /\s*<meta property="og:url"[^>]*>/, '')
   }
@@ -71,9 +73,9 @@ export function pageHtml(): Plugin {
       const pages: Record<string, PageMeta> = { ...ROUTE_META }
       for (const post of [...BLOG_POSTS, ...(await cmsPosts())]) pages[`/blog/${post.slug}`] = postMeta(post)
 
-      await mkdir(path.join(outDir, 'blog'), { recursive: true })
       for (const [route, meta] of Object.entries(pages)) {
         const file = route === '/' ? 'index.html' : `${route.slice(1)}.html`
+        await mkdir(path.dirname(path.join(outDir, file)), { recursive: true })
         await writeFile(path.join(outDir, file), render(template, route, meta))
       }
       await writeFile(path.join(outDir, '404.html'), render(template, null, NOT_FOUND))

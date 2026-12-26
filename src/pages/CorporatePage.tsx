@@ -5,6 +5,7 @@ import PageHero from '@/components/PageHero'
 import { Reveal } from '@/components/motion-primitives'
 import Paragraphs from '@/components/Paragraphs'
 import { ContactForm, EnquirySection } from '@/sections/Contact'
+import { OtherServices } from '@/sections/Services'
 import { CORPORATE, COURSES, REVIEWS } from '@/data/content'
 import { openBooking } from '@/lib/bookingStore'
 
@@ -38,7 +39,7 @@ export default function CorporatePage() {
   return (
     <>
       <PageHero
-        eyebrow="Sattvalife@Work"
+        eyebrow="Corporate wellness"
         title={
           <>
             Yoga that works <em className="font-normal text-forest-600">at work</em>
@@ -47,7 +48,7 @@ export default function CorporatePage() {
         intro={CORPORATE.tagline}
       >
         <div className="flex flex-col gap-3 sm:flex-row">
-          <Link to="/corporate#enquire" className="btn-outline btn-lg">
+          <Link to="/services/corporate-wellness#enquire" className="btn-outline btn-lg">
             Request a proposal
           </Link>
           <button type="button" onClick={() => openBooking({ courseId: 'corporate' })} className="btn-primary btn-lg">
@@ -144,6 +145,7 @@ export default function CorporatePage() {
           />
         }
       />
+      <OtherServices current="corporate-wellness" />
     </>
   )
 }

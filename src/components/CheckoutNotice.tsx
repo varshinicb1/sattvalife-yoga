@@ -39,7 +39,7 @@ export default function CheckoutNotice() {
           exit={{ opacity: 0, y: -16 }}
           className="fixed inset-x-3 top-[calc(96px+env(safe-area-inset-top))] z-toast mx-auto max-w-lg"
         >
-          <div className="flex items-start gap-4 rounded-3xl border border-forest-900/10 bg-white p-5 shadow-lift">
+          <div className="flex items-start gap-4 glass-light rounded-3xl p-5">
             <CheckCircle2 className={`mt-0.5 h-6 w-6 shrink-0 ${status === 'success' ? 'text-forest-600' : 'text-amber-600'}`} />
             <div className="flex-1">
               {status === 'success' ? (

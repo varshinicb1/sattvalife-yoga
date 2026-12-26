@@ -31,7 +31,7 @@ export default function Hero() {
   const enter = reduce ? {} : { initial: { y: 14 }, animate: { y: 0 }, transition: { duration: 0.8, ease: EASE } }
 
   return (
-    <section ref={room} className="room min-h-[min(100svh,46rem)] sm:min-h-[min(100svh,60rem)]">
+    <section ref={room} className="room min-h-[min(100svh,41rem)] sm:min-h-[min(100svh,46rem)]">
       <Photo slot="heroPortrait" priority tall className="room-picture" imgClassName="object-[60%_100%] sm:object-[70%_60%]" />
       {motionOk && (
         <m.div aria-hidden="true" className="room-picture" style={{ opacity: late }}>
@@ -42,25 +42,18 @@ export default function Hero() {
         aria-hidden="true"
         className={`room-veil ${
           scene
-            ? 'sm:bg-[linear-gradient(100deg,rgb(28_31_16/0.86),rgb(28_31_16/0.72)_38%,transparent_70%),linear-gradient(180deg,rgb(38_42_24/0.5),transparent_150px)]'
+            ? 'sm:bg-[linear-gradient(100deg,rgb(28_31_16/0.4),transparent_60%)]'
             : 'bg-[linear-gradient(180deg,rgb(28_31_16/0.86),rgb(28_31_16/0.7))] sm:bg-[linear-gradient(100deg,rgb(28_31_16/0.86),rgb(28_31_16/0.45)_70%)]'
         }`}
       />
 
-      <div className="container-page flex flex-1 flex-col pb-24 pt-[calc(92px+env(safe-area-inset-top))] sm:justify-center sm:pb-[20svh]">
-        <m.div {...enter} className="relative isolate max-w-[46rem]">
-          {/* On phones the shade follows the words, however tall they run, so no line lands on the sunlit floor. */}
-          {scene && (
-            <div
-              aria-hidden="true"
-              className="absolute -inset-x-8 -bottom-24 -top-44 -z-10 bg-[linear-gradient(180deg,rgb(28_31_16/0.86),rgb(28_31_16/0.78)_calc(100%_-_104px),transparent)] sm:hidden"
-            />
-          )}
+      <div className="container-page flex flex-1 flex-col pb-6 pt-[calc(80px+env(safe-area-inset-top))] sm:justify-center sm:pb-8">
+        <m.div {...enter} className="glass-dark w-fit max-w-[40rem] rounded-3xl p-4 sm:p-7">
           <p className="text-base font-semibold text-gold-pale sm:text-xl">{brand.tagline}</p>
-          <h1 className="mt-1.5 text-[2.35rem] leading-[1.1] xs:text-[2.6rem] sm:mt-3 sm:text-6xl lg:text-[4.5rem]">{STORY.hero.title}</h1>
-          <p className="mt-3 max-w-[46ch] text-[1.0625rem] font-medium leading-relaxed text-cream-50 sm:mt-5 sm:text-xl sm:leading-relaxed">{STORY.hero.text}</p>
+          <h1 className="mt-1.5 text-[1.88rem] leading-[1.1] xs:text-[2.08rem] sm:mt-3 sm:text-6xl sm:leading-[1.08] lg:text-[3.4rem] lg:leading-[1.06]">{STORY.hero.title}</h1>
+          <p className="mt-3 max-w-[46ch] text-[1.0625rem] font-medium leading-relaxed text-cream-50 sm:mt-4 sm:text-lg sm:leading-relaxed">{STORY.hero.text}</p>
 
-          <div className="mt-4 flex flex-col items-start gap-4 sm:mt-7 sm:flex-row sm:items-center sm:gap-7">
+          <div className="mt-4 flex flex-col items-start gap-4 sm:mt-5 sm:flex-row sm:items-center sm:gap-7">
             <a href="#sattva" className="btn-ghost-light btn-lg">
               {STORY.hero.cta}
               <ArrowDown className="h-4 w-4" />

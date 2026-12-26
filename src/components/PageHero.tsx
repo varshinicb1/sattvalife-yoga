@@ -37,9 +37,9 @@ export default function PageHero({
 
   if (compact) {
     return (
-      <section className="border-b border-amber-500/50 bg-cream-50 pt-[calc(84px+env(safe-area-inset-top))]">
-        <div className="container-page py-6 sm:py-8">
-          <h1 className="pb-1 text-[2.6rem] leading-[1.12] sm:text-6xl">{title}</h1>
+      <section className="pt-[calc(80px+env(safe-area-inset-top))]">
+        <div className="container-page pb-1 pt-4 sm:pt-6">
+          <h1 className="pb-1 text-[2.08rem] leading-[1.12] sm:text-6xl">{title}</h1>
           {intro && <p className="mt-2 max-w-[60ch] text-base leading-relaxed text-ink-700 sm:text-lg sm:leading-relaxed">{intro}</p>}
           {children && <div className="mt-4">{children}</div>}
         </div>
@@ -48,11 +48,11 @@ export default function PageHero({
   }
 
   return (
-    <section className="on-dark relative isolate overflow-hidden bg-forest-600 pt-[calc(84px+env(safe-area-inset-top))]">
+    <section className="on-dark relative isolate overflow-hidden olive pt-[calc(80px+env(safe-area-inset-top))]">
       {!aside && !hasPicture && (
         /* Fills the empty right half of text-only heroes on wide screens, echoing the footer */
         <img
-          src="/images/opt/lotus-mark-900.webp"
+          src="/images/opt/lotus-gold-900.webp"
           alt=""
           aria-hidden="true"
           width={864}
@@ -61,23 +61,26 @@ export default function PageHero({
         />
       )}
       <div
-        className={`container-page grid gap-6 py-7 sm:py-9 ${
-          hasPicture ? 'lg:min-h-[26rem] lg:grid-cols-[1fr_0.8fr] lg:items-center lg:gap-14' : aside ? 'lg:grid-cols-[1.1fr_0.9fr] lg:items-end lg:gap-16' : ''
+        className={`container-page grid gap-5 py-5 sm:py-7 ${
+          hasPicture ? 'lg:min-h-[21rem] lg:grid-cols-[1fr_0.8fr] lg:items-center lg:gap-14' : aside ? 'lg:grid-cols-[1.1fr_0.9fr] lg:items-end lg:gap-16' : ''
         }`}
       >
         <Reveal className="max-w-3xl">
           {eyebrow && <p className="eyebrow">{eyebrow}</p>}
-          <h1 className={`${eyebrow ? 'mt-1.5' : ''} pb-1 text-[2.9rem] leading-[1.1] sm:text-6xl lg:text-7xl`}>{title}</h1>
+          <h1 className={`${eyebrow ? 'mt-1.5' : ''} pb-1 text-[2.32rem] leading-[1.1] sm:text-6xl lg:text-7xl`}>{title}</h1>
           {intro && <p className="lead mt-3 max-w-[54ch] sm:mt-4">{intro}</p>}
           {children && <div className="mt-5">{children}</div>}
         </Reveal>
         {aside && <Reveal delay={0.1}>{aside}</Reveal>}
       </div>
       {hasPicture && (
-        <div className="relative -z-10 aspect-[16/10] sm:aspect-[2/1] lg:absolute lg:bottom-0 lg:right-0 lg:top-[84px] lg:aspect-auto lg:w-[43%]">
+        /* The rooms share the band's olive, so their wall can melt into it */
+        <div
+          className={`relative -z-10 aspect-[2/1] sm:aspect-[5/2] lg:absolute lg:bottom-0 lg:right-0 lg:top-0 lg:aspect-auto lg:w-[43%] ${
+            photo && PHOTOS[photo].scene ? 'lg:[mask-image:linear-gradient(90deg,transparent,#000_45%)]' : ''
+          }`}
+        >
           {picture ?? (photo && <Photo slot={photo} priority className="h-full w-full" imgClassName={crop} />)}
-          {/* The rooms share the band's olive, so their wall can run into it */}
-          {photo && PHOTOS[photo].scene && <div aria-hidden="true" className="absolute inset-y-0 left-0 hidden w-2/5 bg-gradient-to-r from-forest-600 lg:block" />}
         </div>
       )}
     </section>

@@ -13,10 +13,10 @@ export function JournalList({ posts }: { posts: BlogPost[] }) {
   const [featured, ...rest] = posts
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-4 md:space-y-5">
       <Reveal>
-        <Link to={`/blog/${featured.slug}`} className="group grid items-center gap-5 lg:grid-cols-2 lg:gap-12">
-          <div className="overflow-hidden rounded bg-cream-200">
+        <Link to={`/blog/${featured.slug}`} className="group panel grid items-center gap-4 p-3 lg:grid-cols-2 lg:gap-8">
+          <div className="overflow-hidden rounded-xl bg-cream-200">
             <img src={featured.image} alt="" loading="lazy" className="aspect-[16/10] w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
           </div>
           <div>
@@ -34,11 +34,11 @@ export function JournalList({ posts }: { posts: BlogPost[] }) {
       </Reveal>
 
       {rest.length > 0 && (
-        <div className="grid gap-6 border-t border-forest-900/[0.08] pt-8 md:grid-cols-2">
+        <div className="grid gap-4 md:grid-cols-2 md:gap-5">
           {rest.map((post, i) => (
-            <Reveal key={post.slug} delay={i * 0.08}>
-              <Link to={`/blog/${post.slug}`} className="group grid grid-cols-[7.5rem_1fr] gap-5 sm:grid-cols-[10rem_1fr]">
-                <div className="self-start overflow-hidden rounded bg-cream-200">
+            <Reveal key={post.slug} delay={i * 0.08} className="h-full">
+              <Link to={`/blog/${post.slug}`} className="group panel grid h-full grid-cols-[7.5rem_1fr] gap-4 p-3 sm:grid-cols-[10rem_1fr]">
+                <div className="self-start overflow-hidden rounded-xl bg-cream-200">
                   <img src={post.image} alt="" loading="lazy" className="block aspect-square w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
                 </div>
                 <div>
@@ -59,12 +59,12 @@ export function JournalList({ posts }: { posts: BlogPost[] }) {
 export function JournalTeaser() {
   const { blogPosts } = useCmsContent()
   return (
-    <ul className="section-body grid gap-5 md:grid-cols-3">
+    <ul className="section-body grid gap-3 md:gap-5 md:grid-cols-3">
       {blogPosts.slice(0, 3).map((post, i) => (
         <li key={post.slug}>
-          <Reveal delay={i * 0.06}>
-            <Link to={`/blog/${post.slug}`} className="group grid grid-cols-[7rem_1fr] items-center gap-4 md:block">
-              <div className="overflow-hidden rounded bg-cream-200">
+          <Reveal delay={i * 0.06} className="h-full">
+            <Link to={`/blog/${post.slug}`} className="group panel grid h-full grid-cols-[6rem_1fr] items-center gap-4 p-3 md:block">
+              <div className="overflow-hidden rounded-xl bg-cream-200">
                 <img src={post.image} alt="" loading="lazy" className="block aspect-square w-full object-cover object-[50%_30%] transition-transform duration-700 group-hover:scale-[1.03] md:aspect-[16/10]" />
               </div>
               <div className="md:mt-3">

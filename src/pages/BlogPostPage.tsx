@@ -14,7 +14,7 @@ function Paragraph({ text }: { text: string }) {
       <div className="grid grid-cols-[2.5rem_1fr] gap-x-2">
         <span className="font-display text-3xl leading-none text-amber-600">{m[1]}</span>
         <div>
-          <h2 className="text-xl leading-snug sm:text-[1.7rem]">{m[2]}</h2>
+          <h2 className="text-xl leading-snug sm:text-[1.36rem]">{m[2]}</h2>
           <p className="mt-2">{m[3]}</p>
         </div>
       </div>
@@ -25,7 +25,7 @@ function Paragraph({ text }: { text: string }) {
   if (items.length > 1) {
     return (
       <div>
-        {lead && <h2 className="text-xl leading-snug sm:text-[1.7rem]">{lead.replace(/:$/, '')}</h2>}
+        {lead && <h2 className="text-xl leading-snug sm:text-[1.36rem]">{lead.replace(/:$/, '')}</h2>}
         <ol className="mt-3 space-y-2.5">
           {items.map((item, i) => (
             <li key={item} className="grid grid-cols-[2.5rem_1fr] items-baseline gap-x-2">
@@ -61,7 +61,7 @@ export default function BlogPostPage() {
   const related = blogPosts.filter((p) => p.slug !== post.slug).slice(0, 2)
 
   return (
-    <article className="pt-[calc(84px+env(safe-area-inset-top))]">
+    <article className="pt-[calc(80px+env(safe-area-inset-top))]">
       <header className="container-page pt-5 sm:pt-8">
         <div className="mx-auto max-w-[700px]">
           <Link to="/blog" className="inline-flex items-center gap-2 text-sm font-semibold text-ink-700 hover:text-ink-900">
@@ -71,7 +71,7 @@ export default function BlogPostPage() {
             <p className="mt-4 text-sm text-ink-700">
               {[post.tags.join(', '), `${readingMinutes(post)} min read`].filter(Boolean).join(' · ')}
             </p>
-            <h1 className="mt-1.5 text-[2.6rem] leading-[1.1] sm:text-5xl">{post.title}</h1>
+            <h1 className="mt-1.5 text-[2.08rem] leading-[1.1] sm:text-5xl">{post.title}</h1>
             <p className="mt-3 text-ink-700">
               By <span className="font-semibold text-ink-900">{post.author}</span> · {formatPostDate(post.date)}
             </p>
@@ -89,7 +89,7 @@ export default function BlogPostPage() {
           ))}
         </div>
 
-        <aside className="mx-auto mt-8 max-w-[700px] on-dark rounded bg-forest-600 p-6 text-center sm:p-8">
+        <aside className="mx-auto mt-8 max-w-[700px] on-dark olive rounded p-6 text-center sm:p-8">
           <h2 className="text-4xl sm:text-5xl">Practise it with us</h2>
           <p className="mx-auto mt-2 max-w-md text-cream-100">On your own, with friends or in a small class, with guidance tailored to your body.</p>
           <Link to="/services" className="btn-ghost-light btn-lg mt-5">

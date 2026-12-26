@@ -1,6 +1,7 @@
 import { Outlet } from 'react-router'
 import { AnimatePresence, LazyMotion, domAnimation } from 'framer-motion'
 import Navbar from '@/sections/Navbar'
+import { useTilt } from '@/hooks/useTilt'
 import Footer from '@/sections/Footer'
 import CookieConsent from '@/components/CookieConsent'
 import NewsletterPopup from '@/components/NewsletterPopup'
@@ -15,6 +16,7 @@ import { useBookingRequest } from '@/lib/bookingStore'
 export default function Layout() {
   usePostHog()
   usePageMeta()
+  useTilt()
   const booking = useBookingRequest()
 
   /* LazyMotion + the `m` components keep the animation runtime to the small DOM feature set. */

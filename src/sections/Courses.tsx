@@ -20,17 +20,17 @@ export function PlanCards() {
           <Reveal key={c.id} delay={i * 0.08} className={`h-full ${featured ? 'lg:-mt-2' : 'lg:mt-2'}`}>
             <article
               className={`relative flex h-full flex-col rounded card-pad ${
-                featured ? 'on-dark !pt-8 bg-forest-600' : 'panel'
+                featured ? 'on-dark olive rounded border border-white/20 !pt-8' : 'panel'
               }`}
             >
               {featured && (
-                <p className="absolute -top-3 left-5 rounded-full bg-amber-300 px-3 py-1 text-sm text-ink-950 sm:left-6">
+                <p className="absolute -top-3 left-5 rounded-full bg-metal px-3 py-1 text-sm text-ink-950 sm:left-6">
                   Most popular
                 </p>
               )}
               <h3 className="text-2xl">{c.name}</h3>
               <p className="mt-3 flex items-baseline gap-2">
-                <span className={`font-display text-6xl leading-none ${featured ? 'text-gold-pale' : 'text-ink-900'}`}>£{c.price}</span>
+                <span className={`font-display text-6xl leading-none ${featured ? 'text-metal' : 'text-ink-900'}`}>£{c.price}</span>
                 <span className={featured ? 'text-cream-100' : 'text-ink-700'}>{c.unit}</span>
               </p>
               <p className={`mt-3 leading-relaxed ${featured ? 'text-cream-100' : 'text-ink-700'}`}>{c.blurb}</p>

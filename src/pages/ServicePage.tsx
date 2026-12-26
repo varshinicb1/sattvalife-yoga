@@ -30,10 +30,10 @@ export default function ServicePage() {
       </PageHero>
 
       <section className="section-y">
-        <div className="container-page grid gap-6 lg:grid-cols-3 lg:gap-10">
+        <div className="container-page grid gap-3 sm:gap-4 lg:grid-cols-3 lg:gap-5">
           {sections.map((s, i) => (
             <Reveal key={s.title} delay={i * 0.06}>
-              <article className="flex h-full flex-col ruled">
+              <article className="flex h-full flex-col panel card-pad">
                 <h2 className="text-3xl">{s.title}</h2>
                 <p className="mt-1.5 text-base leading-relaxed text-ink-700">{s.text}</p>
                 {s.items && (
@@ -60,8 +60,7 @@ export default function ServicePage() {
 
       <EnquirySection
         id="enquire"
-        className="bg-cream-50"
-        title={enquiry.title}
+                title={enquiry.title}
         text={enquiry.text}
         aside={
           <ul className="space-y-1.5 text-base text-ink-700">

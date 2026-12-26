@@ -76,7 +76,7 @@ const defaults = (): CmsContentState => ({
   settings: {
     primaryColor: '#4B5338',
     accentColor: '#A9834C',
-    fontHeading: 'Cormorant Garamond',
+    fontHeading: 'Inter',
     fontBody: 'Raleway',
     whatsappNumber: CONTACT.whatsapp,
     whatsappTemplate: CONTACT.whatsappMessage,

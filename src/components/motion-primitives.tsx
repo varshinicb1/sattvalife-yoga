@@ -91,12 +91,12 @@ export function GoogleG({ className = 'h-5 w-5' }: { className?: string }) {
   )
 }
 
-/** The original gold lotus from the Sattvalife logo, cropped from public/images/lotus.png. */
+/** The original Sattvalife lotus (public/images/lotus.png), same outline, finished in polished gold. */
 export function LotusMark({ className = 'h-6 w-auto' }: { className?: string }) {
   return (
     <img
-      src="/images/opt/lotus-mark-96.webp"
-      srcSet="/images/opt/lotus-mark-96.webp 96w, /images/opt/lotus-mark-192.webp 192w"
+      src="/images/opt/lotus-gold-96.webp"
+      srcSet="/images/opt/lotus-gold-96.webp 96w, /images/opt/lotus-gold-192.webp 192w, /images/opt/lotus-gold-288.webp 288w"
       sizes="80px"
       width={96}
       height={52}

@@ -89,10 +89,10 @@ export default function ExperiencesPage() {
 
       {/* Occasions */}
       <section className="section-y">
-        <div className="container-page grid gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+        <div className="container-page grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4 lg:gap-5">
           {CELEBRATION_OCCASIONS.map((o, i) => (
             <Reveal key={o.title} delay={i * 0.06}>
-              <article className="ruled h-full">
+              <article className="panel card-pad h-full">
                 <h2 className="text-3xl">{o.title}</h2>
                 <p className="mt-1.5 text-base leading-relaxed text-ink-700">{o.text}</p>
               </article>
@@ -102,16 +102,16 @@ export default function ExperiencesPage() {
       </section>
 
       {/* What we bring */}
-      <section className="section-y bg-cream-50">
+      <section className="section-y">
         <div className="container-page">
           <SectionHeading
             title="Build your session"
             intro="Mix movement, stillness and something to share. Every event is put together with you, so nothing here is a fixed package."
           />
-          <div className="section-body grid gap-6 lg:grid-cols-3 lg:gap-10">
+          <div className="section-body grid gap-3 sm:gap-4 lg:grid-cols-3 lg:gap-5">
             {CELEBRATION_MENU.map((group, i) => (
               <Reveal key={group.group} delay={i * 0.08}>
-                <article className="ruled h-full">
+                <article className="panel card-pad h-full">
                   <h3 className="text-2xl">{group.group}</h3>
                   <p className="mt-1 text-base text-ink-700">{group.note}</p>
                   <ul className="mt-3 space-y-2">

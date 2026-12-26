@@ -122,7 +122,7 @@ export default function NewsletterPopup() {
       role="dialog"
       aria-labelledby={`${id}-title`}
       data-print-hide
-      className="fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] left-4 right-4 z-banner w-auto rounded-3xl border border-forest-900/10 bg-cream-50 p-4 shadow-lift sm:p-5 sm:left-6 sm:right-auto sm:w-[23rem] lg:bottom-[calc(1.5rem+env(safe-area-inset-bottom))]"
+      className="fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] left-4 right-4 z-banner w-auto glass-light rounded-3xl p-4 sm:p-5 sm:left-6 sm:right-auto sm:w-[23rem] lg:bottom-[calc(1.5rem+env(safe-area-inset-bottom))]"
     >
       <button
         ref={closeRef}
@@ -150,7 +150,7 @@ export default function NewsletterPopup() {
               <button
                 type="button"
                 onClick={() => setExpanded(true)}
-                className="shrink-0 rounded-full bg-amber-300 px-4 py-2.5 text-sm font-semibold text-ink-950"
+                className="shrink-0 rounded-full bg-metal px-4 py-2.5 text-sm font-semibold text-ink-950"
               >
                 Sign up
               </button>

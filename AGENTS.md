@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Guide for coding agents and developers picking up this repository. Read [README.md](README.md) first for setup and commands. Last reviewed: 2026-12-01.
+Guide for coding agents and developers picking up this repository. Read [README.md](README.md) first for setup and commands. Last reviewed: 2026-12-26.
 
 ## The one rule about branches
 
@@ -10,7 +10,7 @@ Guide for coding agents and developers picking up this repository. Read [README.
 
 ## Definition of done for any change
 
-1. `npm run check` passes (ESLint clean, `tsc -b` clean, Vite build succeeds).
+1. `npm run check` passes (ESLint clean, `tsc -b` clean, Vite build succeeds), and `npm run test:e2e` passes if you touched booking, checkout, `config.ts`, `useCmsContent.ts` or the Book buttons.
 2. You looked at the affected pages in `npm run preview` at phone width (390px) and desktop width.
 3. Copy follows the brand rules below. No stock photos, no invented reviews, prices or claims.
 4. If you changed how static assets are cached or which files the app shell needs, bump `CACHE` in `public/sw.js` (for example `sattvalife-v8` to `sattvalife-v9`), otherwise returning visitors get stale files.
@@ -24,7 +24,7 @@ Static single-page app. No server code in this repo.
 - **Content:** almost all copy is plain data in `src/data/content.ts` (brand, contact, socials, timetable, classes, practices, instructors, reviews, FAQs, celebrations, blog posts). Change copy there, not in JSX.
 - **Photos:** `src/data/photos.ts` is a registry of every image slot with its crop ratio and the shot it needs. Slots with `src: null` render a branded plate instead of a gap. Use `<Photo slot="..."/>` (`src/components/Photo.tsx`). Images live in `public/images/`; prefer WebP with a `srcSet`.
 - **CMS overlay:** `src/hooks/useCmsContent.ts` fetches owner edits from the CMS Worker at `https://sattvalife-cms.cbvarshini1.workers.dev` and overlays them on the defaults in `content.ts` and `config.ts`. If the Worker is down, the bundled defaults show. Public forms (contact, newsletter, registration, events) POST to the same Worker via `src/lib/api.ts`, with a honeypot field and a timeout.
-- **Payments:** Stripe Payment Links (hosted checkout), configured in `src/config.ts`. They are **test-mode** links; the admin app can override them without a redeploy. Successful checkout returns to `/?checkout=success`, which shows `CheckoutNotice`.
+- **Payments:** Stripe Payment Links (hosted checkout, no backend), configured in `src/config.ts`. They are **test-mode** links, which sattvalife.yoga refuses to open (`PUBLIC_HOSTS`; it offers WhatsApp booking instead); the admin app can override them without a redeploy. Successful checkout returns to `/?checkout=success`, which shows `CheckoutNotice`, but only once the redirect is set on each link in Stripe. Full details and the go-live steps: [docs/STRIPE.md](docs/STRIPE.md).
 - **Analytics:** PostHog, loaded only after cookie consent (`src/lib/consent.ts`, `src/hooks/usePostHog.ts`). Off unless `VITE_POSTHOG_KEY` (a `phc_` project key) is set.
 - **Posture Lab** (`/posture-lab`, `src/pages/PostureLabPage.tsx`, `src/components/posture-lab/`): TensorFlow.js MoveNet runs in a Web Worker (`src/components/posture-lab/pose-worker.ts`) on downscaled webcam frames; joint angles are compared with per-asana targets on the main thread. No video leaves the device. Keep TensorFlow.js imports inside the worker: on the main thread, WebGL inference reads results back synchronously and froze the page (fixed 2026-11-30). The worker tries WebGL, then WASM (SIMD), then CPU. The worker chunk is ~1.3 MB, so keep it off other pages. Copy must present it as a free practice aid, not medical advice or a replacement for a teacher. The MoveNet SinglePose Lightning v4 weights (Apache-2.0, Google; float16 conversion from `@vladmandic/human-models`) are self-hosted in `public/models/movenet-singlepose-lightning-4/` and loaded via `modelUrl`. Do not switch back to the library default: it fetches from `tfhub.dev`, which redirects to Kaggle and failed for visitors (fixed 2026-11-30). If the model cannot load, the page stops the camera and shows a retry message rather than pretending to track.
 - **PWA:** `public/sw.js` (network-first navigations, stale-while-revalidate for same-origin assets, never touches API/Stripe/analytics) and `public/manifest.json`.
@@ -60,15 +60,15 @@ See [DEPLOYMENT.md](DEPLOYMENT.md) for the steps.
 Needs the owner or client:
 
 - Add the `CLOUDFLARE_API_TOKEN` repository secret (above).
-- `mail.sattvalife.yoga` (the MX target) is a *proxied* record in Cloudflare, so it resolves to Cloudflare IPs, which do not carry mail. Inbound email and IMAP to `info@` likely fail until the owner sets it to "DNS only". Not changed by agents because it is a mail record.
-- Create live Stripe Payment Links (Drop-in £10, Monthly Flow £35, Sattvalife@Work) with redirect `https://sattvalife.yoga/?checkout=success`, and set them in the admin app.
+- Mail: `mail.sattvalife.yoga` is a *proxied* Cloudflare record, so mail apps cannot connect to it. The drafted change and its undo are in [docs/MAIL-DNS.md](docs/MAIL-DNS.md). It is a mail record, so agents must not change it without the owner's yes.
+- Stripe live switch: the client's steps are in [docs/STRIPE.md](docs/STRIPE.md). Until live links are in place, sattvalife.yoga offers WhatsApp booking instead of a payment page that declines real cards.
 - Send a test form from https://sattvalife.yoga and confirm it arrives. (The CMS Worker answers CORS with `Access-Control-Allow-Origin: *`, checked 2026-12-01, so no allow-list change is needed.)
 - Add the domain to Google Search Console and submit `/sitemap.xml`.
 - Content still missing: TikTok and YouTube URLs (`SOCIALS` in `content.ts`), Instagram grid images (`COMMUNITY_POSTS`), real photos for sound bath, private sessions and the Tuesday hall (slots with `src: null` in `photos.ts`).
 
 Engineering backlog:
 
-- No automated tests. A Playwright smoke test of the main routes, run in the PR workflow, would be the best first addition.
+- Automated tests cover only the booking/Stripe flow (`e2e/checkout.spec.ts`, run in CI before deploy). Extending them to a smoke test of every route is the next step.
 - Posture Lab worker chunk is ~1.3 MB; `@tensorflow/tfjs`, `@tensorflow/tfjs-backend-webgpu` and `@mediapipe/pose` in `package.json` are no longer imported and could be removed.
 - Premium Posture Lab tier (Firebase Auth + Stripe subscription) was assessed on 2026-11-14 and not started. The student-built posture code the client sent must not be deployed as-is, and needs a written IP licence from its authors before any commercial use.
 - `take_screenshots.cjs` and `deploy.ps1` are the owner's local Windows helpers (hard-coded Windows paths). CI is the supported deploy path.

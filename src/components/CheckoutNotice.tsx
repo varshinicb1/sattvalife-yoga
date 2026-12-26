@@ -2,23 +2,28 @@ import { useEffect, useState } from 'react'
 import { AnimatePresence, m } from 'framer-motion'
 import { Link } from 'react-router'
 import { CheckCircle2, X } from 'lucide-react'
-import { CHECKOUT_RETURN_PARAM } from '@/config'
+import { CHECKOUT_REFERENCE_PARAM, CHECKOUT_RETURN_PARAM } from '@/config'
+import { parseBookingReference } from '@/lib/booking'
+import { formatSessionDate } from '@/lib/schedule'
 
 /**
  * Shown when Stripe redirects back with ?checkout=success or ?checkout=cancelled.
- * Reads the param once on load, then strips it from the URL.
+ * Reads the params once on load, then strips them from the URL. The booking
+ * reference comes back from Stripe, so the notice can name the class date.
  */
 export default function CheckoutNotice() {
   const [status] = useState<'success' | 'cancelled' | null>(() => {
     const v = new URLSearchParams(window.location.search).get(CHECKOUT_RETURN_PARAM)
     return v === 'success' || v === 'cancelled' ? v : null
   })
+  const [booking] = useState(() => parseBookingReference(new URLSearchParams(window.location.search).get(CHECKOUT_REFERENCE_PARAM)))
   const [open, setOpen] = useState(status !== null)
 
   useEffect(() => {
     if (!status) return
     const url = new URL(window.location.href)
     url.searchParams.delete(CHECKOUT_RETURN_PARAM)
+    url.searchParams.delete(CHECKOUT_REFERENCE_PARAM)
     window.history.replaceState(window.history.state, '', url.pathname + url.search + url.hash)
     const t = setTimeout(() => setOpen(false), status === 'success' ? 15000 : 8000)
     return () => clearTimeout(t)
@@ -40,6 +45,11 @@ export default function CheckoutNotice() {
               {status === 'success' ? (
                 <>
                   <p className="font-serif text-xl text-ink-900">Payment received. See you on the mat!</p>
+                  {booking && (
+                    <p className="mt-1 text-[0.95rem] font-semibold text-ink-900">
+                      {booking.plan === 'monthly' ? 'Monthly Flow, starting' : 'Your class:'} {formatSessionDate(booking.date)}
+                    </p>
+                  )}
                   <p className="mt-1 text-[0.95rem] text-ink-700/80">
                     Stripe has emailed your receipt. New to Sattvalife? Please complete the{' '}
                     <Link to="/registration" onClick={() => setOpen(false)} className="link-underline font-semibold">

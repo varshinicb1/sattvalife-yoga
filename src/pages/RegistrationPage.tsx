@@ -291,28 +291,6 @@ export default function RegistrationPage() {
                   ))}
                 </div>
                 <div className="mt-5 space-y-4">
-<<<<<<< HEAD
-                  <label className="flex items-start gap-3 text-ink-900">
-                    <input type="checkbox" required className="mt-1 h-5 w-5 shrink-0 accent-forest-600" />
-                    <span>
-                      I have read and agree to the waiver above and the{' '}
-                      <Link to="/terms" target="_blank" className="link-underline font-semibold">terms & conditions</Link>.
-                    </span>
-                  </label>
-                  <label className="flex items-start gap-3 text-ink-900">
-                    <input type="checkbox" required className="mt-1 h-5 w-5 shrink-0 accent-forest-600" />
-                    <span>
-                      I consent to Sattvalife Yoga storing the health information I have given, only to keep me safe in class. See our{' '}
-                      <Link to="/privacy" target="_blank" className="link-underline font-semibold">privacy policy</Link>.
-                    </span>
-                  </label>
-                  <label className="flex items-start gap-3 text-ink-900">
-                    <input type="checkbox" name="photoConsent" className="mt-1 h-5 w-5 shrink-0 accent-forest-600" />
-                    <span>
-                      {REGISTRATION_FORM.photoConsent} <span className="text-ink-700/80">(optional)</span>
-                    </span>
-                  </label>
-=======
                   <ConsentBox required onAnswer={answer('waiver')}>
                     <LinkedText text={CONSENT_TEXT.waiver} linkText="terms & conditions" to="/terms" />
                   </ConsentBox>
@@ -325,9 +303,8 @@ export default function RegistrationPage() {
                     </ConsentBox>
                   )}
                   <ConsentBox onAnswer={answer('photo')}>
-                    {CONSENT_TEXT.photo} <span className="text-ink-700/60">(optional)</span>
+                    {CONSENT_TEXT.photo} <span className="text-ink-700/80">(optional)</span>
                   </ConsentBox>
->>>>>>> parent of 8a62f2b (Hold the new registration form and privacy wording until the service stores them)
                 </div>
               </fieldset>
 

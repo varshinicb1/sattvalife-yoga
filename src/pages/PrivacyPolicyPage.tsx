@@ -2,8 +2,7 @@ import PolicyPage from '@/components/PolicyPage'
 
 export default function PrivacyPolicyPage() {
   return (
-<<<<<<< HEAD
-    <PolicyPage path="/privacy" title="Privacy Policy" updated="Last updated: August 2026 · Sattvalife Yoga, Leicester, United Kingdom">
+    <PolicyPage path="/privacy" title="Privacy Policy" updated="Last updated: December 2026 · Sattvalife Yoga, Leicester, United Kingdom">
       <section>
         <h2>1. Introduction & Data Controller</h2>
         <p>
@@ -13,28 +12,19 @@ export default function PrivacyPolicyPage() {
           For the purposes of applicable UK data protection law, the Data Controller is <strong>Sattvalife Yoga</strong>, operating in Leicester, England, United Kingdom.
         </p>
       </section>
-=======
-    <div className="relative pb-24 pt-[calc(84px+env(safe-area-inset-top)+3.5rem)]">
-      <div className="mx-auto max-w-4xl px-5">
-        <Reveal>
-          <p className="eyebrow mb-4">Privacy</p>
-          <h1 className="mb-4 text-5xl sm:text-6xl">Privacy Policy</h1>
-          <p className="text-ink-600/75 mb-10 text-sm">Last updated: December 2026 · Sattvalife Yoga, Leicester, United Kingdom</p>
-        </Reveal>
->>>>>>> parent of 8a62f2b (Hold the new registration form and privacy wording until the service stores them)
 
       <section>
         <h2>2. Information We Collect</h2>
         <p>We may collect and process the following categories of personal data:</p>
         <ul>
-          <li><strong>Identity & Contact Information:</strong> Name, email address, telephone number, and emergency contact details.</li>
+          <li><strong>Identity & Contact Information:</strong> Name, date of birth, email address, telephone number, and emergency contact details. For anyone under 18, or registered by someone else, also the name and relationship of the person completing the form.</li>
+          <li><strong>Consent Records:</strong> Your answers to the waiver, health and photo questions on the registration form, with the wording shown and the time you answered.</li>
           <li><strong>Health & Fitness Declarations (Special Category Data):</strong> Relevant medical history, past injuries, surgeries, or pregnancy status provided voluntarily via our registration form to ensure safe practice. (Processed strictly under Explicit Consent, Article 9(2)(a) UK GDPR).</li>
           <li><strong>Transaction Data:</strong> Details of payments for classes, workshops, and memberships. Payment card details are tokenised and processed securely by <strong>Stripe Payments UK</strong>; we do not store full card numbers on our servers.</li>
           <li><strong>Technical & Usage Data:</strong> IP address, browser type, device information, and interaction logs via privacy-friendly analytics.</li>
         </ul>
       </section>
 
-<<<<<<< HEAD
       <section>
         <h2>3. Lawful Bases for Processing</h2>
         <p>Under the UK GDPR, we rely on the following lawful bases:</p>
@@ -45,22 +35,6 @@ export default function PrivacyPolicyPage() {
           <li><strong>Legitimate Interests:</strong> To improve our studio services, manage customer relationships, and ensure site security.</li>
         </ul>
       </section>
-=======
-            <section className="space-y-3">
-              <h2 className="font-serif text-2xl text-ink-900 flex items-center gap-2">
-                <Eye className="h-5 w-5 text-amber-700" />
-                2. Information We Collect
-              </h2>
-              <p>We may collect and process the following categories of personal data:</p>
-              <ul className="list-disc list-inside space-y-1.5 pl-2 text-ink-700/80">
-                <li><strong>Identity & Contact Information:</strong> Name, date of birth, email address, telephone number, and emergency contact details. For anyone under 18, or registered by someone else, also the name and relationship of the person completing the form.</li>
-                <li><strong>Consent Records:</strong> Your answers to the waiver, health and photo questions on the registration form, with the wording shown and the time you answered.</li>
-                <li><strong>Health & Fitness Declarations (Special Category Data):</strong> Relevant medical history, past injuries, surgeries, or pregnancy status provided voluntarily via our registration form to ensure safe practice. (Processed strictly under Explicit Consent, Article 9(2)(a) UK GDPR).</li>
-                <li><strong>Transaction Data:</strong> Details of payments for classes, workshops, and memberships. Payment card details are tokenised and processed securely by <strong>Stripe Payments UK</strong>; we do not store full card numbers on our servers.</li>
-                <li><strong>Technical & Usage Data:</strong> IP address, browser type, device information, and interaction logs via privacy-friendly analytics.</li>
-              </ul>
-            </section>
->>>>>>> parent of 8a62f2b (Hold the new registration form and privacy wording until the service stores them)
 
       <section>
         <h2>4. Your Statutory Rights</h2>

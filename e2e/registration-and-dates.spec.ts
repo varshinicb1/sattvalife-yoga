@@ -44,48 +44,23 @@ async function fillAdult(page: Page) {
   await page.getByLabel('Emergency contact number').fill('07000 000001')
 }
 
-test('registration sends each consent with its wording and time', async ({ page }) => {
+test('registration sends only what the live service stores, with the photo answer in the notes', async ({ page }) => {
   const { posts } = await stub(page, null)
   await page.goto('/registration')
   await fillAdult(page)
+  await page.getByLabel(/Anything else?/).fill('Sore knee')
   await page.getByRole('checkbox', { name: /I have read and agree/ }).check()
-  await page.getByRole('checkbox', { name: /I consent to Sattvalife/ }).check()
-
-  // No birth date, no submission
   await page.getByRole('button', { name: 'Submit registration' }).click()
-  await expect(page.getByLabel('Date of birth')).toBeFocused()
-  expect(posts).toHaveLength(0)
+  expect(posts).toHaveLength(0) // the health consent is required
 
-  await page.getByLabel('Date of birth').fill('1990-05-01')
+  await page.getByRole('checkbox', { name: /I consent to Sattvalife/ }).check()
   await page.getByRole('button', { name: 'Submit registration' }).click()
   await expect(page.getByRole('heading', { name: 'Thank you for registering' })).toBeVisible()
-  const { body } = posts[0]
-  expect(body).toMatchObject({ regType: 'self', dob: '1990-05-01', name: 'Asha Test' })
-  const consents = body.consents as { id: string; accepted: boolean; wording: string; answeredAt?: string }[]
-  expect(consents.map((c) => [c.id, c.accepted])).toEqual([['waiver', true], ['health', true], ['photo', false]])
-  expect(consents[0].wording).toContain('yoga is not a substitute for medical attention')
-  expect(consents[0].wording).toContain('I have read and agree to the waiver above')
-  expect(consents[0].answeredAt).toBe('2027-01-04T12:00:00.000Z')
-})
-
-test('a birth date under 18 asks for a parent or guardian and their consent', async ({ page }) => {
-  const { posts } = await stub(page, null)
-  await page.goto('/registration')
-  await fillAdult(page)
-  await page.getByLabel('Date of birth').fill('2015-05-01')
-  await page.getByLabel("Parent or guardian's first name").fill('Mira')
-  await page.getByLabel("Parent or guardian's last name").fill('Test')
-  await page.getByLabel('Relationship to them').fill('Mother')
-  await page.getByRole('checkbox', { name: /I have read and agree/ }).check()
-  await page.getByRole('checkbox', { name: /I consent to Sattvalife/ }).check()
-  await page.getByRole('button', { name: 'Submit registration' }).click()
-  expect(posts).toHaveLength(0)
-  await page.getByRole('checkbox', { name: /parent or legal guardian/ }).check()
-  await page.getByRole('button', { name: 'Submit registration' }).click()
-  await expect.poll(() => posts.length).toBe(1)
-  expect(posts[0].body).toMatchObject({
-    regType: 'someone-else', firstName: 'Asha', completedBy: { firstName: 'Mira', lastName: 'Test', relationship: 'Mother' },
-  })
+  expect(posts).toHaveLength(1)
+  expect(posts[0].path).toBe('/api/register')
+  expect(posts[0].body).toMatchObject({ name: 'Asha Test', email: 'asha@example.com', regType: 'self' })
+  expect(posts[0].body.notes).toBe('Sore knee\n\nPhoto/video consent: no')
+  expect(posts[0].body).not.toHaveProperty('consents') // the live service would drop these
 })
 
 test('cancelled and full dates cannot be booked, and the next open one is chosen', async ({ page }) => {

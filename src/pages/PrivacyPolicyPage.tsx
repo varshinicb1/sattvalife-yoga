@@ -9,7 +9,7 @@ export default function PrivacyPolicyPage() {
         <Reveal>
           <p className="eyebrow mb-4">Privacy</p>
           <h1 className="mb-4 text-5xl sm:text-6xl">Privacy Policy</h1>
-          <p className="text-ink-600/75 mb-10 text-sm">Last updated: December 2026 · Sattvalife Yoga, Leicester, United Kingdom</p>
+          <p className="text-ink-600/75 mb-10 text-sm">Last updated: August 2026 · Sattvalife Yoga, Leicester, United Kingdom</p>
         </Reveal>
 
         <Reveal delay={0.1}>
@@ -35,8 +35,7 @@ export default function PrivacyPolicyPage() {
               </h2>
               <p>We may collect and process the following categories of personal data:</p>
               <ul className="list-disc list-inside space-y-1.5 pl-2 text-ink-700/80">
-                <li><strong>Identity & Contact Information:</strong> Name, date of birth, email address, telephone number, and emergency contact details. For anyone under 18, or registered by someone else, also the name and relationship of the person completing the form.</li>
-                <li><strong>Consent Records:</strong> Your answers to the waiver, health and photo questions on the registration form, with the wording shown and the time you answered.</li>
+                <li><strong>Identity & Contact Information:</strong> Name, email address, telephone number, and emergency contact details.</li>
                 <li><strong>Health & Fitness Declarations (Special Category Data):</strong> Relevant medical history, past injuries, surgeries, or pregnancy status provided voluntarily via our registration form to ensure safe practice. (Processed strictly under Explicit Consent, Article 9(2)(a) UK GDPR).</li>
                 <li><strong>Transaction Data:</strong> Details of payments for classes, workshops, and memberships. Payment card details are tokenised and processed securely by <strong>Stripe Payments UK</strong>; we do not store full card numbers on our servers.</li>
                 <li><strong>Technical & Usage Data:</strong> IP address, browser type, device information, and interaction logs via privacy-friendly analytics.</li>

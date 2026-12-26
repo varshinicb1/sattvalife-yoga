@@ -2,8 +2,8 @@
  * Stripe Payment Links used by the Book buttons.
  *
  * GOING LIVE: paste the three live links (https://buy.stripe.com/... without
- * "test_") from the client's own Stripe account below, and into the admin app
- * (Settings → Stripe). Steps and checks: docs/STRIPE.md.
+ * "test_") from the client's own Stripe account below. Keep them out of the admin
+ * app, where a saved live link would win over this file. Steps: docs/STRIPE.md.
  *
  * Which link wins (see choosePaymentLink in src/lib/booking.ts):
  *  1. a live link set in the admin app

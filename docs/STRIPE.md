@@ -56,10 +56,9 @@ Drafted 2026-12-26, not sent to the client. Nothing in any Stripe account has be
 
 ## Going live: steps on our side
 
-1. Paste the three links into the admin app (Settings → Stripe). This works without a release.
-2. Put the same links in `src/config.ts` in a pull request, so payments still work if the CMS is down.
-3. On https://sattvalife.yoga, make one real £10 drop-in payment. Check the business name, the amount, the return to the site with the class date, and the *Client reference ID* on the payment. Then refund it.
-4. Undo, if needed: clear the links in the admin app and revert the `config.ts` pull request. The site goes back to WhatsApp booking.
+1. Put the three links in `src/config.ts` in a pull request and release it. Do not set them in the admin app: a live link saved there wins over `config.ts`, and the planned new service has no page to change it.
+2. On https://sattvalife.yoga, make one real £10 drop-in payment. Check the business name, the amount, the return to the site with the class date, and the *Client reference ID* on the payment. Then refund it.
+3. Undo, if needed: revert the `config.ts` pull request. The site goes back to WhatsApp booking.
 
 ## Test links on the public site
 

@@ -126,7 +126,7 @@ const slots = {
     src: null,
     alt: 'A Sattvalife sound bath',
     art: 'bowl',
-    plateLine: 'Reduces stress, triggers deep healing and relaxation',
+    plateLine: 'Slow down, rest deeply and relax',
   },
   practicePrivate: {
     where: 'Homepage, "Find your practice" — Private Sessions card',
@@ -136,10 +136,10 @@ const slots = {
     src: null,
     alt: 'A private Sattvalife session',
     art: 'mat',
-    plateLine: 'Tailored, deep, intimate. Fast-tracks transformation',
+    plateLine: 'Tailored, deep, intimate. Moves at your pace',
   },
   practiceCorporate: {
-    where: 'Homepage, "Find your practice" — Corporate Wellness card',
+    where: 'Homepage, "Find your practice" — Sattvalife@Work card',
     brief: 'A team session on site, upright crop of the wider office photograph',
     ratio: '4/5',
     supply: '760 x 950px',

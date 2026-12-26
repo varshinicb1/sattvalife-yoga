@@ -72,7 +72,7 @@ export default function ContactPage() {
         <div className="container-page grid gap-5 lg:grid-cols-2">
           <RouteCard
             title="General enquiry"
-            text="Classes, celebrations, workplace wellbeing or working together. We reply personally, usually within a day or two."
+            text="Classes, celebrations, yoga at your workplace or working together. We reply personally, usually within a day or two."
             action={{ label: 'Send us a message', href: '#enquiry' }}
           />
           <RouteCard

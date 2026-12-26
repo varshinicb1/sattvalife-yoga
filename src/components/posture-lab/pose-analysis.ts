@@ -46,13 +46,13 @@ export const ASANA_LIBRARY: AsanaDefinition[] = [
     sanskritName: 'Tādāsana',
     category: 'standing',
     difficulty: 'Beginner',
-    description: 'The foundation of all standing poses, establishing alignment, grounding, and steady breath.',
+    description: 'The starting point for every standing pose. Stand tall, feel steady and breathe evenly.',
     targetMuscles: ['Thighs', 'Ankles', 'Abdomen', 'Spine'],
     keyAlignmentRules: [
       'Feet parallel under hips',
       'Shoulders relaxed and aligned over hips',
-      'Spine tall with neutral pelvis',
-      'Arms relaxed by sides or in Anjali Mudra'
+      'Spine tall, without arching your lower back',
+      'Arms relaxed by your sides, or palms together at your chest'
     ]
   },
   {
@@ -61,13 +61,13 @@ export const ASANA_LIBRARY: AsanaDefinition[] = [
     sanskritName: 'Vṛkṣāsana',
     category: 'balancing',
     difficulty: 'Beginner',
-    description: 'Develops poise, balance, mental focus, and opens the hips.',
+    description: 'Builds balance and focus, and opens the hips.',
     targetMuscles: ['Core', 'Ankles', 'Calves', 'Groin'],
     keyAlignmentRules: [
       'Standing leg firm and straight',
-      'Lifted foot placed on inner thigh or calf (avoid knee joint)',
-      'Hips squared and level',
-      'Hands at heart center or extended skyward'
+      'Lifted foot on your inner thigh or calf, never on the knee',
+      'Hips level and facing forward',
+      'Hands together at your chest, or reaching up'
     ]
   },
   {
@@ -76,13 +76,13 @@ export const ASANA_LIBRARY: AsanaDefinition[] = [
     sanskritName: 'Vīrabhadrāsana I',
     category: 'standing',
     difficulty: 'Beginner',
-    description: 'Builds focus, stamina, and opens the chest, lungs, and hips.',
-    targetMuscles: ['Quads', 'Glutes', 'Deltoids', 'Core'],
+    description: 'Builds focus and stamina, and opens the chest and hips.',
+    targetMuscles: ['Front thighs', 'Glutes', 'Shoulders', 'Core'],
     keyAlignmentRules: [
-      'Front knee bent directly over ankle (~90°)',
-      'Back leg straight with heel grounded',
-      'Torso upright facing front',
-      'Arms extended straight overhead along ears'
+      'Front knee bent to a right angle, above your ankle',
+      'Back leg straight, heel on the floor',
+      'Upper body upright, facing forward',
+      'Arms straight up, beside your ears'
     ]
   },
   {
@@ -91,13 +91,13 @@ export const ASANA_LIBRARY: AsanaDefinition[] = [
     sanskritName: 'Vīrabhadrāsana II',
     category: 'standing',
     difficulty: 'Beginner',
-    description: 'Increases endurance, opens hips, and strengthens the legs and shoulders.',
+    description: 'Builds stamina, opens the hips and strengthens the legs and shoulders.',
     targetMuscles: ['Thighs', 'Groin', 'Shoulders', 'Chest'],
     keyAlignmentRules: [
-      'Front knee stacked over ankle (~90°)',
+      'Front knee bent to a right angle, above your ankle',
       'Back leg straight and active',
-      'Arms extended parallel to the floor',
-      'Torso centered, gaze over front middle finger'
+      'Arms out straight, level with your shoulders',
+      'Upper body in the middle, looking along your front hand'
     ]
   },
   {
@@ -106,11 +106,11 @@ export const ASANA_LIBRARY: AsanaDefinition[] = [
     sanskritName: 'Utthita Trikoṇāsana',
     category: 'standing',
     difficulty: 'Beginner',
-    description: 'Lengthens the spine, opens the chest and hamstrings, and improves digestion.',
-    targetMuscles: ['Hamstrings', 'Groin', 'Obliques', 'Chest'],
+    description: 'Lengthens the spine, opens the chest and stretches the hamstrings.',
+    targetMuscles: ['Hamstrings', 'Groin', 'Sides of the waist', 'Chest'],
     keyAlignmentRules: [
       'Both legs straight and strong',
-      'Torso extended laterally over front leg without collapsing',
+      'Upper body reaching sideways over your front leg, not dropping forward',
       'Top arm reaching straight up to ceiling',
       'Chest open and turned upward'
     ]
@@ -121,13 +121,13 @@ export const ASANA_LIBRARY: AsanaDefinition[] = [
     sanskritName: 'Utkaṭāsana',
     category: 'standing',
     difficulty: 'Beginner',
-    description: 'Ignites internal heat, strengthens the thighs, ankles, and spine.',
-    targetMuscles: ['Quadriceps', 'Glutes', 'Calves', 'Spine'],
+    description: 'Warms you up and strengthens the thighs, ankles and back.',
+    targetMuscles: ['Front thighs', 'Glutes', 'Calves', 'Back'],
     keyAlignmentRules: [
-      'Knees bent ~90-110° and tracking behind toes',
+      'Knees bent and kept behind your toes',
       'Hips sinking down and back',
-      'Torso angled slightly forward with long spine',
-      'Arms raised overhead parallel to each other'
+      'Lean forward slightly, keeping your back long',
+      'Arms raised, shoulder-width apart'
     ]
   },
   {
@@ -136,13 +136,13 @@ export const ASANA_LIBRARY: AsanaDefinition[] = [
     sanskritName: 'Utkaṭa Koṇāsana',
     category: 'standing',
     difficulty: 'Intermediate',
-    description: 'A powerful hip and heart opener that builds heat, strengthens the lower body, and awakens inner strength.',
-    targetMuscles: ['Inner Thighs', 'Quadriceps', 'Glutes', 'Calves', 'Shoulders'],
+    description: 'A wide, strong squat that opens the hips and strengthens the legs.',
+    targetMuscles: ['Inner thighs', 'Front thighs', 'Glutes', 'Calves', 'Shoulders'],
     keyAlignmentRules: [
-      'Wide stance with feet turned outward ~45°',
-      'Knees bent ~90-100° tracking directly over toes',
-      'Spine upright with neutral pelvis and engaged core',
-      'Arms in cactus/goalpost position with elbows at 90°'
+      'Feet wide apart, toes turned out',
+      'Knees bent and pointing the same way as your toes',
+      'Back upright, tummy muscles working',
+      'Arms up like goalposts, elbows at a right angle'
     ]
   },
   {
@@ -151,13 +151,13 @@ export const ASANA_LIBRARY: AsanaDefinition[] = [
     sanskritName: 'Phalakasāna',
     category: 'floor',
     difficulty: 'Beginner',
-    description: 'Foundational arm balance and core strengthener that builds total-body stability and stamina.',
-    targetMuscles: ['Transverse Abdominis', 'Shoulders', 'Chest', 'Quadriceps'],
+    description: 'A steady hold that strengthens your core, arms and shoulders.',
+    targetMuscles: ['Deep core', 'Shoulders', 'Chest', 'Front thighs'],
     keyAlignmentRules: [
-      'Shoulders stacked directly over wrists',
-      'Straight line from crown of head to heels (~170° hip & knee angle)',
-      'Core firmly braced without sagging or piking hips',
-      'Arms straight with elbows active (~170°)'
+      'Shoulders directly above your wrists',
+      'One straight line from your head to your heels',
+      'Tummy muscles working, hips not sagging or lifting',
+      'Arms straight, elbows not locked'
     ]
   },
   {
@@ -166,11 +166,11 @@ export const ASANA_LIBRARY: AsanaDefinition[] = [
     sanskritName: 'Adho Mukha Śvānāsana',
     category: 'standing',
     difficulty: 'Beginner',
-    description: 'Rejuvenating inversion that elongates the spine, hamstrings, and calves.',
-    targetMuscles: ['Hamstrings', 'Calves', 'Shoulders', 'Lats'],
+    description: 'A full-body stretch for the back, hamstrings and calves.',
+    targetMuscles: ['Hamstrings', 'Calves', 'Shoulders', 'Upper back'],
     keyAlignmentRules: [
-      'Body forms an inverted "V" shape (~65-80° hip angle)',
-      'Arms and spine in one continuous straight line',
+      'Body in an upside-down "V" shape',
+      'Arms and back in one straight line',
       'Hips pressing high and back',
       'Heels reaching gently toward the floor'
     ]
@@ -181,28 +181,28 @@ export const ASANA_LIBRARY: AsanaDefinition[] = [
     sanskritName: 'Bhujaṅgāsana',
     category: 'floor',
     difficulty: 'Beginner',
-    description: 'Gentle backbend that opens the heart, strengthens the spine, and soothes sciatica.',
-    targetMuscles: ['Back Extensors', 'Chest', 'Shoulders', 'Glutes'],
+    description: 'A gentle backbend that opens the chest and strengthens the back.',
+    targetMuscles: ['Back', 'Chest', 'Shoulders', 'Glutes'],
     keyAlignmentRules: [
-      'Pelvis and tops of feet grounded on floor',
+      'Hips and tops of your feet on the floor',
       'Chest lifted with shoulders rolling down and back',
-      'Elbows slightly bent and hugging ribs',
-      'Neck long, avoiding overarching'
+      'Elbows slightly bent, close to your ribs',
+      'Neck long, not tipped back'
     ]
   },
   {
     id: 'sukhasana',
-    name: 'Easy / Meditative Pose',
+    name: 'Easy Seated Pose',
     sanskritName: 'Sukhāsana',
     category: 'seated',
     difficulty: 'Beginner',
-    description: 'Calming seated posture for breathwork (Pranayama) and meditation.',
+    description: 'A calm seat for breathing exercises and meditation.',
     targetMuscles: ['Spine', 'Hips', 'Core'],
     keyAlignmentRules: [
       'Legs crossed comfortably',
       'Spine upright with relaxed shoulders',
-      'Crown of head reaching upward',
-      'Hands resting gently on knees in Mudra'
+      'Top of your head reaching up',
+      'Hands resting gently on your knees'
     ]
   }
 ];
@@ -256,12 +256,12 @@ export function analyzePosture(
 
   if (!hasShoulders && !hasHips) {
     return {
-      detectedPose: 'Positioning...',
+      detectedPose: 'Looking for your pose…',
       sanskritName: 'Preparing',
       targetPose: targetPoseId || 'auto',
       score: 0,
       isTargetMatch: false,
-      cues: ['Step back 6-8 feet to fit your entire body inside the frame.'],
+      cues: ['Step back about 2 metres so the camera can see all of you.'],
       jointStatus: {},
       jointAngles: {},
       jointFeedbacks: [],
@@ -333,7 +333,7 @@ export function analyzePosture(
       jointStatus['hips'] = 'good';
     } else if (hipDiff < 45) {
       jointStatus['hips'] = 'warning';
-      cues.push('Square your hips evenly forward.');
+      cues.push('Turn both hips to face forward and keep them level.');
     } else {
       jointStatus['hips'] = 'error';
       cues.push('Balance your weight evenly across both hips.');
@@ -382,7 +382,7 @@ export function analyzePosture(
       if (!isFullBodyInFrame) {
         score = 0.15;
         isTargetMatch = false;
-        cues.push('Step back 6–8 ft so your entire body (hips to feet) is visible for Warrior II.');
+        cues.push('Step back about 2 metres so the camera can see your hips, legs and feet.');
       } else {
         let pts = 0;
         // 1. Arm horizontality (35%)
@@ -390,9 +390,9 @@ export function analyzePosture(
           pts += 35;
         } else if (isLeftArmHorizontal || isRightArmHorizontal) {
           pts += 18;
-          cues.push('Extend both arms horizontal and parallel to the floor.');
+          cues.push('Hold both arms out straight, level with the floor.');
         } else {
-          cues.push('Raise both arms to shoulder height, parallel to your mat.');
+          cues.push('Raise both arms to shoulder height.');
         }
 
         // 2. Front knee bend ~85-105° (35%)
@@ -402,10 +402,10 @@ export function analyzePosture(
             pts += 35;
           } else {
             pts += 20;
-            cues.push('Deepen front knee bend closer to a 90° angle over ankle.');
+            cues.push('Bend your front knee closer to a right angle, above your ankle.');
           }
         } else {
-          cues.push('Step feet wide and bend your front knee toward 90°.');
+          cues.push('Step your feet wide and bend your front knee.');
         }
 
         // 3. Back leg straight (20%)
@@ -413,7 +413,7 @@ export function analyzePosture(
         if (backAngle >= 160) {
           pts += 20;
         } else {
-          cues.push('Keep the back leg straight, grounding through the outer heel.');
+          cues.push('Keep your back leg straight and press the outer edge of your back foot down.');
         }
 
         // 4. Upright torso & level shoulders (10%)
@@ -428,13 +428,13 @@ export function analyzePosture(
       if (!isFullBodyInFrame) {
         score = 0.15;
         isTargetMatch = false;
-        cues.push('Step back so your full body, legs, and feet are in frame for Tree Pose.');
+        cues.push('Step back so the camera can see your whole body, down to your feet.');
       } else {
         let pts = 0;
         if (isTreeLeg || (isSingleKneeBent && !areArmsHorizontal)) {
           pts += 50;
         } else {
-          cues.push('Lift one foot to inner thigh or calf (avoid the knee joint).');
+          cues.push('Rest one foot on your inner thigh or calf, never on the knee.');
         }
         if (leftKneeAngle >= 165 || rightKneeAngle >= 165) pts += 25;
         if (jointStatus['shoulders'] === 'good') pts += 25;
@@ -447,13 +447,13 @@ export function analyzePosture(
       if (!isFullBodyInFrame) {
         score = 0.15;
         isTargetMatch = false;
-        cues.push('Step back so your legs and wide squat are in frame.');
+        cues.push('Step back so the camera can see your legs and feet.');
       } else {
         let pts = 0;
         if (areBothKneesBent) pts += 45;
-        else cues.push('Sink hips lower with knees tracking over toes.');
+        else cues.push('Sink your hips lower, with your knees pointing the same way as your toes.');
         if (leftElbowAngle >= 75 && leftElbowAngle <= 115 && rightElbowAngle >= 75 && rightElbowAngle <= 115) pts += 40;
-        else cues.push('Hold arms in cactus/goalpost position with elbows at 90°.');
+        else cues.push('Hold your arms up like goalposts, elbows at a right angle.');
         if (jointStatus['shoulders'] === 'good') pts += 15;
         score = Math.max(0.2, Math.min(0.96, pts / 100));
         isTargetMatch = score >= 0.75;
@@ -464,7 +464,7 @@ export function analyzePosture(
       if (!isPlankCandidate) {
         score = 0.15;
         isTargetMatch = false;
-        cues.push('Plank requires holding a horizontal push-up position on your mat.');
+        cues.push('Hold the top of a press-up, with your body in one straight line.');
       } else {
         score = 0.92;
         isTargetMatch = true;
@@ -475,7 +475,7 @@ export function analyzePosture(
       if (!isDownwardDogCandidate) {
         score = 0.15;
         isTargetMatch = false;
-        cues.push('Press hips high and back to create an inverted "V" shape.');
+        cues.push('Press your hips up and back to make an upside-down "V".');
       } else {
         score = 0.94;
         isTargetMatch = true;
@@ -488,14 +488,14 @@ export function analyzePosture(
       if (hasShoulders) pts += 15;
       score = pts / 100;
       isTargetMatch = true;
-      cues.push('Sit tall through crown of head, relax shoulders, and breathe smoothly.');
+      cues.push('Sit tall, relax your shoulders and breathe smoothly.');
 
     } else {
       // Generic check for standing poses (e.g. Mountain, Warrior I)
       if (!isFullBodyInFrame) {
         score = 0.15;
         isTargetMatch = false;
-        cues.push('Step back 6-8 ft so your entire body is visible.');
+        cues.push('Step back about 2 metres so the camera can see all of you.');
       } else {
         score = 0.82;
         isTargetMatch = true;
@@ -511,7 +511,7 @@ export function analyzePosture(
       detectedId = 'sukhasana';
       score = jointStatus['shoulders'] === 'good' ? 0.85 : 0.70;
       isTargetMatch = true;
-      cues.push('Upper body detected. Sit tall with relaxed shoulders, or step back 6–8 ft for standing asanas.');
+      cues.push('We can see your upper body. Sit tall with relaxed shoulders, or step back about 2 metres for standing poses.');
     } else if (isPlankCandidate) {
       detectedId = 'plank';
       score = 0.92;
@@ -536,14 +536,14 @@ export function analyzePosture(
       detectedId = 'tadasana';
       score = 0.85;
       isTargetMatch = true;
-      cues.push('Mountain Pose detected: Stand tall with feet grounded and spine long.');
+      cues.push('This looks like Mountain Pose. Stand tall, with both feet flat on the floor.');
     }
   }
 
   const asanaDef = ASANA_LIBRARY.find(a => a.id === detectedId) || ASANA_LIBRARY[0];
 
   if (cues.length === 0) {
-    cues.push('Breathe smoothly through the nose. Hold the posture with grace.');
+    cues.push('Looking good. Hold the pose and breathe smoothly through your nose.');
   }
 
   jointFeedbacks.push({
@@ -555,7 +555,7 @@ export function analyzePosture(
   jointFeedbacks.push({
     joint: 'Hips & Core',
     status: jointStatus['hips'] || 'good',
-    message: jointStatus['hips'] === 'warning' ? 'Level hips' : 'Pelvis centered'
+    message: jointStatus['hips'] === 'warning' ? 'Level hips' : 'Hips level'
   });
 
   if (jointAngles['leftKnee']) {

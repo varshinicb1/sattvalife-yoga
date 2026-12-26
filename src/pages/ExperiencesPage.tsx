@@ -162,12 +162,12 @@ export default function ExperiencesPage() {
                   />
                 </div>
                 <div className="flex flex-1 flex-col p-7">
-                  <h3 className="text-2xl !text-cream-50 sm:text-3xl">Workplace wellbeing</h3>
+                  <h3 className="text-2xl !text-cream-50 sm:text-3xl">Sattvalife@Work</h3>
                   <p className="mt-3 flex-1 text-base leading-relaxed text-cream-100/85">
                     Wellbeing mornings, seated desk yoga and regular on-site sessions for teams. That has a page of its own.
                   </p>
                 <Link to="/corporate" className="btn-primary mt-6 self-start">
-                  Sattvalife@Work
+                  See sessions for teams
                   <ArrowRight className="h-4 w-4" />
                 </Link>
                 </div>

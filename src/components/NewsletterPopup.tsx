@@ -195,7 +195,7 @@ export default function NewsletterPopup() {
             <input type="text" name={HONEYPOT} tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
 
             <div className="mt-4 flex items-center gap-3">
-              <button type="submit" disabled={status === 'sending'} className="btn-primary">
+              <button type="submit" disabled={status === 'sending'} className="btn-outline">
                 {status === 'sending' ? 'Joining…' : 'Subscribe'}
                 <ArrowRight className="h-4 w-4" />
               </button>

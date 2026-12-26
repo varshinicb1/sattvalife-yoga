@@ -39,7 +39,7 @@ function VenueRow({ venue, detailed, index }: { venue: Venue; detailed: boolean;
         </div>
         <div className="flex flex-col justify-center gap-2.5 sm:flex-row lg:flex-col lg:border-l lg:border-forest-900/[0.07] lg:pl-10">
           <button type="button" onClick={() => openBooking({ courseId: 'dropIn', venueId: venue.id })} className="btn-primary">
-            Book this class
+            Book a class
           </button>
           {next && (
             <button type="button" onClick={() => downloadIcs(venue, next)} className="btn-outline">

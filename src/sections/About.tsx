@@ -1,6 +1,7 @@
 import { Link } from 'react-router'
 import { ArrowRight } from 'lucide-react'
 import { Reveal } from '@/components/motion-primitives'
+import Paragraphs from '@/components/Paragraphs'
 import Photo from '@/components/Photo'
 import { INSTRUCTORS } from '@/data/content'
 import { useCmsContent } from '@/hooks/useCmsContent'
@@ -51,19 +52,17 @@ export function WelcomeFull() {
 
   return (
     <section className="section-y border-t border-forest-900/[0.07] bg-cream-100/50">
-      <div className="container-page grid gap-12 lg:grid-cols-12 lg:gap-16">
-        <Reveal className="lg:col-span-7">
+      <div className="container-page">
+        <Reveal>
           <h2 className="text-4xl leading-[1.08] sm:text-5xl">{welcome.title}</h2>
-          <p className="mt-6 max-w-[62ch] text-lg leading-relaxed text-ink-700/85">{welcome.body}</p>
+          <Paragraphs text={welcome.body} className="mt-6 max-w-[66ch] text-lg leading-relaxed text-ink-700/85" />
         </Reveal>
-        <ul className="grid gap-8 sm:grid-cols-3 lg:col-span-5 lg:grid-cols-1 lg:gap-7">
+        <ul className="mt-10 grid gap-8 border-t border-forest-900/[0.08] pt-10 md:grid-cols-3 md:gap-10">
           {aboutVinyasa.pillars.map((p, i) => (
             <li key={p.title}>
-              <Reveal delay={i * 0.08}>
-                <img src={PILLAR_ICONS[i % PILLAR_ICONS.length]} alt="" aria-hidden="true" width={48} height={48} loading="lazy" className="h-11 w-auto" />
-                <h3 className="mt-3 text-2xl">{p.title}</h3>
-                <p className="mt-2 text-base leading-relaxed text-ink-700/75">{p.text}</p>
-              </Reveal>
+              <img src={PILLAR_ICONS[i % PILLAR_ICONS.length]} alt="" aria-hidden="true" width={48} height={48} loading="lazy" className="h-11 w-auto" />
+              <h3 className="mt-3 text-2xl">{p.title}</h3>
+              <p className="mt-2 text-base leading-relaxed text-ink-700/75">{p.text}</p>
             </li>
           ))}
         </ul>

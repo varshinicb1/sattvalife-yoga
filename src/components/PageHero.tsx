@@ -1,20 +1,38 @@
 import type { ReactNode } from 'react'
 import { Reveal } from '@/components/motion-primitives'
 
-/** Top of every inner page: clears the fixed nav, sets the H1 and a short lead. */
+/**
+ * Top of every inner page: clears the fixed nav, sets the H1 and a short lead.
+ * `compact` is the plain, short version for pages people open to get something
+ * done (book, contact, register) or to look something up (the policies).
+ */
 export default function PageHero({
   eyebrow,
   title,
   intro,
   children,
   aside,
+  compact = false,
 }: {
   eyebrow?: string
   title: ReactNode
   intro?: ReactNode
   children?: ReactNode
   aside?: ReactNode
+  compact?: boolean
 }) {
+  if (compact) {
+    return (
+      <section className="pt-[calc(84px+env(safe-area-inset-top))]">
+        <div className="container-page pb-8 pt-6 sm:pb-10 sm:pt-10">
+          <h1 className="pb-1 text-4xl leading-[1.1] sm:text-5xl">{title}</h1>
+          {intro && <p className="mt-3 max-w-[60ch] text-base leading-relaxed text-ink-700/85 sm:text-lg sm:leading-relaxed">{intro}</p>}
+          {children && <div className="mt-6">{children}</div>}
+        </div>
+      </section>
+    )
+  }
+
   return (
     <section className="relative overflow-hidden pt-[calc(84px+env(safe-area-inset-top))]">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(50rem_30rem_at_90%_0%,rgb(203_208_173/0.35),transparent_60%)]" />

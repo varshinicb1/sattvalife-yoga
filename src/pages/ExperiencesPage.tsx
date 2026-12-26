@@ -30,7 +30,7 @@ function EventFields() {
       </div>
       <div>
         <label htmlFor={`${id}-date`} className="field-label">
-          Preferred date <span className="font-normal text-ink-700/60">(optional)</span>
+          Preferred date <span className="font-normal text-ink-700/80">(optional)</span>
         </label>
         <input id={`${id}-date`} name="x_Preferred_date" type="date" className="field" />
       </div>
@@ -46,7 +46,8 @@ function EventFields() {
       </div>
       <div>
         <label htmlFor={`${id}-where`} className="field-label">Where</label>
-        <input id={`${id}-where`} name="x_Location" placeholder="Town, or the venue if you have one" className="field" />
+        <input id={`${id}-where`} name="x_Location" aria-describedby={`${id}-where-help`} className="field" />
+        <p id={`${id}-where-help`} className="field-help">Town, or the venue if you have one</p>
       </div>
       <fieldset className="sm:col-span-2">
         <legend className="field-label">What are you drawn to?</legend>
@@ -78,7 +79,7 @@ export default function ExperiencesPage() {
         }
         intro="Baby showers, birthdays, pre-wedding celebrations, wellness days and gatherings, hosted as a wellness experience your guests will remember. We come to you, across Leicestershire, London and UK wide, and curate the day around your group."
       >
-        <Link to="/experiences#enquire" className="btn-primary btn-lg">
+        <Link to="/experiences#enquire" className="btn-outline btn-lg">
           Enquire about your event
           <ArrowRight className="h-4 w-4" />
         </Link>
@@ -141,7 +142,7 @@ export default function ExperiencesPage() {
                 <article className="group flex h-full flex-col overflow-hidden rounded-3xl border border-forest-900/[0.07] bg-white/85 shadow-soft">
                   {o.image && (
                     <div className="overflow-hidden">
-                      <img src={o.image} alt="" loading="lazy" className="aspect-[16/10] w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
+                      <img src={o.image} alt="" loading="lazy" className="aspect-[16/10] w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]" />
                     </div>
                   )}
                   <div className="flex flex-1 flex-col p-7">
@@ -166,7 +167,7 @@ export default function ExperiencesPage() {
                   <p className="mt-3 flex-1 text-base leading-relaxed text-cream-100/85">
                     Wellbeing mornings, seated desk yoga and regular on-site sessions for teams. That has a page of its own.
                   </p>
-                <Link to="/corporate" className="btn-primary mt-6 self-start">
+                <Link to="/corporate" className="btn-ghost-light mt-6 self-start">
                   See sessions for teams
                   <ArrowRight className="h-4 w-4" />
                 </Link>

@@ -4,7 +4,7 @@ import { COURSES, type Course } from '@/data/content'
 import { openBooking } from '@/lib/bookingStore'
 
 const CTA: Record<Course['id'], string> = {
-  dropIn: 'Book a drop-in',
+  dropIn: 'Book a class',
   monthly: 'Start Monthly Flow',
   corporate: 'Book for your team',
 }

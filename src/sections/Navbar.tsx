@@ -3,7 +3,6 @@ import { Link, NavLink, useLocation } from 'react-router'
 import { m, AnimatePresence, useMotionValueEvent, useScroll, useReducedMotion } from 'framer-motion'
 import { Menu, X } from 'lucide-react'
 import { BrandIcon } from '@/components/BrandIcon'
-import SocialLinks from '@/components/SocialLinks'
 import { LotusMark } from '@/components/motion-primitives'
 import { NAV_LINKS } from '@/lib/nav'
 import { useCmsContent, whatsappHref } from '@/hooks/useCmsContent'
@@ -20,10 +19,10 @@ export function Logo({ light = false, compact = false }: { light?: boolean; comp
           } ${light ? 'text-cream-50' : 'text-ink-900'}`}
         >
           Sattvalife
-        </span>
+        </span>{' '}
         <span
           className={`mt-1 hidden whitespace-nowrap font-semibold uppercase transition-all duration-300 min-[360px]:block ${
-            compact ? 'text-[0.55rem] tracking-[0.2em] sm:text-[0.6rem] sm:tracking-[0.3em]' : 'text-[0.52rem] tracking-[0.18em] xs:text-[0.58rem] xs:tracking-[0.24em] sm:text-[0.68rem] sm:tracking-[0.3em]'
+            compact ? 'text-[0.75rem] tracking-[0.02em] sm:tracking-[0.12em]' : 'text-[0.75rem] tracking-[0.02em] xs:tracking-[0.1em] sm:tracking-[0.22em]'
           } ${light ? 'text-cream-100/70' : 'text-amber-600'}`}
         >
           Yoga &amp; Wellness
@@ -90,15 +89,15 @@ export default function Navbar() {
       >
         {/* Slimmer ribbon once scrolled */}
         <div
-          className={`container-page flex items-center justify-between gap-6 transition-[height] duration-300 ${
+          className={`container-page flex items-center justify-between gap-2 transition-[height] sm:gap-6 duration-300 ${
             scrolled ? 'h-[68px]' : 'h-[84px]'
           }`}
         >
-          <Link to="/" aria-label="Sattvalife Yoga, home" className="shrink-0 rounded-lg">
+          <Link to="/" aria-label="Sattvalife Yoga & Wellness, home" className="shrink-0 rounded-lg">
             <Logo compact={scrolled} />
           </Link>
 
-          <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
+          <nav aria-label="Main" className="hidden items-center gap-1 min-[1180px]:flex">
             {NAV_LINKS.map((l) => (
               <NavLink
                 key={l.to}
@@ -106,7 +105,7 @@ export default function Navbar() {
                 end={l.to === '/'}
                 className={({ isActive }) =>
                   /* Solid ink at rest; the capsule lights up gold on hover and for the current page. */
-                  `rounded-full border px-3.5 py-2 text-[0.9rem] font-medium transition-colors duration-200 ${
+                  `whitespace-nowrap rounded-full border px-2.5 py-2 text-[0.9rem] font-medium xl:px-3.5 transition-colors duration-200 ${
                     isActive
                       ? 'border-amber-400/50 bg-amber-100 font-semibold text-amber-700'
                       : 'border-transparent text-ink-800 hover:border-amber-300/70 hover:bg-amber-50 hover:text-amber-700'
@@ -119,12 +118,20 @@ export default function Navbar() {
           </nav>
 
           <div className="flex items-center gap-1.5 sm:gap-3">
-            <SocialLinks size="sm" className="hidden xl:flex" />
+            <a
+              href={whatsappHref(settings.whatsappNumber)}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Chat with Sattvalife on WhatsApp"
+              className="hidden h-11 w-11 items-center justify-center rounded-full transition-colors hover:bg-amber-50 lg:flex"
+            >
+              <BrandIcon name="whatsapp" className="h-6 w-6" colored />
+            </a>
             <Link
               to="/checkout"
-              className="btn-primary !px-3 !py-2.5 !text-[0.68rem] !tracking-[0.04em] xs:!px-5 xs:!text-[0.82rem] xs:!tracking-[0.08em] sm:!px-6 sm:!text-sm"
+              className="btn-primary !px-3.5 !py-2.5 !text-[0.8125rem] xs:!px-5 xs:!text-sm sm:!px-6"
             >
-              BOOK NOW
+              Book a class
             </Link>
             <button
               ref={toggleRef}
@@ -133,7 +140,7 @@ export default function Navbar() {
               aria-expanded={open}
               aria-controls="mobile-menu"
               onClick={() => setOpen((o) => !o)}
-              className="-mr-1.5 flex h-11 w-10 items-center justify-center rounded-full text-ink-900 transition-colors hover:bg-forest-900/5 sm:-mr-2 sm:w-11 lg:hidden"
+              className="-mr-1.5 flex h-11 w-10 items-center justify-center rounded-full text-ink-900 transition-colors hover:bg-forest-900/5 sm:-mr-2 sm:w-11 min-[1180px]:hidden"
             >
               {open ? <X className="h-6 w-6" strokeWidth={1.6} /> : <Menu className="h-6 w-6" strokeWidth={1.6} />}
             </button>
@@ -154,7 +161,7 @@ export default function Navbar() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: reduce ? 0 : 0.25 }}
-            className="fixed inset-0 z-[39] overflow-y-auto overscroll-contain bg-cream-50 pt-[calc(84px+env(safe-area-inset-top))] lg:hidden"
+            className="fixed inset-0 z-[39] overflow-y-auto overscroll-contain bg-cream-50 pt-[calc(84px+env(safe-area-inset-top))] min-[1180px]:hidden"
             data-lenis-prevent
           >
             <nav aria-label="Mobile" className="container-page flex min-h-full flex-col pb-10 pt-4">
@@ -179,15 +186,14 @@ export default function Navbar() {
                 ))}
               </ul>
               <div className="mt-8 grid gap-3">
-                <Link to="/checkout" className="btn-primary btn-lg w-full !tracking-[0.08em]">
-                  BOOK NOW
+                <Link to="/checkout" className="btn-primary btn-lg w-full">
+                  Book a class
                 </Link>
                 <a href={whatsappHref(settings.whatsappNumber)} target="_blank" rel="noreferrer" className="btn-outline btn-lg w-full">
                   <BrandIcon name="whatsapp" className="h-5 w-5" colored /> Message us on WhatsApp
                 </a>
               </div>
               <div className="mt-auto flex flex-wrap items-center justify-between gap-4 pt-10">
-                <SocialLinks />
                 <a href={`mailto:${settings.contactEmail}`} className="text-sm text-ink-700/80 underline-offset-4 hover:underline">
                   {settings.contactEmail}
                 </a>

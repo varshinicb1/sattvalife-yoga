@@ -38,7 +38,7 @@ export default function CookieConsent() {
               <button type="button" onClick={() => setConsent('essential_only')} className="btn-outline !py-2.5">
                 Reject
               </button>
-              <button type="button" onClick={() => setConsent('accepted')} className="btn-primary !py-2.5">
+              <button type="button" onClick={() => setConsent('accepted')} className="btn-outline !py-2.5">
                 Accept
               </button>
             </div>

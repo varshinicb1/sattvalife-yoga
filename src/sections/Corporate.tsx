@@ -10,7 +10,7 @@ export function CorporateTeaser() {
 
   return (
     <section className="section-y relative overflow-hidden bg-forest-900 text-cream-50">
-      <div className="container-page grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
+      <div className="container-page grid items-center section-split lg:grid-cols-2">
         <Reveal>
           <img
             src={photo.small}
@@ -20,24 +20,24 @@ export function CorporateTeaser() {
             height={photo.h}
             alt={photo.alt}
             loading="lazy"
-            className="aspect-[4/3] w-full rounded-3xl object-cover shadow-lift"
+            className="aspect-[16/10] w-full rounded-3xl object-cover shadow-lift"
           />
         </Reveal>
         <Reveal delay={0.1}>
           <p className="eyebrow !text-amber-300">Sattvalife@Work</p>
-          <h2 className="mt-4 text-4xl leading-[1.08] !text-cream-50 sm:text-5xl">Yoga for busy teams</h2>
-          <p className="mt-6 max-w-[55ch] text-lg leading-relaxed text-cream-100/80">
+          <h2 className="mt-2.5 text-4xl leading-[1.08] !text-cream-50 sm:text-5xl">Yoga for busy teams</h2>
+          <p className="mt-3 max-w-[55ch] text-lg leading-relaxed text-cream-100/80">
             Seated desk yoga, wellbeing mornings and regular on-site sessions that help desk-bound teams ease aches, lower stress and come back focused.
           </p>
           {quote && (
-            <figure className="mt-8 border-l-2 border-amber-300/60 pl-5">
+            <figure className="mt-5 border-l-2 border-amber-300/60 pl-5">
               <blockquote className="font-serif text-xl italic leading-snug text-cream-50">“{quote.text}”</blockquote>
-              <figcaption className="mt-3 text-sm text-cream-100/70">
+              <figcaption className="mt-2 text-sm text-cream-100/70">
                 {quote.author}, {quote.context?.toLowerCase()}
               </figcaption>
             </figure>
           )}
-          <Link to="/corporate" className="btn-ghost-light btn-lg mt-10">
+          <Link to="/corporate" className="btn-ghost-light btn-lg mt-6">
             Explore Sattvalife@Work
             <ArrowRight className="h-4 w-4" />
           </Link>

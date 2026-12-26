@@ -52,6 +52,7 @@ Static single-page app. No server code in this repo.
 - **A filled gold button (`btn-primary`) means booking, and its label is "Book a class"** (the Monthly Flow and Sattvalife@Work plans keep their own labels, because they sell something else). Every other action, form submits included, is `btn-outline`, or `btn-ghost-light` on dark bands. Gold tints on hover, the current page and selected chips stay.
 - Social icons live in the footer only. WhatsApp is in the desktop menu bar and the phone booking bar; nothing floats over the page.
 - Pages people use to get something done, and the policies, use `<PageHero compact>`; the four policies share `src/components/PolicyPage.tsx`. No text under 12px. `e2e/design.spec.ts` checks these rules.
+- Spacing is tight and the same everywhere (the owner found the site too empty, 2026-12-26). Use the classes in `src/index.css` (`section-y`, `section-pb`, `band-y`, `section-body`, `section-split`, `card-pad`) instead of one-off paddings, and `EnquirySection` for a form with words beside it. Two sections in a row on the same background share one gap, not two. Do not leave a card or column half empty on wide screens.
 - Do not publish personal phone numbers. The public WhatsApp number is the one in `CONTACT` in `content.ts`.
 
 ## Deploy status (2026-12-26)

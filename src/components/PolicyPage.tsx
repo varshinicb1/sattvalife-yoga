@@ -12,12 +12,12 @@ export default function PolicyPage({ path, title, intro, updated, children }: { 
   return (
     <>
       <PageHero compact title={title} intro={intro}>
-        <p className="-mt-3 text-sm text-ink-700/80">{updated}</p>
+        <p className="-mt-2 text-sm text-ink-700/80">{updated}</p>
       </PageHero>
       <div className="section-pb">
         <div className="container-page">
-          <div className="policy max-w-[44rem]">{children}</div>
-          <nav aria-label="Our other policies" className="mt-10 max-w-[44rem] border-t border-forest-900/10 pt-6">
+          <div className="policy max-w-[44rem] lg:max-w-none">{children}</div>
+          <nav aria-label="Our other policies" className="mt-6 border-t border-forest-900/10 pt-4">
             <ul className="flex flex-wrap gap-x-6 gap-y-2 text-base">
               {LEGAL_LINKS.filter((l) => l.to !== path).map((l) => (
                 <li key={l.to}>

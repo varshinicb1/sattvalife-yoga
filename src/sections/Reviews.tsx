@@ -19,7 +19,7 @@ export function RatingSummary({ dark = false }: { dark?: boolean }) {
           </p>
         </div>
       </div>
-      <a href={RATING.googleUrl} target="_blank" rel="noreferrer" className={`mt-6 inline-flex items-center gap-2 font-semibold ${dark ? 'text-cream-50' : 'text-ink-700'}`}>
+      <a href={RATING.googleUrl} target="_blank" rel="noreferrer" className={`mt-3 inline-flex items-center gap-2 font-semibold ${dark ? 'text-cream-50' : 'text-ink-700'}`}>
         <span className="link-underline">Read every review on Google</span>
         <ArrowRight className="h-4 w-4" />
       </a>
@@ -36,17 +36,17 @@ export function ReviewsShowcase() {
 
   return (
     <section className="section-y bg-cream-100" aria-label="Reviews">
-      <div className="container-page grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+      <div className="container-page section-split grid lg:grid-cols-[0.8fr_1.2fr]">
         <Reveal>
           <p className="eyebrow">Loved in Leicester</p>
-          <h2 className="mt-4 text-4xl leading-[1.08] sm:text-5xl">What our students say</h2>
-          <div className="mt-10">
+          <h2 className="mt-2.5 text-4xl leading-[1.08] sm:text-5xl">What our students say</h2>
+          <div className="mt-5">
             <RatingSummary />
           </div>
         </Reveal>
 
-        <Reveal delay={0.1} className="flex flex-col justify-between">
-          <div className="relative min-h-[15rem] sm:min-h-[13rem]" aria-live="polite">
+        <Reveal delay={0.1} className="flex flex-col justify-between gap-5">
+          <div aria-live="polite">
             <AnimatePresence mode="wait">
               <m.figure
                 key={r.author}
@@ -55,17 +55,18 @@ export function ReviewsShowcase() {
                 exit={reduce ? undefined : { opacity: 0, y: -12 }}
                 transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
               >
-                <blockquote className="font-serif text-[1.75rem] italic leading-snug text-ink-900 sm:text-[2.1rem]">
+                <blockquote className="font-serif text-2xl italic leading-snug text-ink-900 sm:text-[2.1rem]">
                   “{r.text}”
                 </blockquote>
-                <figcaption className="mt-6">
+                <figcaption className="mt-3">
                   <span className="block font-semibold text-ink-900">{r.author}</span>
                   {r.context && <span className="text-ink-700/70">{r.context}</span>}
                 </figcaption>
               </m.figure>
             </AnimatePresence>
           </div>
-          <div className="mt-10 flex items-center gap-3">
+          {/* Above the quote on phones, so the buttons stay put when a longer review comes in */}
+          <div className="order-first flex items-center gap-3 lg:order-none">
             <button type="button" onClick={() => go(-1)} aria-label="Previous review" className="flex h-12 w-12 items-center justify-center rounded-full border border-forest-900/15 text-ink-700 transition-colors hover:border-amber-400 hover:bg-amber-300 hover:text-ink-950">
               <ArrowLeft className="h-5 w-5" />
             </button>
@@ -84,10 +85,10 @@ export function ReviewsShowcase() {
 
 function ReviewCard({ review }: { review: Review }) {
   return (
-    <figure className="flex h-full flex-col rounded-3xl border border-forest-900/[0.07] bg-white/85 p-7 shadow-soft">
+    <figure className="flex h-full flex-col rounded-3xl border border-forest-900/[0.07] bg-white/85 card-pad shadow-soft">
       <Stars className="h-4 w-4" label={`${review.rating} out of 5 stars`} n={review.rating} />
-      <blockquote className="mt-4 flex-1 text-[1.05rem] leading-relaxed text-ink-900">“{review.text}”</blockquote>
-      <figcaption className="mt-5 flex items-center justify-between gap-3 border-t border-forest-900/[0.07] pt-4">
+      <blockquote className="mt-3 flex-1 text-[1.05rem] leading-relaxed text-ink-900">“{review.text}”</blockquote>
+      <figcaption className="mt-4 flex items-center justify-between gap-3 border-t border-forest-900/[0.07] pt-3">
         <span>
           <span className="block font-semibold text-ink-900">{review.author}</span>
           {review.context && <span className="text-sm text-ink-700/70">{review.context}</span>}
@@ -112,7 +113,7 @@ export function ReviewWall() {
   const isShort = (r: Review) => r.text.length < 60
   const cards = [...fillRows(sorted.filter((r) => !isShort(r)), 2), ...fillRows(sorted.filter(isShort), 3)]
   return (
-    <div className="grid gap-5 md:grid-cols-6">
+    <div className="grid gap-4 md:grid-cols-6">
       {cards.map(({ review, span }) => (
         <div key={review.author} className={span}>
           <ReviewCard review={review} />

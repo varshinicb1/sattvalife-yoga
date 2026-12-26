@@ -1,4 +1,4 @@
-import { useId, useState } from 'react'
+import { useId, useState, type ReactNode } from 'react'
 import { CheckCircle2, Mail } from 'lucide-react'
 import { Reveal } from '@/components/motion-primitives'
 import { BrandIcon } from '@/components/BrandIcon'
@@ -58,11 +58,11 @@ export function ContactForm({
 
   if (status === 'sent') {
     return (
-      <div role="status" className="rounded-3xl border border-forest-900/[0.08] bg-white p-8 text-center shadow-soft sm:p-10">
+      <div role="status" className="rounded-3xl border border-forest-900/[0.08] bg-white p-6 text-center shadow-soft sm:p-8">
         <CheckCircle2 className="mx-auto h-12 w-12 text-forest-600" strokeWidth={1.5} />
         <h3 className="mt-4 text-3xl">Thank you</h3>
         <p className="mx-auto mt-2 max-w-sm text-ink-700/80">Your message is with us. Amisha or Nish will reply as soon as they can, usually within a day or two.</p>
-        <button type="button" onClick={() => setStatus('idle')} className="btn-outline mt-6">
+        <button type="button" onClick={() => setStatus('idle')} className="btn-outline mt-5">
           Send another message
         </button>
       </div>
@@ -70,8 +70,8 @@ export function ContactForm({
   }
 
   return (
-    <form onSubmit={onSubmit} className="rounded-3xl border border-forest-900/[0.08] bg-white p-6 shadow-soft sm:p-8">
-      <div className="grid gap-5 sm:grid-cols-2">
+    <form onSubmit={onSubmit} className="rounded-3xl border border-forest-900/[0.08] bg-white card-pad shadow-soft">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <div>
           <label htmlFor={`${id}-first`} className="field-label">First name</label>
           <input id={`${id}-first`} name="firstName" required autoComplete="given-name" className="field" />
@@ -91,7 +91,7 @@ export function ContactForm({
           <input id={`${id}-phone`} name="phone" type="tel" autoComplete="tel" inputMode="tel" className="field" />
         </div>
         {extraFields}
-        <div className="sm:col-span-2">
+        <div className="col-span-full">
           <label htmlFor={`${id}-message`} className="field-label">{messageLabel}</label>
           <textarea id={`${id}-message`} name="message" rows={4} required placeholder={messagePlaceholder} className="field resize-y" />
         </div>
@@ -102,10 +102,48 @@ export function ContactForm({
           {error}
         </p>
       )}
-      <button type="submit" disabled={status === 'sending'} className="btn-outline btn-lg mt-6 w-full sm:w-auto">
+      <button type="submit" disabled={status === 'sending'} className="btn-outline btn-lg mt-4 w-full sm:w-auto">
         {status === 'sending' ? 'Sending…' : submitLabel}
       </button>
     </form>
+  )
+}
+
+/**
+ * Every "write to us" section: the words and what goes with them side by side,
+ * then the form across the full width. Beside a tall form the words left half
+ * the section empty.
+ */
+export function EnquirySection({
+  id,
+  title,
+  text,
+  aside,
+  form,
+  className = '',
+}: {
+  id: string
+  title: string
+  text: string
+  aside?: ReactNode
+  form: ReactNode
+  className?: string
+}) {
+  return (
+    <section id={id} className={`section-y scroll-mt-16 ${className}`}>
+      <div className="container-page">
+        <Reveal className="grid gap-5 lg:grid-cols-[1.2fr_0.8fr] lg:items-end lg:gap-12">
+          <div>
+            <h2 className="text-4xl leading-[1.08] sm:text-5xl">{title}</h2>
+            <p className="mt-3 max-w-[60ch] text-lg leading-relaxed text-ink-700/80">{text}</p>
+          </div>
+          {aside}
+        </Reveal>
+        <Reveal delay={0.1} className="section-body">
+          {form}
+        </Reveal>
+      </div>
+    </section>
   )
 }
 
@@ -113,28 +151,23 @@ export function ContactForm({
 export function ContactSection() {
   const { settings } = useCmsContent()
   return (
-    <section id="get-in-touch" className="section-y">
-      <div className="container-page grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
-        <Reveal>
-          <h2 className="text-4xl leading-[1.08] sm:text-5xl">We would love to hear from you</h2>
-          <p className="mt-5 max-w-md text-lg leading-relaxed text-ink-700/80">
-            Not sure which class suits you, or have an injury to mention? Ask us anything. We reply personally.
-          </p>
-          <div className="mt-8 grid gap-3 sm:max-w-sm">
-            <a href={whatsappHref(settings.whatsappNumber)} target="_blank" rel="noreferrer" className="btn-outline justify-start">
-              <BrandIcon name="whatsapp" className="h-5 w-5" colored />
-              WhatsApp {settings.whatsappNumber}
-            </a>
-            <a href={`mailto:${settings.contactEmail}`} className="btn-outline justify-start">
-              <Mail className="h-5 w-5" strokeWidth={1.6} />
-              {settings.contactEmail}
-            </a>
-          </div>
-        </Reveal>
-        <Reveal delay={0.1}>
-          <ContactForm />
-        </Reveal>
-      </div>
-    </section>
+    <EnquirySection
+      id="get-in-touch"
+      title="We would love to hear from you"
+      text="Not sure which class suits you, or have an injury to mention? Ask us anything. We reply personally."
+      aside={
+        <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-1 lg:justify-self-end">
+          <a href={whatsappHref(settings.whatsappNumber)} target="_blank" rel="noreferrer" className="btn-outline justify-start">
+            <BrandIcon name="whatsapp" className="h-5 w-5" colored />
+            WhatsApp {settings.whatsappNumber}
+          </a>
+          <a href={`mailto:${settings.contactEmail}`} className="btn-outline justify-start">
+            <Mail className="h-5 w-5" strokeWidth={1.6} />
+            {settings.contactEmail}
+          </a>
+        </div>
+      }
+      form={<ContactForm />}
+    />
   )
 }

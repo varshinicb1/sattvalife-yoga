@@ -36,14 +36,14 @@ export default function CheckoutPage() {
         intro="Pick a drop-in or Monthly Flow, pay securely through Stripe, and we will see you on Tuesday."
       />
 
-      <section className="section-pb pt-2">
+      <section className="section-pb">
         <div className="container-page">
           <Reveal>
-            <div className="flex flex-col gap-6 rounded-3xl border border-forest-900/[0.08] bg-white/85 p-6 shadow-soft sm:p-8 lg:flex-row lg:items-center lg:justify-between">
+            <div className="flex flex-col gap-4 rounded-3xl border border-forest-900/[0.08] bg-white/85 card-pad shadow-soft lg:flex-row lg:items-center lg:justify-between">
               <div>
                 <p className="eyebrow">Next class</p>
-                <h2 className="mt-2 text-3xl sm:text-4xl">Restorative &amp; Vinyasa Yoga</h2>
-                <div className="mt-4 flex flex-col gap-2 text-base text-ink-700 sm:flex-row sm:gap-6">
+                <h2 className="mt-1.5 text-3xl sm:text-4xl">Restorative &amp; Vinyasa Yoga</h2>
+                <div className="mt-3 flex flex-col gap-1.5 text-base text-ink-700 sm:flex-row sm:gap-6">
                   <span className="inline-flex items-center gap-2">
                     <CalendarDays className="h-4 w-4 text-amber-600" strokeWidth={1.8} />
                     {next ? `${relativeDay(next)}, ${formatRange(tue)}` : 'New dates are coming soon'}
@@ -66,8 +66,8 @@ export default function CheckoutPage() {
             </div>
           </Reveal>
 
-          <Reveal className="mt-5">
-            <p className="rounded-3xl border border-forest-900/[0.08] bg-cream-100/70 px-6 py-5 text-base text-ink-700">
+          <Reveal className="mt-4">
+            <p className="rounded-3xl border border-forest-900/[0.08] bg-cream-100/70 px-5 py-4 text-base text-ink-700">
               First time with us? Please fill in the{' '}
               <Link to="/registration" className="link-underline font-semibold">
                 short registration and health form
@@ -81,11 +81,11 @@ export default function CheckoutPage() {
       <section className="section-y border-t border-forest-900/[0.07] bg-cream-100/50">
         <div className="container-page">
           <SectionHeading align="center" title="Ways to pay" intro="Drop in whenever it suits you, or practise every week with Monthly Flow and cancel any time." />
-          <div className="mt-12">
+          <div className="section-body">
             <PlanCards />
           </div>
-          <PaymentNote className="mt-10" />
-          <p className="mt-4 flex items-center justify-center gap-2 text-sm text-ink-700/70">
+          <PaymentNote className="mt-6" />
+          <p className="mt-2 flex items-center justify-center gap-2 text-sm text-ink-700/70">
             <ShieldCheck className="h-4 w-4 text-amber-600" strokeWidth={1.8} />
             Card details go straight to Stripe. We never see or store them.
           </p>

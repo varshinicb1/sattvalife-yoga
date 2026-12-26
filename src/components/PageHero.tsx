@@ -24,10 +24,10 @@ export default function PageHero({
   if (compact) {
     return (
       <section className="pt-[calc(84px+env(safe-area-inset-top))]">
-        <div className="container-page pb-8 pt-6 sm:pb-10 sm:pt-10">
+        <div className="container-page pb-5 pt-4 sm:pb-7 sm:pt-6">
           <h1 className="pb-1 text-4xl leading-[1.1] sm:text-5xl">{title}</h1>
-          {intro && <p className="mt-3 max-w-[60ch] text-base leading-relaxed text-ink-700/85 sm:text-lg sm:leading-relaxed">{intro}</p>}
-          {children && <div className="mt-6">{children}</div>}
+          {intro && <p className="mt-2 max-w-[60ch] text-base leading-relaxed text-ink-700/85 sm:text-lg sm:leading-relaxed">{intro}</p>}
+          {children && <div className="mt-4">{children}</div>}
         </div>
       </section>
     )
@@ -47,12 +47,12 @@ export default function PageHero({
           className="pointer-events-none absolute -right-8 top-1/2 hidden w-[30rem] -translate-y-1/2 opacity-[0.1] lg:block xl:right-[4%]"
         />
       )}
-      <div className={`container-page relative grid gap-10 pb-12 pt-12 sm:pb-16 sm:pt-16 ${aside ? 'lg:grid-cols-[1.1fr_0.9fr] lg:items-end lg:gap-16' : ''}`}>
+      <div className={`container-page relative grid gap-6 pb-7 pt-5 sm:pb-9 sm:pt-8 ${aside ? 'lg:grid-cols-[1.1fr_0.9fr] lg:items-end lg:gap-16' : ''}`}>
         <Reveal className="max-w-3xl">
           {eyebrow && <p className="eyebrow">{eyebrow}</p>}
-          <h1 className={`${eyebrow ? 'mt-4' : ''} pb-1 text-[2.9rem] leading-[1.05] tracking-[-0.015em] sm:text-6xl lg:text-7xl`}>{title}</h1>
-          {intro && <p className="lead mt-6 max-w-[58ch]">{intro}</p>}
-          {children && <div className="mt-8">{children}</div>}
+          <h1 className={`${eyebrow ? 'mt-2.5' : ''} pb-1 text-[2.9rem] leading-[1.05] tracking-[-0.015em] sm:text-6xl lg:text-7xl`}>{title}</h1>
+          {intro && <p className="lead mt-3 sm:mt-4 max-w-[58ch]">{intro}</p>}
+          {children && <div className="mt-5">{children}</div>}
         </Reveal>
         {aside && <Reveal delay={0.1}>{aside}</Reveal>}
       </div>

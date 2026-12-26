@@ -148,8 +148,8 @@ export default function PostureLabPage() {
         setHoldTimer(prev => {
           const next = prev + 1
           if (next === targetHold) {
-            const poseName = current.detectedPose || 'Asana'
-            speakCue(`Masterful! You held ${poseName} for ${targetHold} seconds.`)
+            const poseName = current.detectedPose || 'the pose'
+            speakCue(`Well done! You held ${poseName} for ${targetHold} seconds.`)
             setPosesCompleted(completed => completed.includes(poseName) ? completed : [...completed, poseName])
           }
           return next
@@ -162,7 +162,7 @@ export default function PostureLabPage() {
   // Start Camera & Pose Detector
   const startSession = async () => {
     setCameraError(null)
-    setModelStatus('Accessing webcam...')
+    setModelStatus('Turning on your camera…')
     try {
       const stream = await navigator.mediaDevices.getUserMedia({
         video: {
@@ -193,7 +193,7 @@ export default function PostureLabPage() {
       setCameraActive(true)
       isRunningRef.current = true
       setModelLoading(true)
-      setModelStatus('Initializing neural model...')
+      setModelStatus('Getting ready…')
 
       // Load MoveNet once, inside a Web Worker so inference never blocks
       // the page. The model is self-hosted under public/models/.
@@ -207,7 +207,7 @@ export default function PostureLabPage() {
           console.error('MoveNet failed to load:', loadErr)
           stopSession()
           setCameraError(
-            'The posture model could not load. Check your internet connection and press Start Camera Session to try again.'
+            'The Posture Lab could not load. Check your internet connection, then press Start camera to try again.'
           )
           return
         }
@@ -215,7 +215,7 @@ export default function PostureLabPage() {
       if (!isRunningRef.current) return
 
       setModelLoading(false)
-      setModelStatus('Live Neural Tracking')
+      setModelStatus('Watching your pose')
 
       // Start optimized detection loop
       startOptimizedLoop()
@@ -224,10 +224,10 @@ export default function PostureLabPage() {
       const errObj = err as Error
       setCameraError(
         errObj.name === 'NotAllowedError'
-          ? 'Camera permission denied. Please allow camera permissions in your browser and click retry.'
+          ? 'Your browser is blocking the camera. Allow it in your browser settings, then press Start camera.'
           : errObj.name === 'NotFoundError'
-          ? 'No camera found on this device. Please connect a webcam.'
-          : `Camera error: ${errObj.message || 'Unable to access video device.'}`
+          ? 'We could not find a camera on this device.'
+          : `The camera did not start. ${errObj.message || 'Please try again.'}`
       )
       setCameraActive(false)
       setModelLoading(false)
@@ -349,9 +349,9 @@ export default function PostureLabPage() {
   return (
     <div className="bg-cream-50 text-ink-900 min-h-screen">
       <PageHero
-        eyebrow="Practice aid · runs on your device"
-        title="AI Posture Analysis Lab"
-        intro="Hold a pose in front of your camera and get gentle, real-time cues on your alignment. A helpful companion to class, not a replacement for a teacher or medical advice."
+        eyebrow="Free practice aid · runs on your device"
+        title="Posture Lab"
+        intro="Pick a pose, then stand where the camera can see you. You will get simple tips as you hold it. A helpful companion to class, not a replacement for a teacher or medical advice."
       />
 
       <section className="container-page py-10 md:py-14">
@@ -363,9 +363,9 @@ export default function PostureLabPage() {
               <Activity className="h-5 w-5" />
             </div>
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-forest-900/60">Practice Session</p>
+              <p className="text-xs font-semibold uppercase tracking-wider text-forest-900/60">Your pose</p>
               <h3 className="text-base font-serif font-bold text-forest-950">
-                {selectedAsanaId === 'auto' ? 'Auto-Detect Mode' : `${selectedAsana.name} (${selectedAsana.sanskritName})`}
+                {selectedAsanaId === 'auto' ? 'Any pose' : `${selectedAsana.name} (${selectedAsana.sanskritName})`}
               </h3>
             </div>
           </div>
@@ -382,8 +382,8 @@ export default function PostureLabPage() {
             <div className="flex items-center gap-2 rounded-2xl bg-cream-100/70 px-3.5 py-2">
               <Award className="h-4 w-4 text-amber-700" />
               <div>
-                <span className="text-[10px] font-bold uppercase tracking-wider text-forest-900/60 block">Completed</span>
-                <span className="font-mono text-sm font-bold text-forest-950">{posesCompleted.length} Poses</span>
+                <span className="text-[10px] font-bold uppercase tracking-wider text-forest-900/60 block">Poses held</span>
+                <span className="font-mono text-sm font-bold text-forest-950">{posesCompleted.length}</span>
               </div>
             </div>
 
@@ -395,10 +395,10 @@ export default function PostureLabPage() {
                   ? 'border-amber-600/40 bg-amber-500/10 text-amber-800 ring-1 ring-amber-600/20'
                   : 'border-forest-900/10 bg-cream-100/50 text-forest-900/70 hover:bg-cream-100'
               }`}
-              title={voiceGuidance ? 'Mute AI Voice Coach' : 'Enable AI Voice Coach'}
+              title={voiceGuidance ? 'Turn spoken tips off' : 'Turn spoken tips on'}
             >
               {voiceGuidance ? <Volume2 className="h-4 w-4 text-amber-600" /> : <VolumeX className="h-4 w-4 opacity-60" />}
-              <span className="hidden sm:inline">Voice Coach</span>
+              <span className="hidden sm:inline">Spoken tips</span>
             </button>
           </div>
         </div>
@@ -422,14 +422,14 @@ export default function PostureLabPage() {
               {cameraActive && (
                 <div className="pointer-events-none absolute top-4 left-4 z-20 flex items-center gap-2 rounded-full bg-forest-950/80 px-3.5 py-1.5 text-xs font-medium text-cream-50 backdrop-blur-md border border-cream-50/10">
                   <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
-                  <span>{modelStatus || 'Live Neural Vision'}</span>
+                  <span>{modelStatus || 'Watching your pose'}</span>
                 </div>
               )}
 
               {cameraActive && (
                 <div className="pointer-events-none absolute top-4 right-4 z-20 hidden items-center sm:flex gap-1.5 rounded-full bg-forest-950/80 px-3.5 py-1.5 text-xs text-cream-100/80 backdrop-blur-md border border-cream-50/10">
                   <Shield className="h-3.5 w-3.5 text-emerald-400" />
-                  <span>Private On-Device</span>
+                  <span>Stays on your device</span>
                 </div>
               )}
 
@@ -441,7 +441,7 @@ export default function PostureLabPage() {
                     <Sparkles className="h-6 w-6 text-amber-400 animate-pulse" />
                   </div>
                   <h4 className="font-serif text-lg text-cream-50">{modelStatus}</h4>
-                  <p className="mt-1 text-xs text-cream-100/70">Warming up MoveNet neural model...</p>
+                  <p className="mt-1 text-xs text-cream-100/70">This can take a few seconds the first time.</p>
                 </div>
               )}
 
@@ -451,9 +451,9 @@ export default function PostureLabPage() {
                   <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-amber-500/10 text-amber-400 border border-amber-500/20 shadow-inner">
                     <Camera className="h-8 w-8" />
                   </div>
-                  <h3 className="font-serif text-2xl text-cream-50 font-bold">Launch AI Posture Studio</h3>
+                  <h3 className="font-serif text-2xl text-cream-50 font-bold">Ready when you are</h3>
                   <p className="mt-2 max-w-sm text-xs leading-relaxed text-cream-100/70">
-                    Position your device 6–8 feet away so your full body is visible in frame. Everything is worked out on your device. No video leaves your phone or computer.
+                    Pick a pose, then stand where the camera can see all of you, about 2 metres away. Your video never leaves your phone or computer.
                   </p>
 
                   {cameraError && (
@@ -468,7 +468,7 @@ export default function PostureLabPage() {
                     onClick={startSession}
                     className="mt-6 flex items-center gap-2 rounded-full bg-gradient-to-r from-amber-500 to-amber-600 px-7 py-3.5 text-sm font-semibold text-forest-950 shadow-lg hover:from-amber-400 hover:to-amber-500 transition-all hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
                   >
-                    <Camera className="h-4 w-4" /> Start Camera Session
+                    <Camera className="h-4 w-4" /> Start camera
                   </button>
                 </div>
               )}
@@ -480,7 +480,7 @@ export default function PostureLabPage() {
                 <div className="mb-1.5 flex items-center justify-between gap-3">
                   <span className="text-xs uppercase tracking-wider text-amber-400 font-bold">
                     {selectedAsanaId === 'auto'
-                      ? (uiAnalysis?.detectedPose || 'Detecting...')
+                      ? (uiAnalysis?.detectedPose || 'Looking for your pose…')
                       : selectedAsana.name}
                   </span>
                   <span className={`text-sm font-bold ${
@@ -491,10 +491,10 @@ export default function PostureLabPage() {
                       : 'text-amber-200/80'
                   }`}>
                     {scorePercent > 20
-                      ? `${scorePercent}% Alignment`
+                      ? `${scorePercent}% match`
                       : uiAnalysis?.inFrame === false
-                      ? 'Body Not In Frame'
-                      : 'Calibrating Position...'}
+                      ? 'We can’t see all of you'
+                      : 'Get into the pose'}
                   </span>
                 </div>
 
@@ -503,7 +503,7 @@ export default function PostureLabPage() {
                   <span>
                     {uiAnalysis?.cues && uiAnalysis.cues.length > 0
                       ? uiAnalysis.cues[0]
-                      : 'Position your device so your entire body from head to feet is visible inside the frame.'}
+                      : 'Move back until the camera can see you from head to feet.'}
                   </span>
                 </p>
               </div>
@@ -523,7 +523,7 @@ export default function PostureLabPage() {
                   onClick={stopSession}
                   className="flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-red-500/10 px-4 py-2 text-xs font-semibold text-red-700 hover:bg-red-500/20 transition-colors cursor-pointer"
                 >
-                  <CameraOff className="h-3.5 w-3.5" /> Stop Session
+                  <CameraOff className="h-3.5 w-3.5" /> Stop camera
                 </button>
               </div>
             )}
@@ -532,7 +532,7 @@ export default function PostureLabPage() {
             <div className="flex items-center gap-3 rounded-2xl border border-forest-900/[0.08] bg-cream-100/60 p-4 text-xs text-forest-900/80">
               <Shield className="h-5 w-5 shrink-0 text-forest-800" />
               <span>
-                <strong>100% Private &amp; Secure:</strong> Video frames are analyzed locally in browser memory using WebGL neural acceleration. Zero images or video feeds ever touch external servers.
+                <strong>Private:</strong> your video is checked on your own phone or computer. No pictures or video are sent to us or anyone else.
               </span>
             </div>
           </div>
@@ -540,9 +540,9 @@ export default function PostureLabPage() {
           {/* Asana Selector & Alignment Guidelines (5 Cols) */}
           <div className="space-y-6 lg:col-span-5">
             <div>
-              <h2 className="text-xl font-serif text-forest-900 font-bold">Select Practice Asana</h2>
+              <h2 className="text-xl font-serif text-forest-900 font-bold">Pick a pose</h2>
               <p className="mt-1 text-sm text-forest-900/70">
-                Choose an asana to calibrate geometric landmark tracking, or pick Auto-Detect.
+                Choose the pose you want to practise, or pick Any pose and we will work out which one you are in.
               </p>
             </div>
 
@@ -558,10 +558,10 @@ export default function PostureLabPage() {
                 }`}
               >
                 <div className="flex w-full items-center justify-between">
-                  <span className="font-serif text-sm font-bold text-forest-950">Auto-Detect</span>
+                  <span className="font-serif text-sm font-bold text-forest-950">Any pose</span>
                   {selectedAsanaId === 'auto' && <CheckCircle2 className="h-4 w-4 text-amber-600" />}
                 </div>
-                <span className="text-[0.68rem] text-forest-900/60 mt-1">Automatic Pose Recognition</span>
+                <span className="text-[0.68rem] text-forest-900/60 mt-1">We work out which one</span>
               </button>
 
               {ASANA_LIBRARY.slice(0, 7).map(p => {
@@ -601,7 +601,7 @@ export default function PostureLabPage() {
 
               {/* Key Alignment Rules */}
               <div className="mt-4">
-                <h4 className="text-xs font-bold uppercase tracking-wider text-forest-900/70 mb-2.5">Key Alignment Cues</h4>
+                <h4 className="text-xs font-bold uppercase tracking-wider text-forest-900/70 mb-2.5">How to do it</h4>
                 <ul className="space-y-1.5 text-xs text-forest-900/80">
                   {selectedAsana.keyAlignmentRules.map((rule, idx) => (
                     <li key={idx} className="flex items-start gap-2">
@@ -614,7 +614,7 @@ export default function PostureLabPage() {
 
               {/* Target Muscles */}
               <div className="mt-4 pt-4 border-t border-forest-900/10">
-                <h4 className="text-xs font-bold uppercase tracking-wider text-forest-900/70 mb-2">Target Muscle Activation</h4>
+                <h4 className="text-xs font-bold uppercase tracking-wider text-forest-900/70 mb-2">Muscles you will use</h4>
                 <div className="flex flex-wrap gap-1.5">
                   {selectedAsana.targetMuscles.map(m => (
                     <span key={m} className="rounded-full bg-amber-500/10 px-2.5 py-1 text-[0.7rem] font-medium text-amber-800">
@@ -630,7 +630,7 @@ export default function PostureLabPage() {
               <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-amber-400">
                 <Award className="h-4 w-4" /> Practise with a teacher
               </div>
-              <h3 className="font-serif text-xl text-cream-50 mt-2 font-bold">Bring your alignment to class</h3>
+              <h3 className="font-serif text-xl text-cream-50 mt-2 font-bold">Practise it in class</h3>
               <p className="mt-2 text-xs leading-relaxed text-cream-100/70">
                 The Posture Lab is a free practice aid. For hands-on corrections and a sequence built around your body, join the Tuesday class in Oadby or book a private session.
               </p>

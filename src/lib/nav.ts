@@ -9,7 +9,7 @@ export const NAV_LINKS = [
   { label: 'Classes', to: '/classes' },
   { label: 'Posture Lab', to: '/posture-lab' },
   { label: 'Experiences', to: '/experiences' },
-  { label: 'Corporate Wellness', to: '/corporate' },
+  { label: 'Sattvalife@Work', to: '/corporate' },
   { label: 'About', to: '/teachers' },
   { label: 'Contact', to: '/contact' },
 ]
@@ -18,9 +18,9 @@ export const NAV_LINKS = [
 export const FOOTER_EXPLORE = [
   { label: 'Classes & Timetable', to: '/classes' },
   { label: 'Online Wellness', to: '/classes#online' },
-  { label: 'Workplace Wellbeing', to: '/corporate' },
+  { label: 'Sattvalife@Work', to: '/corporate' },
   { label: 'Wellness Experiences & Celebrations', to: '/experiences' },
-  { label: 'AI Posture Lab', to: '/posture-lab' },
+  { label: 'Posture Lab', to: '/posture-lab' },
   { label: 'Reviews', to: '/reviews' },
   { label: 'Journal', to: '/blog' },
 ]

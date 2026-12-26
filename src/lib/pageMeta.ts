@@ -25,7 +25,7 @@ export const ROUTE_META: Record<string, PageMeta> = {
   },
   '/contact': {
     title: 'Contact Us | Sattvalife Yoga Leicester',
-    desc: 'Ask us anything about classes, celebrations or workplace wellbeing, or register as a new student before your first class.',
+    desc: 'Ask us anything about classes, celebrations or yoga at your workplace, or register as a new student before your first class.',
   },
   '/cookies': {
     title: 'Cookies | Sattvalife Yoga Leicester',
@@ -41,11 +41,11 @@ export const ROUTE_META: Record<string, PageMeta> = {
   },
   '/corporate': {
     title: 'Corporate Yoga in Leicester | Sattvalife@Work',
-    desc: 'Corporate wellness in Leicester: on-site and online yoga, desk stretches and wellbeing mornings for teams across Leicestershire. Request a proposal.',
+    desc: 'Yoga for teams in Leicester: on-site and online sessions, desk stretches and wellbeing mornings for teams across Leicestershire. Request a proposal.',
   },
   '/experiences': {
     title: 'Wellness Celebrations & Experiences | Sattvalife Yoga Leicester',
-    desc: 'Baby showers, birthdays and hen parties hosted as a wellness experience in Leicester: Bollywood yoga and dance, Pilates, soundbath and breathwork.',
+    desc: 'Baby showers, birthdays and hen parties hosted as a wellness experience in Leicester: Bollywood yoga and dance, Pilates, sound baths and breathwork.',
   },
   '/reviews': {
     title: 'Reviews | Sattvalife Yoga Leicester',
@@ -64,8 +64,8 @@ export const ROUTE_META: Record<string, PageMeta> = {
     desc: 'How Sattvalife Yoga collects, uses and protects your personal data under UK GDPR.',
   },
   '/posture-lab': {
-    title: 'Posture Lab: Free Yoga Alignment Aid | Sattvalife Yoga',
-    desc: 'A free in-browser practice aid from Sattvalife Yoga: hold a pose in front of your camera for real-time alignment cues. Nothing leaves your device.',
+    title: 'Posture Lab: Free Yoga Practice Aid | Sattvalife Yoga',
+    desc: 'A free in-browser practice aid from Sattvalife Yoga: hold a pose in front of your camera and get simple tips as you go. Your video never leaves your device.',
   },
   '/checkout': {
     title: 'Book & Pay | Sattvalife Yoga Oadby, Leicester',

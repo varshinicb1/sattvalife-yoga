@@ -401,6 +401,9 @@ export const REVIEWS: Review[] = [
   { author: 'Harnoor Diyal', rating: 5, text: 'Awesome' },
 ]
 
+/** Quoted in the Home page's workplace band, so the Home review carousel leaves it out. */
+export const CORPORATE_REVIEW = REVIEWS.find((r) => r.author === 'Sally Cook')
+
 /** @deprecated kept for backwards compatibility; use REVIEWS */
 export const FALLBACK_REVIEWS = REVIEWS
 

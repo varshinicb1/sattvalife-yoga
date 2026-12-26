@@ -1,10 +1,11 @@
 import path from "path"
 import react from "@vitejs/plugin-react"
 import { defineConfig } from "vite"
+import { pageHtml } from "./build/page-html"
 
 export default defineConfig({
   base: '/',
-  plugins: [react()],
+  plugins: [react(), pageHtml()],
   server: { port: 3000 },
   resolve: {
     alias: { "@": path.resolve(__dirname, "./src") },

@@ -42,10 +42,16 @@ The domain is registered at GoDaddy with nameservers on Cloudflare (`aria` / `re
 
 Rollback to the old WordPress site: in Cloudflare DNS, change the `sattvalife.yoga` record back to `A 162.214.81.12` (proxied). Keep the Bluehost plan until the new site has been live for a couple of weeks.
 
-Old WordPress URLs (`/about-us`, `/terms-and-conditions`, the three blog posts, `/feed`, sitemaps) are 301-redirected to their new pages. The rules exist twice and must be kept in sync: `firebase.json` (Firebase) and `public/_redirects` (Cloudflare Pages). Response headers likewise live in `firebase.json` and `public/_headers`. Unknown paths fall back to `index.html` on both hosts, so client-side routes work.
+Old WordPress URLs (`/about-us`, `/terms-and-conditions`, the three blog posts, `/feed`, sitemaps) are 301-redirected to their new pages. The rules exist twice and must be kept in sync: `firebase.json` (Firebase) and `public/_redirects` (Cloudflare Pages). Response headers likewise live in `firebase.json` and `public/_headers`. Every page is its own HTML file in `dist/`; unknown paths get `404.html` with a 404 status on both hosts.
 
 ## Before announcing the site
 
 - **Stripe is still in test mode.** Create live Payment Links (Drop-in £10, Monthly Flow £35, Sattvalife@Work) in the Stripe dashboard, set each one's "After payment" redirect to `https://sattvalife.yoga/?checkout=success`, and paste them into the admin app (Settings → Stripe). Until then real cards are declined.
 - **Forms** (contact, newsletter, registration, events) post to the CMS Worker `sattvalife-cms.cbvarshini1.workers.dev`. It currently allows any origin (`Access-Control-Allow-Origin: *`, checked 2026-12-01). Send a test message from the live site and confirm it arrives.
 - **Google Search Console:** add `sattvalife.yoga` and submit `https://sattvalife.yoga/sitemap.xml`.
+
+## Cloudflare visitor measurement (owner decision, not changed)
+
+Checked 2026-12-26: Cloudflare Web Analytics is set to automatic setup for `sattvalife.yoga`, so Cloudflare adds its measurement script to every page before any consent. It is not in this repo. The cookies page says analytics load only after consent and are switched off, so the two disagree.
+
+To match the cookies page: Cloudflare dashboard → Web Analytics → `sattvalife.yoga` → Manage site → **Disable**. Then open the site in a private window and check that the page source has no `static.cloudflareinsights.com`. Turning it off stops new page-view figures in Web Analytics; it does not affect the site.

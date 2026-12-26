@@ -4,7 +4,7 @@
  * - Same-origin static assets (hashed JS/CSS, images, fonts): stale-while-revalidate.
  * - Everything else (Worker API, Stripe, analytics, POSTs) is never touched.
  */
-const CACHE = 'sattvalife-v10';
+const CACHE = 'sattvalife-v11';
 const SHELL = ['/', '/manifest.json', '/favicon-32.png'];
 
 self.addEventListener('install', (e) => {
@@ -30,8 +30,11 @@ self.addEventListener('fetch', (e) => {
     e.respondWith(
       fetch(req)
         .then((res) => {
-          const copy = res.clone();
-          caches.open(CACHE).then((c) => c.put('/', copy));
+          // Never keep a "not found" page as the offline shell
+          if (res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE).then((c) => c.put('/', copy));
+          }
           return res;
         })
         .catch(() => caches.match('/'))

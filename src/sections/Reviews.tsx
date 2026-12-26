@@ -2,10 +2,10 @@ import { useState } from 'react'
 import { AnimatePresence, m, useReducedMotion } from 'framer-motion'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { GoogleG, Reveal, Stars } from '@/components/motion-primitives'
-import { RATING, REVIEWS, type Review } from '@/data/content'
+import { CORPORATE_REVIEW, RATING, REVIEWS, type Review } from '@/data/content'
 
 /** Short, punchy reviews read best as a hero quote. */
-const FEATURED = REVIEWS.filter((r) => r.text.length > 60 && r.text.length < 200)
+const FEATURED = REVIEWS.filter((r) => r !== CORPORATE_REVIEW && r.text.length > 60 && r.text.length < 200)
 
 export function RatingSummary({ dark = false }: { dark?: boolean }) {
   return (

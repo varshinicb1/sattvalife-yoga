@@ -408,7 +408,12 @@ export default function PostureLabPage() {
           
           {/* Main Visual Studio Canvas View (7 Cols) */}
           <div className="lg:col-span-7 flex flex-col gap-4">
-            <div className="relative aspect-video w-full overflow-hidden rounded-3xl border border-forest-900/20 bg-forest-950 shadow-2xl">
+            {/* Live: portrait on phones so a standing body fits. Idle: the cover below sets the height. */}
+            <div
+              className={`relative w-full overflow-hidden rounded-3xl border border-forest-900/20 bg-forest-950 shadow-2xl ${
+                cameraActive ? 'aspect-[3/4] max-h-[60svh] sm:aspect-video sm:max-h-none' : ''
+              }`}
+            >
               
               {/* Permanent Camera & Canvas Layer */}
               <CameraView videoRef={videoRef} canvasRef={canvasRef} />
@@ -422,7 +427,7 @@ export default function PostureLabPage() {
               )}
 
               {cameraActive && (
-                <div className="pointer-events-none absolute top-4 right-4 z-20 flex items-center gap-1.5 rounded-full bg-forest-950/80 px-3.5 py-1.5 text-xs text-cream-100/80 backdrop-blur-md border border-cream-50/10">
+                <div className="pointer-events-none absolute top-4 right-4 z-20 hidden items-center sm:flex gap-1.5 rounded-full bg-forest-950/80 px-3.5 py-1.5 text-xs text-cream-100/80 backdrop-blur-md border border-cream-50/10">
                   <Shield className="h-3.5 w-3.5 text-emerald-400" />
                   <span>Private On-Device</span>
                 </div>
@@ -440,9 +445,9 @@ export default function PostureLabPage() {
                 </div>
               )}
 
-              {/* Camera Activation Cover when inactive */}
+              {/* Cover while the camera is off. In normal flow, so the box grows with its text instead of cutting off the button. */}
               {!cameraActive && (
-                <div className="absolute inset-0 z-30 flex flex-col items-center justify-center bg-forest-950/95 p-6 text-center text-cream-50">
+                <div className="relative z-30 flex flex-col sm:aspect-video items-center justify-center bg-forest-950/95 px-6 py-8 text-center text-cream-50">
                   <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-amber-500/10 text-amber-400 border border-amber-500/20 shadow-inner">
                     <Camera className="h-8 w-8" />
                   </div>
@@ -467,56 +472,56 @@ export default function PostureLabPage() {
                   </button>
                 </div>
               )}
-
-              {/* Live HUD Feedback Card at Bottom */}
-              {cameraActive && (
-                <div className="pointer-events-none absolute bottom-4 left-4 right-4 z-20 rounded-2xl border border-cream-50/15 bg-forest-900/90 p-4 text-cream-50 backdrop-blur-lg">
-                  <div className="flex items-center justify-between mb-1.5">
-                    <span className="text-xs uppercase tracking-wider text-amber-400 font-bold">
-                      {selectedAsanaId === 'auto'
-                        ? (uiAnalysis?.detectedPose || 'Detecting...')
-                        : selectedAsana.name}
-                    </span>
-                    <span className={`text-sm font-bold ${
-                      scorePercent >= 80
-                        ? 'text-emerald-400'
-                        : scorePercent > 30
-                        ? 'text-amber-400'
-                        : 'text-amber-200/80'
-                    }`}>
-                      {scorePercent > 20
-                        ? `${scorePercent}% Alignment`
-                        : uiAnalysis?.inFrame === false
-                        ? 'Body Not In Frame'
-                        : 'Calibrating Position...'}
-                    </span>
-                  </div>
-
-                  <p className="text-xs leading-relaxed text-cream-100/90 flex items-start gap-2">
-                    <Sparkles className="h-4 w-4 text-amber-400 shrink-0 mt-0.5" />
-                    <span>
-                      {uiAnalysis?.cues && uiAnalysis.cues.length > 0
-                        ? uiAnalysis.cues[0]
-                        : 'Position your device so your entire body from head to feet is visible inside the frame.'}
-                    </span>
-                  </p>
-                </div>
-              )}
             </div>
+
+            {/* Live feedback sits under the camera, never over it, so the body stays visible */}
+            {cameraActive && (
+              <div className="min-h-[6.5rem] rounded-2xl bg-forest-900 p-4 text-cream-50">
+                <div className="mb-1.5 flex items-center justify-between gap-3">
+                  <span className="text-xs uppercase tracking-wider text-amber-400 font-bold">
+                    {selectedAsanaId === 'auto'
+                      ? (uiAnalysis?.detectedPose || 'Detecting...')
+                      : selectedAsana.name}
+                  </span>
+                  <span className={`text-sm font-bold ${
+                    scorePercent >= 80
+                      ? 'text-emerald-400'
+                      : scorePercent > 30
+                      ? 'text-amber-400'
+                      : 'text-amber-200/80'
+                  }`}>
+                    {scorePercent > 20
+                      ? `${scorePercent}% Alignment`
+                      : uiAnalysis?.inFrame === false
+                      ? 'Body Not In Frame'
+                      : 'Calibrating Position...'}
+                  </span>
+                </div>
+
+                <p className="flex items-start gap-2 text-sm leading-relaxed text-cream-100/90">
+                  <Sparkles className="mt-1 h-4 w-4 shrink-0 text-amber-400" />
+                  <span>
+                    {uiAnalysis?.cues && uiAnalysis.cues.length > 0
+                      ? uiAnalysis.cues[0]
+                      : 'Position your device so your entire body from head to feet is visible inside the frame.'}
+                  </span>
+                </p>
+              </div>
+            )}
 
             {/* Bottom Controls Bar */}
             {cameraActive && (
-              <div className="flex items-center justify-between rounded-2xl border border-forest-900/10 bg-white p-4 shadow-sm">
-                <div className="flex items-center gap-3">
+              <div className="flex items-center justify-between gap-3 rounded-2xl border border-forest-900/10 bg-white p-4 shadow-sm">
+                <div className="flex items-center gap-2 whitespace-nowrap sm:gap-3">
                   <Timer className="h-4 w-4 text-amber-600" />
-                  <span className="text-xs font-semibold uppercase text-forest-900/60">Hold Target:</span>
+                  <span className="text-xs font-semibold uppercase text-forest-900/60">Hold:</span>
                   <span className="font-mono text-sm font-bold text-forest-950">{holdTimer}s / {targetHold}s</span>
                 </div>
 
                 <button
                   type="button"
                   onClick={stopSession}
-                  className="flex items-center gap-1.5 rounded-full bg-red-500/10 px-4 py-2 text-xs font-semibold text-red-700 hover:bg-red-500/20 transition-colors cursor-pointer"
+                  className="flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-red-500/10 px-4 py-2 text-xs font-semibold text-red-700 hover:bg-red-500/20 transition-colors cursor-pointer"
                 >
                   <CameraOff className="h-3.5 w-3.5" /> Stop Session
                 </button>

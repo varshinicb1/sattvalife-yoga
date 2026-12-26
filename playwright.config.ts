@@ -11,6 +11,8 @@ export default defineConfig({
   retries: process.env.CI ? 1 : 0,
   reporter: process.env.CI ? 'github' : 'list',
   use: {
+    // A service worker would fetch past page.route, and reach the live site.
+    serviceWorkers: 'block',
     baseURL: 'http://localhost:4173',
     trace: 'off',
   },

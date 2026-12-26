@@ -28,11 +28,7 @@ export default function CheckoutPage() {
     <>
       <PageHero
         compact
-        title={
-          <>
-            Save your <em>mat</em>
-          </>
-        }
+        title="Save your mat"
         intro="Pick a drop-in or Monthly Flow, pay securely through Stripe, and we will see you in class."
       />
 

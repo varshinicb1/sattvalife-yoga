@@ -14,12 +14,12 @@ Edits: cropped, resized, sound removed, made to loop; the mat clip was also warm
 
 ## Computer-made rooms
 
-The olive rooms in `public/images/rooms/` (the morning room, the candles, the bowls, the laid table and the gold leaf) were drawn by computer for the redesign of 2026-12-26. They are not photographs, and not the Oadby hall or any place Sattvalife teaches.
+The olive rooms in `public/images/rooms/` (the morning room, the candles, the bowls, and the laid table) were drawn by computer for the redesign of 2026-12-26. They are not photographs, and not the Oadby hall or any place Sattvalife teaches.
 
 | Slot | Where | Files |
 |---|---|---|
 | `heroPortrait` | Home, first screen | `morning*.webp` (the `late` pair is the evening light that fades in while scrolling, `tall` is for phones) |
-| `roomCandles` | Home, "Take one breath with us"; Journal | `candles*.webp` (`bright` fades in and out with the breath) |
+| `roomCandles` | Journal | `candles*.webp` |
 | `roomBowls` | Home, "Listen until it fades" | `bowls*.webp` |
 | `roomTable` | Special Occasions | `table*.webp` |
 | `serviceCouples` | Couples Wellness | the candles picture |

@@ -40,11 +40,7 @@ export default function CorporatePage() {
     <>
       <PageHero
         eyebrow="Corporate wellness"
-        title={
-          <>
-            Yoga that works <em>at work</em>
-          </>
-        }
+        title="Yoga that works at work"
         intro={CORPORATE.tagline}
         picture={
           <img
@@ -82,14 +78,14 @@ export default function CorporatePage() {
               className="mb-5 aspect-[16/9] w-full rounded object-cover object-[50%_60%]"
             />
             <h2 className="text-4xl leading-[1.12] sm:text-5xl">Healthier, happier teams</h2>
-            <Paragraphs text={CORPORATE.body} className="mt-3 max-w-[62ch] sm:mt-4 text-lg leading-relaxed text-ink-700" />
+            <Paragraphs text={CORPORATE.body} className="mt-3 max-w-[62ch] sm:mt-4 text-base leading-relaxed sm:text-lg sm:leading-relaxed text-ink-700" />
           </Reveal>
           <Reveal delay={0.1}>
             <h2 className="text-4xl leading-[1.12] sm:text-5xl">{CORPORATE.offersTitle}</h2>
-            <p className="mt-3 text-lg leading-relaxed text-ink-700 sm:mt-4">{CORPORATE.offersIntro}</p>
+            <p className="mt-3 text-base leading-relaxed sm:text-lg sm:leading-relaxed text-ink-700 sm:mt-4">{CORPORATE.offersIntro}</p>
             <ul className="mt-4 divide-y divide-forest-900/[0.08] border-y border-forest-900/[0.08]">
               {CORPORATE.offers.map((o) => (
-                <li key={o} className="flex gap-3 py-2.5 text-lg text-ink-900 lg:py-3.5">
+                <li key={o} className="flex gap-3 py-2.5 text-base text-ink-900 sm:text-lg lg:py-3.5">
                   <Check className="mt-2 h-4 w-4 shrink-0 text-forest-600" strokeWidth={2.2} />
                   {o}
                 </li>

@@ -1,10 +1,8 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { Pause, Play } from 'lucide-react'
+import { useState, type ReactNode } from 'react'
 import Photo, { UPRIGHT } from '@/components/Photo'
 import { Reveal } from '@/components/motion-primitives'
 import { ROOMS } from '@/data/content'
 import { PHOTOS, type PhotoKey } from '@/data/photos'
-import { useMotionOk } from '@/hooks/useMotionOk'
 import { ring } from '@/lib/bowl'
 
 /**
@@ -13,7 +11,6 @@ import { ring } from '@/lib/bowl'
  * instead has no plain wall, so it gets an even, darker veil.
  */
 const VEILS = {
-  breath: 'bg-[linear-gradient(180deg,rgb(28_29_14/0.45),transparent_60%)]',
   sound: 'bg-[linear-gradient(180deg,rgb(28_30_14/0.45),transparent_60%)]',
 }
 
@@ -45,84 +42,6 @@ function Room({ slot, veil, crop, label, picture, children }: {
       {/* Taps beside the words must reach the picture */}
       <div className="container-page pointer-events-none [&_:is(a,button)]:pointer-events-auto">{children}</div>
     </section>
-  )
-}
-
-const IN_MS = 4000
-const OUT_MS = 6000
-
-/** Home: candles that brighten for a breath in and dim for a breath out. */
-export function BreathRoom() {
-  const box = useRef<HTMLDivElement>(null)
-  const [visible, setVisible] = useState(false)
-  const [paused, setPaused] = useState(false)
-  const [inhale, setInhale] = useState(false)
-  const moves = useMotionOk() && Boolean(PHOTOS.roomCandles.relit)
-  const breathing = moves && visible && !paused
-  const { title, text } = ROOMS.breath
-
-  useEffect(() => {
-    if (!box.current) return
-    const io = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), { threshold: 0.2 })
-    io.observe(box.current)
-    return () => io.disconnect()
-  }, [])
-
-  useEffect(() => {
-    if (!breathing) return
-    const timer = window.setTimeout(() => setInhale((i) => !i), inhale ? IN_MS : OUT_MS)
-    return () => window.clearTimeout(timer)
-  }, [breathing, inhale])
-
-  // Starts on a breath in, and rests with the candles low.
-  const [was, setWas] = useState(breathing)
-  if (was !== breathing) {
-    setWas(breathing)
-    setInhale(breathing)
-  }
-
-  const crop = 'object-[30%_50%]'
-  return (
-    <Room slot="roomCandles" veil="breath" crop={crop} label={title}
-      picture={
-        <>
-          <Photo slot="roomCandles" className="room-picture" imgClassName={crop} />
-          {moves && (
-            <div
-              aria-hidden="true"
-              className="room-picture transition-opacity ease-in-out"
-              style={{ opacity: inhale ? 1 : 0, transitionDuration: `${paused ? 600 : inhale ? IN_MS : OUT_MS}ms` }}
-            >
-              <Relit slot="roomCandles" className={crop} />
-            </div>
-          )}
-        </>
-      }
-    >
-      <div ref={box} className="glass-dark card-pad w-fit max-w-lg rounded">
-        <Reveal>
-          <h2 className="text-4xl leading-[1.12] sm:text-5xl lg:text-6xl">{title}</h2>
-          <p className="lead mt-3 max-w-[40ch]">{text}</p>
-        </Reveal>
-        {moves && (
-          <div className="mt-3 flex min-h-12 items-center gap-4">
-            <button
-              type="button"
-              onClick={() => setPaused((p) => !p)}
-              aria-label={paused ? 'Play the candles' : 'Pause the candles'}
-              className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-white/30 bg-white/[0.14] text-cream-50 transition-colors hover:border-amber-300 hover:bg-metal hover:text-ink-950"
-            >
-              {paused ? <Play className="h-5 w-5" /> : <Pause className="h-5 w-5" />}
-            </button>
-            {!paused && (
-              <span aria-hidden="true" className="font-display text-2xl text-gold-pale sm:text-3xl">
-                {inhale ? 'Breathe in' : 'Breathe out'}
-              </span>
-            )}
-          </div>
-        )}
-      </div>
-    </Room>
   )
 }
 

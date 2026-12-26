@@ -165,12 +165,13 @@ export default function Navbar() {
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-nav px-2 pt-[calc(8px+env(safe-area-inset-top))] sm:px-4 xl:px-8 ${dark ? 'on-dark' : ''}`}
+        className={`fixed inset-x-0 top-0 z-nav min-[1180px]:px-4 min-[1180px]:pt-2 xl:px-8 ${dark ? 'on-dark' : ''}`}
       >
-        <div className="relative isolate mx-auto flex h-[60px] max-w-[86rem] items-center justify-between gap-1.5 px-3 sm:gap-6 sm:px-5">
-          {/* The two glasses are layers of their own, so they can cross-fade and the services menu can blur too */}
-          <span aria-hidden="true" className={`glass-dark absolute inset-0 -z-10 rounded-full transition-opacity duration-300 ${dark ? '' : 'opacity-0'}`} />
-          <span aria-hidden="true" className={`glass-light absolute inset-0 -z-10 rounded-full transition-opacity duration-300 ${dark ? 'opacity-0' : ''}`} />
+        <div className="relative isolate mx-auto flex h-[calc(60px+env(safe-area-inset-top))] max-w-[86rem] items-center justify-between gap-1.5 px-4 pt-[env(safe-area-inset-top)] xs:px-5 sm:gap-6 sm:px-8 min-[1180px]:px-5">
+          {/* On phones the bar is a strip from edge to edge, so the page never shows around it.
+              The two glasses are layers of their own, so they can cross-fade and the services menu can blur too */}
+          <span aria-hidden="true" className={`glass-dark menu-glass absolute inset-0 -z-10 transition-opacity duration-300 ${dark ? '' : 'opacity-0'}`} />
+          <span aria-hidden="true" className={`glass-light menu-glass absolute inset-0 -z-10 transition-opacity duration-300 ${dark ? 'opacity-0' : ''}`} />
           <Link to="/" aria-label="Sattvalife Yoga & Wellness, home" className="shrink-0 rounded-lg">
             <Logo dark={dark} />
           </Link>
@@ -190,7 +191,7 @@ export default function Navbar() {
           <div className="flex items-center gap-1.5 sm:gap-3">
             <Link
               to={BOOK_LINK.to}
-              className="btn-primary !px-3 !py-2.5 !text-[0.8125rem] xs:!px-5 xs:!text-sm sm:!px-6"
+              className="btn-primary !px-3 !py-2 !text-[0.8125rem] xs:!px-4 xs:!text-sm sm:!px-6 sm:!py-2.5"
             >
               {BOOK_LINK.label}
             </Link>
@@ -221,7 +222,7 @@ export default function Navbar() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: reduce ? 0 : 0.25 }}
-            className="fixed inset-0 z-[39] overflow-y-auto overscroll-contain glass-dark !border-0 on-dark pt-[calc(80px+env(safe-area-inset-top))] min-[1180px]:hidden"
+            className="fixed inset-0 z-[39] overflow-y-auto overscroll-contain olive on-dark pt-[calc(68px+env(safe-area-inset-top))] min-[1180px]:hidden"
             data-lenis-prevent
           >
             <nav aria-label="Mobile" className="container-page flex min-h-full flex-col pb-10 pt-2">

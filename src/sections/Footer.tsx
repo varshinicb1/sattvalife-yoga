@@ -36,13 +36,13 @@ export default function Footer() {
         </div>
 
         {/* Four columns; on phones each link list fills its own row, so no column is left half empty */}
-        <div className="grid grid-cols-2 gap-x-6 gap-y-6 py-7 lg:grid-cols-[1.3fr_0.8fr_1.1fr_1.2fr] lg:gap-10 lg:py-8">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-5 py-6 lg:grid-cols-[1.3fr_0.8fr_1.1fr_1.2fr] lg:gap-10 lg:py-8">
           {/* 1. Brand */}
           <div className="col-span-2 sm:col-span-1">
             <Link to="/" aria-label="Sattvalife Yoga & Wellness, home" className="inline-block">
               <Logo />
             </Link>
-            <p className="mt-3 max-w-xs text-base leading-relaxed text-cream-100">
+            <p className="mt-3 max-w-xs text-base max-sm:hidden leading-relaxed text-cream-100">
               Mind-body mastery and purposeful living, from Oadby to anywhere in the world. You don’t have to fit yoga. We help yoga fit into your life.
             </p>
           </div>
@@ -93,8 +93,8 @@ export default function Footer() {
               </li>
             </ul>
             <SocialLinks tone="dark" className="-ml-2.5 mt-1.5" />
-            <h2 className="mt-4 text-[1.28rem] leading-tight">Weekly classes</h2>
-            <ul className="mt-2.5 space-y-2 text-base">
+            <h2 className="mt-4 text-[1.28rem] leading-tight max-sm:hidden">Weekly classes</h2>
+            <ul className="mt-2.5 space-y-2 text-base max-sm:hidden">
               {TIMETABLE.venues.map((v) => (
                 <li key={v.id}>
                   <span className="block font-semibold text-cream-50">

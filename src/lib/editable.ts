@@ -17,7 +17,7 @@ export const FIXED = ['SOCIALS', 'COURSES', 'REGISTRATION_FORM']
 
 const TITLES: Record<string, string> = {
   STORY: 'Home: first screen and what Sattva means',
-  ROOMS: 'Home: the breathing exercise and the singing bowls',
+  ROOMS: 'Home: the singing bowls',
   SERVICES: 'Our services',
   PRACTICES: 'What we bring to every service',
   INSTRUCTORS: 'Teachers',

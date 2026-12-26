@@ -72,11 +72,7 @@ export default function ExperiencesPage() {
     <>
       <PageHero
         eyebrow="Bespoke special occasion experiences"
-        title={
-          <>
-            Celebrate with <em>something calmer</em>
-          </>
-        }
+        title="Celebrate with something calmer"
         intro="Baby showers, birthdays, pre-wedding celebrations, wellness days and gatherings, hosted as a wellness experience your guests will remember. We come to you, across Leicestershire, London and UK wide, and curate the day around your group."
         photo="roomTable"
         crop="object-[60%_70%]"

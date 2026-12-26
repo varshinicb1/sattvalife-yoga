@@ -72,7 +72,7 @@ export default function RegistrationPage() {
 
   if (status === 'sent') {
     return (
-      <section className="container-page flex min-h-[80dvh] items-center justify-center pt-[calc(80px+env(safe-area-inset-top))]">
+      <section className="container-page flex min-h-[80dvh] items-center justify-center pt-[calc(72px+env(safe-area-inset-top))] min-[1180px]:pt-20">
         <div role="status" className="max-w-lg py-16 text-center">
           <CheckCircle2 className="mx-auto h-14 w-14 text-forest-600" strokeWidth={1.4} />
           <h1 className="mt-6 text-5xl">Thank you for registering</h1>

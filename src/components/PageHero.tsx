@@ -37,7 +37,7 @@ export default function PageHero({
 
   if (compact) {
     return (
-      <section className="pt-[calc(80px+env(safe-area-inset-top))]">
+      <section className="pt-[calc(60px+env(safe-area-inset-top))] min-[1180px]:pt-20">
         <div className="container-page pb-1 pt-4 sm:pt-6">
           <h1 className="pb-1 text-[2.08rem] leading-[1.12] sm:text-6xl">{title}</h1>
           {intro && <p className="mt-2 max-w-[60ch] text-base leading-relaxed text-ink-700 sm:text-lg sm:leading-relaxed">{intro}</p>}
@@ -48,7 +48,7 @@ export default function PageHero({
   }
 
   return (
-    <section className="on-dark relative isolate overflow-hidden olive pt-[calc(80px+env(safe-area-inset-top))]">
+    <section className="on-dark relative isolate overflow-hidden olive pt-[calc(60px+env(safe-area-inset-top))] min-[1180px]:pt-20">
       {!aside && !hasPicture && (
         /* Fills the empty right half of text-only heroes on wide screens, echoing the footer */
         <img

@@ -135,7 +135,7 @@ export function EnquirySection({
         <Reveal className="grid gap-5 lg:grid-cols-[1.2fr_0.8fr] lg:items-end lg:gap-12">
           <div>
             <h2 className="text-4xl leading-[1.1] sm:text-5xl">{title}</h2>
-            <p className="mt-3 max-w-[60ch] text-lg leading-relaxed text-ink-700">{text}</p>
+            <p className="mt-3 max-w-[60ch] text-base leading-relaxed sm:text-lg sm:leading-relaxed text-ink-700">{text}</p>
           </div>
           {aside}
         </Reveal>

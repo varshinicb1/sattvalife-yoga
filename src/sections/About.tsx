@@ -20,16 +20,16 @@ export function Story() {
             <h2 className="text-4xl leading-[1.1] sm:text-5xl lg:text-6xl">{STORY.title}</h2>
             <GoldLotus className="w-[46%] max-w-[22rem] shrink-0 lg:w-full" />
           </div>
-          <div className="space-y-3 text-lg leading-relaxed text-ink-700 sm:text-xl sm:leading-relaxed">
+          <div className="space-y-3 text-base leading-relaxed text-ink-700 sm:text-xl sm:leading-relaxed">
             {STORY.text.map((p) => (
               <p key={p} className="max-w-[62ch]">{p}</p>
             ))}
           </div>
         </Reveal>
-        <ul className="section-body grid gap-3 md:grid-cols-3 md:gap-5">
+        <ul className="section-body max-md:panel max-md:rule-metal-rows max-md:divide-y max-md:px-4 md:grid md:grid-cols-3 md:gap-5">
           {STORY.parts.map((p, i) => (
             <li key={p.title}>
-              <Reveal delay={i * 0.08} className="panel card-pad h-full">
+              <Reveal delay={i * 0.08} className="h-full max-md:py-3.5 md:panel md:card-pad">
                 <h3 className="text-xl sm:text-2xl">{p.title}</h3>
                 <p className="mt-1.5 text-base leading-normal text-ink-700">{p.text}</p>
               </Reveal>
@@ -89,11 +89,11 @@ export function WelcomeFull() {
       <div className="container-page">
         <Reveal className="grid gap-3 lg:grid-cols-[0.8fr_1.2fr] lg:gap-12">
           <h2 className="text-4xl leading-[1.1] sm:text-5xl">{welcome.title}</h2>
-          <Paragraphs text={welcome.body} className="max-w-[66ch] text-lg leading-relaxed text-ink-700" />
+          <Paragraphs text={welcome.body} className="max-w-[66ch] text-base leading-relaxed sm:text-lg sm:leading-relaxed text-ink-700" />
         </Reveal>
-        <ul className="section-body grid gap-3 md:grid-cols-3 md:gap-5">
+        <ul className="section-body max-md:panel max-md:rule-metal-rows max-md:divide-y max-md:px-4 md:grid md:grid-cols-3 md:gap-5">
           {aboutVinyasa.pillars.map((p, i) => (
-            <li key={p.title} className="panel card-pad">
+            <li key={p.title} className="max-md:py-4 md:panel md:card-pad">
               <img src={PILLAR_ICONS[i % PILLAR_ICONS.length]} alt="" aria-hidden="true" width={48} height={48} loading="lazy" className="h-11 w-auto" />
               <h3 className="mt-2 text-xl sm:text-2xl">{p.title}</h3>
               <p className="mt-1 text-base leading-relaxed text-ink-700">{p.text}</p>

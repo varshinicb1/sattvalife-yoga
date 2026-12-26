@@ -74,10 +74,12 @@ export default function ExperiencesPage() {
         eyebrow="Bespoke special occasion experiences"
         title={
           <>
-            Celebrate with <em className="font-normal text-forest-600">something calmer</em>
+            Celebrate with <em>something calmer</em>
           </>
         }
         intro="Baby showers, birthdays, pre-wedding celebrations, wellness days and gatherings, hosted as a wellness experience your guests will remember. We come to you, across Leicestershire, London and UK wide, and curate the day around your group."
+        photo="roomTable"
+        crop="object-[60%_70%]"
       >
         <Link to="/services/special-occasions#enquire" className="btn-outline btn-lg">
           Enquire about your event
@@ -86,12 +88,12 @@ export default function ExperiencesPage() {
       </PageHero>
 
       {/* Occasions */}
-      <section className="section-pb">
-        <div className="container-page grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <section className="section-y">
+        <div className="container-page grid gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
           {CELEBRATION_OCCASIONS.map((o, i) => (
             <Reveal key={o.title} delay={i * 0.06}>
-              <article className="flex h-full flex-col rounded-3xl border border-forest-900/[0.08] bg-white/85 card-pad shadow-soft">
-                <h2 className="text-2xl sm:text-[1.7rem]">{o.title}</h2>
+              <article className="ruled h-full">
+                <h2 className="text-3xl">{o.title}</h2>
                 <p className="mt-1.5 text-base leading-relaxed text-ink-700/85">{o.text}</p>
               </article>
             </Reveal>
@@ -100,19 +102,19 @@ export default function ExperiencesPage() {
       </section>
 
       {/* What we bring */}
-      <section className="section-y border-y border-forest-900/[0.07] bg-cream-100/60">
+      <section className="section-y bg-cream-50">
         <div className="container-page">
           <SectionHeading
             title="Build your session"
             intro="Mix movement, stillness and something to share. Every event is put together with you, so nothing here is a fixed package."
           />
-          <div className="section-body grid gap-4 lg:grid-cols-3">
+          <div className="section-body grid gap-6 lg:grid-cols-3 lg:gap-10">
             {CELEBRATION_MENU.map((group, i) => (
               <Reveal key={group.group} delay={i * 0.08}>
-                <article className="flex h-full flex-col rounded-3xl border border-forest-900/[0.08] bg-white/90 card-pad shadow-soft">
-                  <h3 className="text-3xl">{group.group}</h3>
+                <article className="ruled h-full">
+                  <h3 className="text-2xl">{group.group}</h3>
                   <p className="mt-1 text-base text-ink-700/75">{group.note}</p>
-                  <ul className="mt-4 space-y-2 border-t border-forest-900/[0.08] pt-4">
+                  <ul className="mt-3 space-y-2">
                     {group.items.map((item) => (
                       <li key={item} className="flex gap-3 text-base text-ink-900">
                         <Check className="mt-1 h-4 w-4 shrink-0 text-amber-600" strokeWidth={2.2} />

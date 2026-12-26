@@ -19,26 +19,26 @@ export function PlanCards() {
         return (
           <Reveal key={c.id} delay={i * 0.08} className={`h-full ${featured ? 'lg:-mt-2' : 'lg:mt-2'}`}>
             <article
-              className={`relative flex h-full flex-col rounded-3xl card-pad ${
-                featured ? '!pt-8 bg-forest-800 text-cream-50 shadow-lift' : 'border border-forest-900/[0.08] bg-white/85 shadow-soft'
+              className={`relative flex h-full flex-col rounded card-pad ${
+                featured ? 'on-dark !pt-8 bg-forest-600' : 'panel'
               }`}
             >
               {featured && (
-                <p className="absolute -top-3 left-5 rounded-full bg-amber-300 px-3 py-1 text-xs font-bold uppercase tracking-[0.14em] text-ink-950 sm:left-6">
+                <p className="absolute -top-3 left-5 rounded-full bg-amber-300 px-3 py-1 text-sm italic text-ink-950 sm:left-6">
                   Most popular
                 </p>
               )}
-              <h3 className={`text-3xl ${featured ? '!text-cream-50' : ''}`}>{c.name}</h3>
+              <h3 className="text-2xl">{c.name}</h3>
               <p className="mt-3 flex items-baseline gap-2">
-                <span className={`font-serif text-5xl font-medium leading-none ${featured ? 'text-cream-50' : 'text-ink-900'}`}>£{c.price}</span>
-                <span className={featured ? 'text-cream-100/75' : 'text-ink-700/70'}>{c.unit}</span>
+                <span className={`font-serif text-6xl leading-none ${featured ? 'text-gold-pale' : 'text-ink-900'}`}>£{c.price}</span>
+                <span className={featured ? 'text-cream-100' : 'text-ink-700/70'}>{c.unit}</span>
               </p>
-              <p className={`mt-3 leading-relaxed ${featured ? 'text-cream-100/85' : 'text-ink-700/80'}`}>{c.blurb}</p>
+              <p className={`mt-3 leading-relaxed ${featured ? 'text-cream-100' : 'text-ink-700/80'}`}>{c.blurb}</p>
               <ul className={`mt-4 flex-1 space-y-2 border-t pt-4 ${featured ? 'border-cream-50/15' : 'border-forest-900/[0.08]'}`}>
                 {c.features.map((f) => (
                   <li key={f} className="flex gap-3 text-base">
                     <Check className={`mt-0.5 h-4 w-4 shrink-0 ${featured ? 'text-amber-300' : 'text-forest-600'}`} strokeWidth={2.2} />
-                    <span className={featured ? 'text-cream-100/90' : 'text-ink-700/85'}>{f}</span>
+                    <span className={featured ? 'text-cream-100' : 'text-ink-700/85'}>{f}</span>
                   </li>
                 ))}
               </ul>

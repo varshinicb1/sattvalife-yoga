@@ -69,7 +69,7 @@ test('the map asks Google for nothing until it is tapped, and never shows a venu
 
 test('reviews move on by themselves and stop when asked', async ({ page }) => {
   await page.goto('/')
-  const pause = page.getByRole('button', { name: /Pause/ }).first()
+  const pause = page.getByRole('button', { name: 'Pause the reviews' })
   // It moves only while the cards themselves are on screen
   await page.getByRole('list', { name: 'Reviews from Google' }).evaluate((el) => el.scrollIntoView({ block: 'center' }))
   const position = () => page.getByRole('list', { name: 'Reviews from Google' }).evaluate((el) => el.scrollLeft)

@@ -14,7 +14,7 @@ export default function Footer() {
   const year = new Date().getFullYear()
 
   return (
-    <footer className="relative overflow-hidden bg-forest-900 text-cream-100">
+    <footer className="on-dark relative overflow-hidden bg-forest-800">
       <img
         src="/images/opt/lotus-mark-900.webp"
         alt=""
@@ -27,10 +27,10 @@ export default function Footer() {
 
       <div className="container-page relative">
         {/* Newsletter */}
-        <div id="newsletter" className="grid scroll-mt-24 gap-4 border-b border-cream-50/10 py-7 md:grid-cols-2 md:items-center md:gap-8">
+        <div id="newsletter" className="grid scroll-mt-24 gap-4 border-b border-gold-pale/40 py-7 md:grid-cols-2 md:items-center md:gap-8">
           <div>
-            <h2 className="text-3xl !text-cream-50 sm:text-4xl">Stay in the flow</h2>
-            <p className="mt-2 max-w-md text-cream-100/70">New classes, workshops and seasonal wellbeing tips from Amisha and Nish.</p>
+            <h2 className="text-4xl leading-tight sm:text-5xl">Stay in the flow</h2>
+            <p className="mt-2 max-w-md text-cream-100">New classes, workshops and seasonal wellbeing tips from Amisha and Nish.</p>
           </div>
           <NewsletterForm />
         </div>
@@ -40,20 +40,20 @@ export default function Footer() {
           {/* 1. Brand */}
           <div className="col-span-2 sm:col-span-1">
             <Link to="/" aria-label="Sattvalife Yoga & Wellness, home" className="inline-block">
-              <Logo light />
+              <Logo />
             </Link>
-            <p className="mt-3 max-w-xs text-base leading-relaxed text-cream-100/70">
+            <p className="mt-3 max-w-xs text-base leading-relaxed text-cream-100">
               Mind-body mastery and purposeful living, from Oadby to anywhere in the world. You don’t have to fit yoga. We help yoga fit into your life.
             </p>
           </div>
 
           {/* 2. Explore */}
           <nav aria-label="Explore" className="col-span-2 sm:col-span-1">
-            <h2 className="font-sans text-xs font-semibold uppercase tracking-[0.2em] !text-amber-300">Explore</h2>
+            <h2 className="text-[1.6rem] leading-tight">Explore</h2>
             <ul className="mt-2 grid grid-cols-2 gap-x-6 text-base sm:mt-2.5 sm:block sm:space-y-0.5">
               {[BOOK_LINK, ...FOOTER_EXPLORE].map((l) => (
                 <li key={l.to}>
-                  <Link to={l.to} className="inline-block py-1 leading-snug text-cream-100/80 transition-colors hover:text-cream-50">
+                  <Link to={l.to} className="inline-block py-1 leading-snug text-cream-100 transition-colors hover:text-gold-pale">
                     {l.label}
                   </Link>
                 </li>
@@ -63,11 +63,11 @@ export default function Footer() {
 
           {/* 3. Services */}
           <nav aria-label="Our services" className="col-span-2 sm:col-span-1">
-            <h2 className="font-sans text-xs font-semibold uppercase tracking-[0.2em] !text-amber-300">Our services</h2>
+            <h2 className="text-[1.6rem] leading-tight">Our services</h2>
             <ul className="mt-2 grid grid-cols-2 gap-x-6 text-base sm:mt-2.5 sm:block sm:space-y-0.5">
               {SERVICES.map((l) => (
                 <li key={l.slug}>
-                  <Link to={servicePath(l.slug)} className="inline-block py-1 leading-snug text-cream-100/80 transition-colors hover:text-cream-50">
+                  <Link to={servicePath(l.slug)} className="inline-block py-1 leading-snug text-cream-100 transition-colors hover:text-gold-pale">
                     {l.name}
                   </Link>
                 </li>
@@ -77,30 +77,30 @@ export default function Footer() {
 
           {/* 4. Socials + where we teach */}
           <div className="col-span-2 sm:col-span-1">
-            <h2 className="font-sans text-xs font-semibold uppercase tracking-[0.2em] !text-amber-300">Contact &amp; follow</h2>
+            <h2 className="text-[1.6rem] leading-tight">Contact &amp; follow</h2>
             <ul className="mt-2.5 space-y-0.5 text-base">
               <li>
-                <a href={whatsappHref(settings.whatsappNumber)} target="_blank" rel="noreferrer" className="flex items-center gap-2 py-1 text-cream-100/80 transition-colors hover:text-cream-50">
+                <a href={whatsappHref(settings.whatsappNumber)} target="_blank" rel="noreferrer" className="flex items-center gap-2 py-1 text-cream-100 transition-colors hover:text-gold-pale">
                   <BrandIcon name="whatsapp" className="h-4 w-4" colored onDark />
                   WhatsApp
                 </a>
               </li>
               <li>
-                <a href={`mailto:${settings.contactEmail}`} className="flex items-center gap-2 break-all py-1 text-cream-100/80 transition-colors hover:text-cream-50">
+                <a href={`mailto:${settings.contactEmail}`} className="flex items-center gap-2 break-all py-1 text-cream-100 transition-colors hover:text-gold-pale">
                   <Mail className="h-4 w-4 shrink-0 text-amber-300" strokeWidth={1.6} />
                   {settings.contactEmail}
                 </a>
               </li>
             </ul>
             <SocialLinks tone="dark" className="-ml-2.5 mt-1.5" />
-            <h2 className="mt-4 font-sans text-xs font-semibold uppercase tracking-[0.2em] !text-amber-300">Weekly classes</h2>
+            <h2 className="mt-4 text-[1.6rem] leading-tight">Weekly classes</h2>
             <ul className="mt-2.5 space-y-2 text-base">
               {TIMETABLE.venues.map((v) => (
                 <li key={v.id}>
                   <span className="block font-semibold text-cream-50">
                     {v.day}s, {formatRange(v)}
                   </span>
-                  <span className="mt-0.5 flex items-start gap-1.5 text-sm text-cream-100/80">
+                  <span className="mt-0.5 flex items-start gap-1.5 text-sm text-cream-100">
                     <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-300" strokeWidth={1.6} />
                     <span>
                       {v.area}. {venueNote(v)}
@@ -113,11 +113,11 @@ export default function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div className="flex flex-col gap-2.5 border-t border-cream-50/10 py-4 text-sm text-cream-100/60 md:flex-row md:items-center md:justify-between">
+        <div className="flex flex-col gap-2.5 border-t border-gold-pale/40 py-4 text-sm text-cream-100/80 md:flex-row md:items-center md:justify-between">
           <ul className="grid grid-cols-2 gap-x-6 gap-y-1 sm:flex sm:flex-wrap">
             {LEGAL_LINKS.map((l) => (
               <li key={l.to}>
-                <Link to={l.to} className="inline-block py-1 hover:text-cream-50">
+                <Link to={l.to} className="inline-block py-1 hover:text-gold-pale">
                   {l.label}
                 </Link>
               </li>

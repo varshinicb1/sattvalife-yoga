@@ -352,7 +352,7 @@ export default function PostureLabPage() {
         intro="Pick a pose, then stand where the camera can see you. You will get simple tips as you hold it. A helpful companion to class, not a replacement for a teacher or medical advice."
       />
 
-      <section className="container-page section-pb">
+      <section className="container-page section-y">
         
         {/* Top Session Stats Bar */}
         <div className="mb-5 flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-forest-900/10 bg-white p-4 shadow-sm">
@@ -393,7 +393,7 @@ export default function PostureLabPage() {
               className={`flex items-center gap-1.5 rounded-2xl border px-3.5 py-2 text-xs font-semibold transition-all ${
                 voiceGuidance
                   ? 'border-amber-600/40 bg-amber-500/10 text-amber-800 ring-1 ring-amber-600/20'
-                  : 'border-forest-900/10 bg-cream-100/50 text-forest-900/70 hover:bg-cream-100'
+                  : 'border-forest-900/10 bg-cream-50 text-forest-900/70 hover:bg-cream-100'
               }`}
             >
               {voiceGuidance ? <Volume2 className="h-4 w-4 text-amber-600" /> : <VolumeX className="h-4 w-4 opacity-60" />}
@@ -532,7 +532,7 @@ export default function PostureLabPage() {
             )}
 
             {/* Privacy Guarantee Note */}
-            <div className="flex items-center gap-3 rounded-2xl border border-forest-900/[0.08] bg-cream-100/60 p-4 text-xs text-forest-900/80">
+            <div className="flex items-center gap-3 rounded-2xl border border-forest-900/[0.08] bg-cream-50 p-4 text-xs text-forest-900/80">
               <Shield className="h-5 w-5 shrink-0 text-forest-800" />
               <span>
                 <strong>Private:</strong> your video is checked on your own phone or computer. No pictures or video are sent to us or anyone else.

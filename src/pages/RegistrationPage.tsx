@@ -98,10 +98,10 @@ export default function RegistrationPage() {
         intro="Please complete this once before your first class. It helps us understand your body and keep you safe. It takes about three minutes."
       />
 
-      <section className="section-pb">
+      <section className="section-y">
         <div className="container-page">
           <Reveal>
-            <form onSubmit={handleSubmit} className="space-y-6 rounded-3xl border border-forest-900/[0.08] bg-white card-pad shadow-soft">
+            <form onSubmit={handleSubmit} className="space-y-6 panel card-pad">
               <Section title="About you">
                 <Field label="First name" id={f('first')}>
                   <input id={f('first')} name="firstName" required autoComplete="given-name" className="field" />

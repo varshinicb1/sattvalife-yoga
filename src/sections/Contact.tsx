@@ -58,7 +58,7 @@ export function ContactForm({
 
   if (status === 'sent') {
     return (
-      <div role="status" className="rounded-3xl border border-forest-900/[0.08] bg-white p-6 text-center shadow-soft sm:p-8">
+      <div role="status" className="panel p-6 text-center sm:p-8">
         <CheckCircle2 className="mx-auto h-12 w-12 text-forest-600" strokeWidth={1.5} />
         <h3 className="mt-4 text-3xl">Thank you</h3>
         <p className="mx-auto mt-2 max-w-sm text-ink-700/80">Your message is with us. Amisha or Nish will reply as soon as they can, usually within a day or two.</p>
@@ -70,7 +70,7 @@ export function ContactForm({
   }
 
   return (
-    <form onSubmit={onSubmit} className="rounded-3xl border border-forest-900/[0.08] bg-white card-pad shadow-soft">
+    <form onSubmit={onSubmit} className="panel card-pad">
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <div>
           <label htmlFor={`${id}-first`} className="field-label">First name</label>
@@ -153,6 +153,7 @@ export function ContactSection() {
   return (
     <EnquirySection
       id="get-in-touch"
+      className="bg-cream-50"
       title="We would love to hear from you"
       text="Not sure which class suits you, or have an injury to mention? Ask us anything. We reply personally."
       aside={

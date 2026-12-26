@@ -39,7 +39,6 @@ export function SectionHeading({
   title,
   intro,
   align = 'left',
-  dark = false,
   as: Tag = 'h2',
   className = '',
 }: {
@@ -47,21 +46,20 @@ export function SectionHeading({
   title: ReactNode
   intro?: ReactNode
   align?: 'left' | 'center'
-  dark?: boolean
   as?: 'h1' | 'h2'
   className?: string
 }) {
   const centered = align === 'center'
   return (
     <Reveal className={`${centered ? 'mx-auto text-center' : ''} max-w-3xl ${className}`}>
-      {eyebrow && <p className={`eyebrow mb-2.5 ${dark ? '!text-amber-300' : ''}`}>{eyebrow}</p>}
+      {eyebrow && <p className="eyebrow mb-2.5">{eyebrow}</p>}
       <Tag
-        className={`text-4xl leading-[1.08] sm:text-5xl lg:text-[3.5rem] ${dark ? '!text-cream-50' : ''}`}
+        className="text-4xl leading-[1.05] sm:text-5xl lg:text-6xl"
       >
         {title}
       </Tag>
       {intro && (
-        <p className={`mt-3 max-w-[60ch] text-lg leading-relaxed ${centered ? 'mx-auto' : ''} ${dark ? 'text-cream-100/80' : 'text-ink-700/80'}`}>
+        <p className={`lead mt-3 max-w-[60ch] ${centered ? 'mx-auto' : ''}`}>
           {intro}
         </p>
       )}
@@ -73,7 +71,7 @@ export function Stars({ n = 5, className = 'h-4 w-4', label }: { n?: number; cla
   return (
     <div className="flex gap-0.5" role="img" aria-label={label ?? `${n} out of 5 stars`}>
       {Array.from({ length: 5 }).map((_, i) => (
-        <svg key={i} viewBox="0 0 24 24" aria-hidden="true" fill={i < n ? '#C2A066' : 'none'} stroke="#C2A066" strokeWidth={i < n ? 0 : 1.5} className={className}>
+        <svg key={i} viewBox="0 0 24 24" aria-hidden="true" fill={i < n ? '#CF9A2B' : 'none'} stroke="#CF9A2B" strokeWidth={i < n ? 0 : 1.5} className={className}>
           <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
         </svg>
       ))}

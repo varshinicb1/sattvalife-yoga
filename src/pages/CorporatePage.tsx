@@ -42,10 +42,21 @@ export default function CorporatePage() {
         eyebrow="Corporate wellness"
         title={
           <>
-            Yoga that works <em className="font-normal text-forest-600">at work</em>
+            Yoga that works <em>at work</em>
           </>
         }
         intro={CORPORATE.tagline}
+        picture={
+          <img
+            src={photoB.small}
+            srcSet={`${photoB.small} 640w, ${photoB.src} 1024w`}
+            sizes="(min-width: 1024px) 43vw, 100vw"
+            width={photoB.w}
+            height={photoB.h}
+            alt={photoB.alt}
+            className="h-full w-full object-cover"
+          />
+        }
       >
         <div className="flex flex-col gap-3 sm:flex-row">
           <Link to="/services/corporate-wellness#enquire" className="btn-outline btn-lg">
@@ -57,42 +68,24 @@ export default function CorporatePage() {
         </div>
       </PageHero>
 
-      <section className="section-pb">
-        <div className="container-page grid gap-4 md:grid-cols-[1.4fr_1fr]">
+      <section className="section-y">
+        <div className="container-page section-split grid lg:grid-cols-2">
           <Reveal>
             <img
               src={photoA.small}
               srcSet={`${photoA.small} 800w, ${photoA.src} 1600w`}
-              sizes="(min-width: 768px) 60vw, 100vw"
+              sizes="(min-width: 1024px) 45vw, 100vw"
               width={photoA.w}
               height={photoA.h}
               alt={photoA.alt}
-              className="h-full w-full rounded-3xl object-cover shadow-soft"
-            />
-          </Reveal>
-          <Reveal delay={0.1}>
-            <img
-              src={photoB.small}
-              srcSet={`${photoB.small} 640w, ${photoB.src} 1024w`}
-              sizes="(min-width: 768px) 40vw, 100vw"
-              width={photoB.w}
-              height={photoB.h}
-              alt={photoB.alt}
               loading="lazy"
-              className="h-full w-full rounded-3xl object-cover shadow-soft"
+              className="mb-5 aspect-[16/9] w-full rounded object-cover object-[50%_60%]"
             />
-          </Reveal>
-        </div>
-      </section>
-
-      <section className="section-y border-t border-forest-900/[0.07]">
-        <div className="container-page section-split grid lg:grid-cols-2">
-          <Reveal>
-            <h2 className="text-4xl leading-[1.08] sm:text-5xl">Healthier, happier teams</h2>
+            <h2 className="text-4xl leading-[1.05] sm:text-5xl">Healthier, happier teams</h2>
             <Paragraphs text={CORPORATE.body} className="mt-3 max-w-[62ch] sm:mt-4 text-lg leading-relaxed text-ink-700/85" />
           </Reveal>
           <Reveal delay={0.1}>
-            <h3 className="text-3xl">{CORPORATE.offersTitle}</h3>
+            <h3 className="text-2xl">{CORPORATE.offersTitle}</h3>
             <p className="mt-2 text-ink-700/80">{CORPORATE.offersIntro}</p>
             <ul className="mt-4 divide-y divide-forest-900/[0.08] border-y border-forest-900/[0.08]">
               {CORPORATE.offers.map((o) => (
@@ -106,13 +99,13 @@ export default function CorporatePage() {
         </div>
       </section>
 
-      <section className="section-y bg-forest-900">
+      <section className="on-dark section-y bg-forest-600">
         <div className="container-page grid gap-7 md:grid-cols-2 md:gap-12">
           {quotes.map((q, i) => (
             <Reveal key={q.author} delay={i * 0.1}>
               <figure>
-                <blockquote className="font-serif text-2xl italic leading-snug text-cream-50 sm:text-[1.7rem]">“{q.text}”</blockquote>
-                <figcaption className="mt-3 text-cream-100/70">
+                <blockquote className="text-xl italic leading-snug text-gold-pale sm:text-2xl">“{q.text}”</blockquote>
+                <figcaption className="mt-3 text-cream-100">
                   <span className="font-semibold text-cream-50">{q.author}</span>, {q.context?.toLowerCase()}
                 </figcaption>
               </figure>

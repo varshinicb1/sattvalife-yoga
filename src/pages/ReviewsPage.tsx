@@ -10,7 +10,7 @@ export default function ReviewsPage() {
         intro="From first-timers to busy office teams, here is what people say after class. Every review below was left on Google."
         aside={<RatingSummary />}
       />
-      <section className="section-pb">
+      <section className="section-y">
         <div className="container-page">
           <ReviewWall />
         </div>

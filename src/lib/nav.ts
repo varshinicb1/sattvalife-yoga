@@ -22,6 +22,7 @@ export const FOOTER_EXPLORE = [
   { label: 'Reviews', to: '/reviews' },
   { label: 'Journal', to: '/blog' },
   { label: 'Register', to: '/registration' },
+  { label: 'Feedback', to: '/feedback' },
   { label: 'Contact', to: '/contact' },
 ]
 

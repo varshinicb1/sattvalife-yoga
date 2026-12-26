@@ -29,6 +29,10 @@ export const ROUTE_META: Record<string, PageMeta> = {
     title: 'Contact Us | Sattvalife Yoga Leicester',
     desc: 'Ask us anything about classes, celebrations or yoga at your workplace, or register as a new student before your first class.',
   },
+  '/feedback': {
+    title: 'Feedback | Sattvalife Yoga Leicester',
+    desc: 'Been to a class or an event with Sattvalife Yoga? Tell us what you enjoyed and what could be better.',
+  },
   '/cookies': {
     title: 'Cookies | Sattvalife Yoga Leicester',
     desc: 'How Sattvalife Yoga uses cookies and local storage. No advertising or tracking cookies.',

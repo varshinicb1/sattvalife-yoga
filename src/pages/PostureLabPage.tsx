@@ -354,10 +354,10 @@ export default function PostureLabPage() {
         intro="Pick a pose, then stand where the camera can see you. You will get simple tips as you hold it. A helpful companion to class, not a replacement for a teacher or medical advice."
       />
 
-      <section className="container-page py-10 md:py-14">
+      <section className="container-page section-pb">
         
         {/* Top Session Stats Bar */}
-        <div className="mb-8 flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-forest-900/10 bg-white p-4 sm:p-5 shadow-sm">
+        <div className="mb-5 flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-forest-900/10 bg-white p-4 shadow-sm">
           <div className="flex items-center gap-3">
             <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-amber-500/10 text-amber-700">
               <Activity className="h-5 w-5" />
@@ -404,7 +404,7 @@ export default function PostureLabPage() {
         </div>
 
         {/* Main Workstation Layout */}
-        <div className="grid gap-8 lg:grid-cols-12">
+        <div className="grid items-start gap-5 lg:grid-cols-12 lg:gap-x-8">
           
           {/* Main Visual Studio Canvas View (7 Cols) */}
           <div className="lg:col-span-7 flex flex-col gap-4">
@@ -538,7 +538,7 @@ export default function PostureLabPage() {
           </div>
 
           {/* Asana Selector & Alignment Guidelines (5 Cols) */}
-          <div className="space-y-6 lg:col-span-5">
+          <div className="space-y-4 lg:col-span-5">
             <div>
               <h2 className="text-xl font-serif text-forest-900 font-bold">Pick a pose</h2>
               <p className="mt-1 text-sm text-forest-900/70">
@@ -590,8 +590,10 @@ export default function PostureLabPage() {
               })}
             </div>
 
-            {/* Selected Asana Details Card */}
-            <div className="rounded-3xl border border-forest-900/10 bg-white p-6 shadow-sm">
+          </div>
+
+            {/* Selected Asana Details Card: under the camera on wide screens */}
+            <div className="card-pad rounded-3xl border border-forest-900/10 bg-white shadow-sm lg:col-span-7">
               <div className="border-b border-forest-900/10 pb-4">
                 <span className="text-xs uppercase tracking-wider text-amber-700 font-bold">{selectedAsana.category}</span>
                 <h3 className="font-serif text-2xl text-forest-950 mt-1 font-bold">{selectedAsana.name}</h3>
@@ -626,7 +628,7 @@ export default function PostureLabPage() {
             </div>
 
             {/* Premium Studio Offer */}
-            <div className="rounded-3xl border border-amber-600/30 bg-gradient-to-br from-forest-950 via-forest-900 to-forest-950 p-6 text-cream-50 shadow-lg">
+            <div className="rounded-3xl border border-amber-600/30 bg-gradient-to-br from-forest-950 via-forest-900 to-forest-950 card-pad lg:col-span-5 text-cream-50 shadow-lg">
               <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-amber-400">
                 <Award className="h-4 w-4" /> Practise with a teacher
               </div>
@@ -641,8 +643,6 @@ export default function PostureLabPage() {
                 Book a class <ArrowRight className="h-3.5 w-3.5" />
               </Link>
             </div>
-
-          </div>
 
         </div>
       </section>

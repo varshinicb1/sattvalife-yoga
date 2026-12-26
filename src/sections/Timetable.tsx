@@ -12,7 +12,7 @@ function VenueRow({ venue, detailed, index }: { venue: Venue; detailed: boolean;
 
   return (
     <Reveal delay={index * 0.08}>
-      <article className="grid gap-6 rounded-3xl border border-forest-900/[0.08] bg-white/85 p-6 shadow-soft sm:p-8 lg:grid-cols-[1fr_1.25fr_auto] lg:gap-0">
+      <article className="card-pad grid gap-4 rounded-3xl border border-forest-900/[0.08] bg-white/85 shadow-soft lg:grid-cols-[1fr_1.25fr_auto] lg:gap-0">
         <div className="flex flex-col justify-center lg:pr-10">
           <h3 className="text-4xl sm:text-5xl">{venue.day}s</h3>
           <p className="mt-1 text-lg font-semibold text-ink-700">{formatRange(venue)}</p>
@@ -56,7 +56,7 @@ function VenueRow({ venue, detailed, index }: { venue: Venue; detailed: boolean;
 /** Weekly classes by venue with next dates. `detailed` shows the following sessions too. */
 export function WeeklyClasses({ detailed = false }: { detailed?: boolean }) {
   return (
-    <div className="grid gap-5">
+    <div className="grid gap-4">
       {TIMETABLE.venues.map((v, i) => (
         <VenueRow key={v.id} venue={v} detailed={detailed} index={i} />
       ))}

@@ -24,7 +24,7 @@ export default function HomePage() {
 
       <section className="section-y border-y border-forest-900/[0.07] bg-cream-100/60">
         <div className="container-page">
-          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <div className="flex flex-col justify-between gap-3 md:flex-row md:items-end">
             <SectionHeading title="Upcoming classes" intro="One small group, one friendly community hall, the same warm welcome every week." />
             <Reveal>
               <Link to="/classes" className="link-underline shrink-0 font-semibold text-ink-700">
@@ -32,13 +32,13 @@ export default function HomePage() {
               </Link>
             </Reveal>
           </div>
-          <div className="mt-10">
+          <div className="section-body">
             <WeeklyClasses />
           </div>
-          <Reveal className="mt-6">
+          <Reveal className="mt-4">
             <UpcomingClasses />
           </Reveal>
-          <Reveal className="mt-6">
+          <Reveal className="mt-4">
             <p className="text-base text-ink-700/85">
               New to Sattvalife?{' '}
               <Link to="/registration" className="link-underline font-semibold">

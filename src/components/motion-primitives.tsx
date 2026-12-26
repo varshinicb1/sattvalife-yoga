@@ -54,14 +54,14 @@ export function SectionHeading({
   const centered = align === 'center'
   return (
     <Reveal className={`${centered ? 'mx-auto text-center' : ''} max-w-3xl ${className}`}>
-      {eyebrow && <p className={`eyebrow mb-4 ${dark ? '!text-amber-300' : ''}`}>{eyebrow}</p>}
+      {eyebrow && <p className={`eyebrow mb-2.5 ${dark ? '!text-amber-300' : ''}`}>{eyebrow}</p>}
       <Tag
         className={`text-4xl leading-[1.08] sm:text-5xl lg:text-[3.5rem] ${dark ? '!text-cream-50' : ''}`}
       >
         {title}
       </Tag>
       {intro && (
-        <p className={`mt-5 max-w-[60ch] text-lg leading-relaxed ${centered ? 'mx-auto' : ''} ${dark ? 'text-cream-100/80' : 'text-ink-700/80'}`}>
+        <p className={`mt-3 max-w-[60ch] text-lg leading-relaxed ${centered ? 'mx-auto' : ''} ${dark ? 'text-cream-100/80' : 'text-ink-700/80'}`}>
           {intro}
         </p>
       )}

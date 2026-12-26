@@ -3,7 +3,7 @@ import { Link } from 'react-router'
 import { ArrowRight, Check } from 'lucide-react'
 import PageHero from '@/components/PageHero'
 import { Reveal, SectionHeading } from '@/components/motion-primitives'
-import { ContactForm } from '@/sections/Contact'
+import { ContactForm, EnquirySection } from '@/sections/Contact'
 import {
   CELEBRATION_INTERESTS,
   CELEBRATION_MENU,
@@ -49,7 +49,7 @@ function EventFields() {
         <input id={`${id}-where`} name="x_Location" aria-describedby={`${id}-where-help`} className="field" />
         <p id={`${id}-where-help`} className="field-help">Town, or the venue if you have one</p>
       </div>
-      <fieldset className="sm:col-span-2">
+      <fieldset className="col-span-full">
         <legend className="field-label">What are you drawn to?</legend>
         <p className="field-help !mt-0">Pick as many as you like, or leave it to us.</p>
         <div className="mt-3 flex flex-wrap gap-2">
@@ -87,12 +87,12 @@ export default function ExperiencesPage() {
 
       {/* Occasions */}
       <section className="section-pb">
-        <div className="container-page grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="container-page grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {CELEBRATION_OCCASIONS.map((o, i) => (
             <Reveal key={o.title} delay={i * 0.06}>
-              <article className="flex h-full flex-col rounded-3xl border border-forest-900/[0.08] bg-white/85 p-6 shadow-soft">
+              <article className="flex h-full flex-col rounded-3xl border border-forest-900/[0.08] bg-white/85 card-pad shadow-soft">
                 <h2 className="text-2xl sm:text-[1.7rem]">{o.title}</h2>
-                <p className="mt-2.5 text-base leading-relaxed text-ink-700/85">{o.text}</p>
+                <p className="mt-1.5 text-base leading-relaxed text-ink-700/85">{o.text}</p>
               </article>
             </Reveal>
           ))}
@@ -106,13 +106,13 @@ export default function ExperiencesPage() {
             title="Build your session"
             intro="Mix movement, stillness and something to share. Every event is put together with you, so nothing here is a fixed package."
           />
-          <div className="mt-12 grid gap-5 lg:grid-cols-3">
+          <div className="section-body grid gap-4 lg:grid-cols-3">
             {CELEBRATION_MENU.map((group, i) => (
               <Reveal key={group.group} delay={i * 0.08}>
-                <article className="flex h-full flex-col rounded-3xl border border-forest-900/[0.08] bg-white/90 p-7 shadow-soft sm:p-8">
+                <article className="flex h-full flex-col rounded-3xl border border-forest-900/[0.08] bg-white/90 card-pad shadow-soft">
                   <h3 className="text-3xl">{group.group}</h3>
-                  <p className="mt-2 text-base text-ink-700/75">{group.note}</p>
-                  <ul className="mt-6 space-y-3 border-t border-forest-900/[0.08] pt-6">
+                  <p className="mt-1 text-base text-ink-700/75">{group.note}</p>
+                  <ul className="mt-4 space-y-2 border-t border-forest-900/[0.08] pt-4">
                     {group.items.map((item) => (
                       <li key={item} className="flex gap-3 text-base text-ink-900">
                         <Check className="mt-1 h-4 w-4 shrink-0 text-amber-600" strokeWidth={2.2} />
@@ -124,7 +124,7 @@ export default function ExperiencesPage() {
               </Reveal>
             ))}
           </div>
-          <Reveal className="mt-8">
+          <Reveal className="mt-5">
             <p className="text-base text-ink-700/75">
               Tell us the occasion and roughly how long you have, and we will suggest a shape for the session, then send a quote.
             </p>
@@ -136,7 +136,7 @@ export default function ExperiencesPage() {
       <section className="section-y">
         <div className="container-page">
           <SectionHeading title="Also available" intro="Not every booking is a celebration. These are the other ways people bring us in." />
-          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="section-body grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {EVENT_OFFERINGS.map((o, i) => (
               <Reveal key={o.title} delay={i * 0.08}>
                 <article className="group flex h-full flex-col overflow-hidden rounded-3xl border border-forest-900/[0.07] bg-white/85 shadow-soft">
@@ -145,9 +145,9 @@ export default function ExperiencesPage() {
                       <img src={o.image} alt="" loading="lazy" className="aspect-[16/10] w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]" />
                     </div>
                   )}
-                  <div className="flex flex-1 flex-col p-7">
+                  <div className="flex flex-1 flex-col card-pad">
                     <h3 className="text-2xl sm:text-3xl">{o.title}</h3>
-                    <p className="mt-3 flex-1 text-base leading-relaxed text-ink-700/80">{o.text}</p>
+                    <p className="mt-2 flex-1 text-base leading-relaxed text-ink-700/80">{o.text}</p>
                   </div>
                 </article>
               </Reveal>
@@ -162,12 +162,12 @@ export default function ExperiencesPage() {
                     className="aspect-[16/10] w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                   />
                 </div>
-                <div className="flex flex-1 flex-col p-7">
+                <div className="flex flex-1 flex-col card-pad">
                   <h3 className="text-2xl !text-cream-50 sm:text-3xl">Sattvalife@Work</h3>
-                  <p className="mt-3 flex-1 text-base leading-relaxed text-cream-100/85">
+                  <p className="mt-2 flex-1 text-base leading-relaxed text-cream-100/85">
                     Wellbeing mornings, seated desk yoga and regular on-site sessions for teams. That has a page of its own.
                   </p>
-                <Link to="/corporate" className="btn-ghost-light mt-6 self-start">
+                <Link to="/corporate" className="btn-ghost-light mt-4 self-start">
                   See sessions for teams
                   <ArrowRight className="h-4 w-4" />
                 </Link>
@@ -179,33 +179,31 @@ export default function ExperiencesPage() {
       </section>
 
       {/* Enquiry */}
-      <section id="enquire" className="section-y scroll-mt-28 border-t border-forest-900/[0.07] bg-cream-100/60">
-        <div className="container-page grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
-          <Reveal>
-            <h2 className="text-4xl leading-[1.08] sm:text-5xl">Tell us about your event</h2>
-            <p className="mt-5 max-w-md text-lg leading-relaxed text-ink-700/80">
-              Every celebration is quoted individually, because they are all different. Share a few details and we will come back with ideas, availability and a price. No obligation.
-            </p>
-            <ul className="mt-8 space-y-3 text-base text-ink-700/85">
-              {['We come to you, at home or a venue of your choice', 'Adapted for every guest, including complete beginners', 'We confirm what we bring and what the venue needs'].map((t) => (
-                <li key={t} className="flex gap-3">
-                  <Check className="mt-1 h-4 w-4 shrink-0 text-forest-600" strokeWidth={2.2} />
-                  {t}
-                </li>
-              ))}
-            </ul>
-          </Reveal>
-          <Reveal delay={0.1}>
-            <ContactForm
-              type="event"
-              messageLabel="Anything else we should know?"
-              messagePlaceholder="The occasion, the people coming, and anything that would make the session right for them."
-              submitLabel="Send enquiry"
-              extraFields={<EventFields />}
-            />
-          </Reveal>
-        </div>
-      </section>
+      <EnquirySection
+        id="enquire"
+        className="border-t border-forest-900/[0.07] bg-cream-100/60"
+        title="Tell us about your event"
+        text="Every celebration is quoted individually, because they are all different. Share a few details and we will come back with ideas, availability and a price. No obligation."
+        aside={
+          <ul className="space-y-1.5 text-base text-ink-700/85">
+            {['We come to you, at home or a venue of your choice', 'Adapted for every guest, including complete beginners', 'We confirm what we bring and what the venue needs'].map((t) => (
+              <li key={t} className="flex gap-3">
+                <Check className="mt-1.5 h-4 w-4 shrink-0 text-forest-600" strokeWidth={2.2} />
+                {t}
+              </li>
+            ))}
+          </ul>
+        }
+        form={
+          <ContactForm
+            type="event"
+            messageLabel="Anything else we should know?"
+            messagePlaceholder="The occasion, the people coming, and anything that would make the session right for them."
+            submitLabel="Send enquiry"
+            extraFields={<EventFields />}
+          />
+        }
+      />
     </>
   )
 }

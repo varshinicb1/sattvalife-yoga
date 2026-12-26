@@ -40,15 +40,15 @@ export default function UpcomingClasses({
   }
 
   return (
-    <div className={`rounded-3xl border border-amber-400/30 bg-amber-50/70 p-6 sm:p-8 ${className}`}>
-      <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:gap-10">
+    <div className={`rounded-3xl border border-amber-400/30 bg-amber-50/70 card-pad ${className}`}>
+      <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:gap-10">
         <div className="lg:flex-1">
           <p className="eyebrow flex items-center gap-2">
             <BellRing className="h-4 w-4" strokeWidth={1.9} aria-hidden="true" />
             {copy.eyebrow}
           </p>
-          <h2 className="mt-3 text-[1.9rem] leading-tight sm:text-4xl">{copy.title}</h2>
-          <p className="mt-3 max-w-[52ch] text-base leading-relaxed text-ink-700/85">{copy.text}</p>
+          <h2 className="mt-2 text-[1.9rem] leading-tight sm:text-4xl">{copy.title}</h2>
+          <p className="mt-2 max-w-[52ch] text-base leading-relaxed text-ink-700/85">{copy.text}</p>
         </div>
 
         <div className="lg:w-[28rem] xl:w-[34rem] lg:shrink-0">

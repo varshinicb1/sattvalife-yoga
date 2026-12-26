@@ -101,15 +101,26 @@
     @apply mx-auto w-full max-w-[90rem] px-4 xs:px-5 sm:px-8 xl:px-12;
   }
 
-  /* Vertical rhythm: one padding for every full section, one tighter one for slim bands */
+  /* Vertical rhythm: every page takes its spacing from here, so change it here and not per page.
+     section-y / section-pb: a full section. band-y: a slim band. section-body: from a heading to
+     what it introduces. section-split: the gap in a two-column section. card-pad: inside a card. */
   .section-y {
-    @apply py-14 sm:py-16 lg:py-20;
+    @apply py-9 sm:py-10 lg:py-12;
   }
   .section-pb {
-    @apply pb-14 sm:pb-16 lg:pb-20;
+    @apply pb-9 sm:pb-10 lg:pb-12;
   }
   .band-y {
-    @apply py-10 sm:py-12;
+    @apply py-6 sm:py-7;
+  }
+  .section-body {
+    @apply mt-5 sm:mt-7;
+  }
+  .section-split {
+    @apply gap-6 lg:gap-12;
+  }
+  .card-pad {
+    @apply p-5 sm:p-6;
   }
 
   .eyebrow {
@@ -176,10 +187,26 @@
 
   /* ───── Policy pages: the look of the plain elements inside <PolicyPage> ───── */
   .policy {
-    @apply space-y-9 text-base leading-relaxed text-ink-800;
+    @apply space-y-6 text-base leading-relaxed text-ink-800;
   }
   .policy section {
-    @apply space-y-3;
+    @apply space-y-2.5;
+  }
+  /* Wide screens: heading on the left, its text beside it, so the right half is not left empty */
+  @media (min-width: 1024px) {
+    .policy section {
+      @apply grid grid-cols-[19rem_minmax(0,44rem)] gap-x-12 border-t border-forest-900/10 pt-6;
+    }
+    .policy section > * {
+      grid-column: 2;
+    }
+    .policy section > h2 {
+      grid-column: 1;
+      grid-row: 1 / span 12;
+    }
+    .policy section > h2 + * {
+      margin-top: 0 !important; /* beats space-y, so the text starts level with its heading */
+    }
   }
   .policy h2 {
     @apply text-2xl sm:text-[1.7rem];

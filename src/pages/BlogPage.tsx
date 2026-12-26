@@ -15,7 +15,7 @@ export default function BlogPage() {
           Subscribe via RSS
         </a>
       </PageHero>
-      <section className="section-pb pt-2">
+      <section className="section-pb">
         <div className="container-page">
           <JournalList posts={blogPosts} />
         </div>

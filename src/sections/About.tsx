@@ -16,26 +16,26 @@ const TEACHER_PHOTOS = ['teacherAmisha', 'teacherNish'] as const
 export function Welcome() {
   return (
     <section className="section-y">
-      <div className="container-page grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
-        <Reveal className="lg:col-span-6">
+      <div className="container-page section-split grid lg:grid-cols-2 lg:items-center">
+        <Reveal>
           <h2 className="text-4xl leading-[1.08] sm:text-5xl">Taught by two people, not a timetable</h2>
-          <p className="mt-6 max-w-[46ch] text-lg leading-relaxed text-ink-700/85">
+          <p className="mt-3 max-w-[46ch] sm:mt-4 text-lg leading-relaxed text-ink-700/85">
             Amisha and Nish teach every class themselves. Groups stay small, so each pose is adapted to the body in front of them, whatever your age or experience.
           </p>
-          <Link to="/teachers" className="group mt-8 inline-flex items-center gap-2 font-semibold text-ink-700 hover:text-ink-900">
+          <Link to="/teachers" className="group mt-4 inline-flex items-center gap-2 font-semibold text-ink-700 hover:text-ink-900">
             <span className="link-underline">Meet your teachers</span>
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
           </Link>
         </Reveal>
 
-        <div className="grid grid-cols-2 gap-5 sm:gap-6 lg:col-span-6">
+        <div className="grid grid-cols-2 gap-5 sm:gap-6">
           {INSTRUCTORS.map((t, i) => (
-            <Reveal key={t.name} delay={i * 0.1} className={i === 1 ? 'mt-10 sm:mt-14' : ''}>
+            <Reveal key={t.name} delay={i * 0.1}>
               <Link to="/teachers" className="group block">
                 <div className="arch overflow-hidden bg-cream-200 shadow-soft">
                   <Photo slot={TEACHER_PHOTOS[i]} className="w-full transition-transform duration-700 group-hover:scale-[1.03]" />
                 </div>
-                <p className="mt-4 font-serif text-xl text-ink-900 sm:text-2xl">{t.name}</p>
+                <p className="mt-3 font-serif text-xl text-ink-900 sm:text-2xl">{t.name}</p>
                 <p className="text-sm text-ink-700/70">{t.role}</p>
               </Link>
             </Reveal>
@@ -53,16 +53,16 @@ export function WelcomeFull() {
   return (
     <section className="section-y border-t border-forest-900/[0.07] bg-cream-100/50">
       <div className="container-page">
-        <Reveal>
+        <Reveal className="grid gap-3 lg:grid-cols-[0.8fr_1.2fr] lg:gap-12">
           <h2 className="text-4xl leading-[1.08] sm:text-5xl">{welcome.title}</h2>
-          <Paragraphs text={welcome.body} className="mt-6 max-w-[66ch] text-lg leading-relaxed text-ink-700/85" />
+          <Paragraphs text={welcome.body} className="max-w-[66ch] text-lg leading-relaxed text-ink-700/85" />
         </Reveal>
-        <ul className="mt-10 grid gap-8 border-t border-forest-900/[0.08] pt-10 md:grid-cols-3 md:gap-10">
+        <ul className="mt-6 grid gap-5 border-t border-forest-900/[0.08] pt-6 md:grid-cols-3 md:gap-10">
           {aboutVinyasa.pillars.map((p, i) => (
             <li key={p.title}>
               <img src={PILLAR_ICONS[i % PILLAR_ICONS.length]} alt="" aria-hidden="true" width={48} height={48} loading="lazy" className="h-11 w-auto" />
-              <h3 className="mt-3 text-2xl">{p.title}</h3>
-              <p className="mt-2 text-base leading-relaxed text-ink-700/75">{p.text}</p>
+              <h3 className="mt-2 text-2xl">{p.title}</h3>
+              <p className="mt-1 text-base leading-relaxed text-ink-700/75">{p.text}</p>
             </li>
           ))}
         </ul>

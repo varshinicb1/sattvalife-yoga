@@ -38,6 +38,24 @@ test('no page scrolls sideways, uses tiny text or spends gold on anything but bo
   }
 })
 
+test('no section brings back the wide empty gaps', async ({ page }) => {
+  for (const width of [390, 1440]) {
+    await page.setViewportSize({ width, height: 900 })
+    for (const path of PAGES) {
+      await page.goto(path)
+      await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+      const gaps = await page.evaluate(() =>
+        // Between sections only: the first one also has to clear the fixed menu bar.
+        [...document.querySelectorAll('main section')].slice(1).map((el) => {
+          const { paddingTop, paddingBottom } = getComputedStyle(el)
+          return Math.max(parseFloat(paddingTop), parseFloat(paddingBottom))
+        }),
+      )
+      expect(Math.max(0, ...gaps), `${path} at ${width}px`).toBeLessThanOrEqual(48)
+    }
+  }
+})
+
 test('the meditation tips are a numbered list', async ({ page }) => {
   await page.goto('/blog/yoga-and-meditation')
   await expect(page.locator('ol > li')).toHaveCount(6)

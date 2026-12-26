@@ -19,9 +19,9 @@ function Field({ label, id, optional, children }: { label: string; id: string; o
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <fieldset className="border-t border-forest-900/[0.08] pt-8 first:border-t-0 first:pt-0">
-      <legend className="float-left mb-6 w-full font-serif text-2xl text-ink-900">{title}</legend>
-      <div className="clear-left grid gap-5 sm:grid-cols-2">{children}</div>
+    <fieldset className="border-t border-forest-900/[0.08] pt-5 first:border-t-0 first:pt-0">
+      <legend className="float-left mb-3 w-full font-serif text-2xl text-ink-900">{title}</legend>
+      <div className="clear-left grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{children}</div>
     </fieldset>
   )
 }
@@ -98,10 +98,10 @@ export default function RegistrationPage() {
         intro="Please complete this once before your first class. It helps us understand your body and keep you safe. It takes about three minutes."
       />
 
-      <section className="section-pb pt-2">
+      <section className="section-pb">
         <div className="container-page">
-          <Reveal className="max-w-3xl">
-            <form onSubmit={handleSubmit} className="space-y-10 rounded-3xl border border-forest-900/[0.08] bg-white p-6 shadow-soft sm:p-10">
+          <Reveal>
+            <form onSubmit={handleSubmit} className="space-y-6 rounded-3xl border border-forest-900/[0.08] bg-white card-pad shadow-soft">
               <Section title="About you">
                 <Field label="First name" id={f('first')}>
                   <input id={f('first')} name="firstName" required autoComplete="given-name" className="field" />
@@ -140,7 +140,7 @@ export default function RegistrationPage() {
                 </Field>
                 <fieldset>
                   <legend className="field-label">Registering for</legend>
-                  <div className="flex gap-6 pt-2">
+                  <div className="flex flex-wrap gap-x-6 gap-y-1.5 pt-1">
                     {[['self', 'Myself'], ['someone-else', 'Someone else']].map(([v, l]) => (
                       <label key={v} className="flex items-center gap-2.5 text-ink-900">
                         <input type="radio" name="regType" value={v} defaultChecked={v === 'self'} className="h-5 w-5 accent-forest-600" />
@@ -154,7 +154,7 @@ export default function RegistrationPage() {
               <Section title="Your practice & health">
                 <fieldset className="sm:col-span-2">
                   <legend className="field-label">Have you practised yoga before?</legend>
-                  <div className="flex gap-6 pt-2">
+                  <div className="flex flex-wrap gap-x-6 gap-y-1.5 pt-1">
                     {[['yes', 'Yes'], ['no', 'No']].map(([v, l]) => (
                       <label key={v} className="flex items-center gap-2.5 text-ink-900">
                         <input
@@ -177,7 +177,7 @@ export default function RegistrationPage() {
                     </Field>
                   </div>
                 )}
-                <fieldset className="sm:col-span-2">
+                <fieldset className="col-span-full">
                   <legend className="field-label">Do you have numbness or pain in any of these areas?</legend>
                   <p className="field-help !mt-0">Select all that apply.</p>
                   <div className="mt-3 flex flex-wrap gap-2">
@@ -203,14 +203,15 @@ export default function RegistrationPage() {
                 </div>
               </Section>
 
-              <fieldset className="border-t border-forest-900/[0.08] pt-8">
-                <legend className="float-left mb-4 w-full font-serif text-2xl text-ink-900">Waiver & consent</legend>
-                <div className="clear-left max-h-64 space-y-3 overflow-y-auto rounded-2xl bg-cream-100 p-5 text-[0.95rem] leading-relaxed text-ink-700" data-lenis-prevent tabIndex={0} aria-label="Waiver text">
+              <fieldset className="border-t border-forest-900/[0.08] pt-5">
+                <legend className="float-left mb-3 w-full font-serif text-2xl text-ink-900">Waiver & consent</legend>
+                <div className="clear-left grid gap-4 lg:grid-cols-2 lg:gap-8">
+                <div className="max-h-64 space-y-3 overflow-y-auto rounded-2xl bg-cream-100 p-5 text-[0.95rem] leading-relaxed text-ink-700" data-lenis-prevent tabIndex={0} aria-label="Waiver text">
                   {REGISTRATION_FORM.waiver.map((p) => (
                     <p key={p.slice(0, 24)}>{p}</p>
                   ))}
                 </div>
-                <div className="mt-5 space-y-4">
+                <div className="space-y-3">
                   <label className="flex items-start gap-3 text-ink-900">
                     <input type="checkbox" required className="mt-1 h-5 w-5 shrink-0 accent-forest-600" />
                     <span>
@@ -231,6 +232,7 @@ export default function RegistrationPage() {
                       {REGISTRATION_FORM.photoConsent} <span className="text-ink-700/80">(optional)</span>
                     </span>
                   </label>
+                </div>
                 </div>
               </fieldset>
 

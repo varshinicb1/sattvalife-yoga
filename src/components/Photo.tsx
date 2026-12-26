@@ -78,7 +78,7 @@ export default function Photo({
     )
   }
 
-  return (
+  const img = (
     <img
       src={photo.src}
       srcSet={photo.srcSet}
@@ -89,6 +89,13 @@ export default function Photo({
       fetchPriority={priority ? 'high' : undefined}
       className={`object-cover ${className} ${imgClassName}`}
     />
+  )
+  if (!photo.wideSrc) return img
+  return (
+    <picture className="contents">
+      <source srcSet={photo.wideSrc} media="(max-width: 1023px)" />
+      {img}
+    </picture>
   )
 }
 

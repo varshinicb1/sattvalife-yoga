@@ -18,6 +18,16 @@ export interface PhotoSlot {
   src: string | null
   srcSet?: string
   sizes?: string
+  /** A wider crop of the same picture, used below 1024px. */
+  wideSrc?: string
+  /** A silent loop that starts on exactly this picture. `wide` is used below 1024px. */
+  footage?: { src: string; wide?: string }
+  /**
+   * Free stock standing in until a real Sattvalife photograph arrives. Source
+   * and licence are in docs/STOCK-MEDIA.md. The alt text must describe only what
+   * is shown and never suggest it is Amisha, Nish, their students or the hall.
+   */
+  stock?: true
   alt: string
   /**
    * While src is null, draw this illustrated plate (gold line art on olive, in
@@ -34,11 +44,14 @@ const slots = {
   heroPortrait: {
     where: 'Homepage first screen, the large photo',
     brief:
-      'Amisha teaching the Tuesday class at Trinity Methodist Church, faces visible, space above the heads. It is cropped wide on phones and 4/5 on desktop, so keep the subject in the middle. Currently filled with a 500px garden photo, the only genuine picture we hold that shows a calm seated practice.',
+      'Amisha teaching the Tuesday class at Trinity Methodist Church, faces visible, space above the heads. It is cropped wide on phones and 4/5 on desktop, so keep the subject in the middle. Filled with stock footage of a mat being unrolled until that photo exists; when it arrives, remove wideSrc, footage and stock.',
     ratio: '4/5',
     supply: '1600 x 1600px',
-    src: '/images/opt/garden-3-500.webp',
-    alt: 'Seated meditation on the mat during an outdoor Sattvalife session',
+    src: '/images/opt/mat-unrolling-864.webp',
+    wideSrc: '/images/opt/mat-unrolling-wide-1440.webp',
+    footage: { src: '/video/mat-portrait.mp4', wide: '/video/mat-wide.mp4' },
+    stock: true,
+    alt: 'Hands unrolling a yoga mat on a wooden floor',
   },
   classTue: {
     where: 'Classes page, Tuesday row',
@@ -105,8 +118,10 @@ const slots = {
     brief: 'Singing bowls with candles, warm low light, upright crop. No Sattvalife photograph of a sound bath exists yet.',
     ratio: '4/5',
     supply: '760 x 950px',
-    src: null,
-    alt: 'A Sattvalife sound bath',
+    src: '/images/opt/singing-bowls-760.webp',
+    footage: { src: '/video/bowls.mp4' },
+    stock: true,
+    alt: 'Brass singing bowls among lit candles',
     art: 'bowl',
     plateLine: 'Slow down, rest deeply and relax',
   },
@@ -115,8 +130,9 @@ const slots = {
     brief: 'A one-to-one moment: teacher adjusting a pose, in a home or small room',
     ratio: '4/5',
     supply: '760 x 950px',
-    src: null,
-    alt: 'A private Sattvalife session',
+    src: '/images/opt/mat-hands-760.webp',
+    stock: true,
+    alt: 'Hands reaching down to a green yoga mat in dappled sunlight',
     art: 'mat',
     plateLine: 'Tailored, deep, intimate. Moves at your pace',
   },
@@ -134,7 +150,7 @@ export type PhotoKey = keyof typeof slots
 /** Widened so optional fields (srcSet, sizes) are visible on every slot. */
 export const PHOTOS: Record<PhotoKey, PhotoSlot> = slots
 
-/** Slots still waiting on real photography, used to generate the shot list. */
+/** Slots still waiting on real photography (empty, or filled with stock), used to generate the shot list. */
 export const MISSING_PHOTOS = (Object.entries(PHOTOS) as [PhotoKey, PhotoSlot][])
-  .filter(([, slot]) => slot.src === null)
+  .filter(([, slot]) => slot.src === null || slot.stock)
   .map(([key, slot]) => ({ key, ...slot }))

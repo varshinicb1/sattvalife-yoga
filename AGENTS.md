@@ -12,7 +12,7 @@ Guide for coding agents and developers picking up this repository. Read [README.
 
 1. `npm run check` passes (ESLint clean, `tsc -b` clean, Vite build succeeds), and `npm run test:e2e` passes if you touched booking, checkout, `config.ts`, `useCmsContent.ts` or the Book buttons.
 2. You looked at the affected pages in `npm run preview` at phone width (390px) and desktop width.
-3. Copy follows the brand rules below. No stock photos, no invented reviews, prices or claims.
+3. Copy follows the brand rules below. No stock photos beyond those listed in docs/STOCK-MEDIA.md, no invented reviews, prices or claims.
 4. If you changed how static assets are cached or which files the app shell needs, bump `CACHE` in `public/sw.js` (for example `sattvalife-v8` to `sattvalife-v9`), otherwise returning visitors get stale files.
 5. If you add or rename a route, update `src/App.tsx`, `src/lib/pageMeta.ts` (without an entry there the URL answers 404), `public/sitemap.xml`, the nav in `src/lib/nav.ts` if it belongs there, and add a 301 in `firebase.json` and `public/_redirects` for any URL that used to exist.
 
@@ -22,7 +22,7 @@ Static single-page app. No server code in this repo.
 
 - **Routing:** `src/App.tsx` (React Router 7). Home is eager; other pages are `lazy()`. The build writes one HTML file per page (`build/page-html.ts`, a Vite plugin) with that page's title, description and link-preview tags from `src/lib/pageMeta.ts`, because WhatsApp, Facebook and similar do not run JavaScript. It also writes `404.html`, so both hosts answer unknown URLs with a real 404; there is no catch-all fallback to `index.html`. Blog posts added in the admin app get their own file on the next build; until then their URL shows the post but answers 404. The 301 redirects from the old WordPress URLs (`/about-us`, blog posts, `/feed`, sitemaps) live in `firebase.json` (Firebase) **and** `public/_redirects` (Cloudflare Pages); headers in `firebase.json` and `public/_headers`. Keep both copies in sync; the redirects preserve Google rankings.
 - **Content:** almost all copy is plain data in `src/data/content.ts` (brand, contact, socials, timetable, classes, practices, instructors, reviews, FAQs, celebrations, blog posts). Change copy there, not in JSX.
-- **Photos:** `src/data/photos.ts` is a registry of every image slot with its crop ratio and the shot it needs. Slots with `src: null` render a branded plate instead of a gap. Use `<Photo slot="..."/>` (`src/components/Photo.tsx`). Images live in `public/images/`; prefer WebP with a `srcSet`.
+- **Photos:** `src/data/photos.ts` is a registry of every image slot with its crop ratio and the shot it needs. Slots with `src: null` render a branded plate instead of a gap. Use `<Photo slot="..."/>` (`src/components/Photo.tsx`). Images live in `public/images/`; prefer WebP with a `srcSet`. A slot can carry a short silent loop (`footage`, files in `public/video/`), drawn over its still by `src/components/Footage.tsx`.
 - **CMS overlay:** `src/hooks/useCmsContent.ts` fetches owner edits from the CMS Worker at `https://sattvalife-cms.cbvarshini1.workers.dev` and overlays them on the defaults in `content.ts` and `config.ts`. If the Worker is down, the bundled defaults show. Public forms (contact, newsletter, registration, events) POST to the same Worker via `src/lib/api.ts`, with a honeypot field and a timeout.
 - **Payments:** Stripe Payment Links (hosted checkout, no backend), configured in `src/config.ts`. They are **test-mode** links, which sattvalife.yoga refuses to open (`PUBLIC_HOSTS`; it offers WhatsApp booking instead); the admin app can override them without a redeploy. Successful checkout returns to `/?checkout=success`, which shows `CheckoutNotice`, but only once the redirect is set on each link in Stripe. Full details and the go-live steps: [docs/STRIPE.md](docs/STRIPE.md).
 - **Class dates and places:** `src/lib/classDates.ts` reads cancelled dates and places left from the CMS Worker (`GET /api/sessions`) and asks it to hold a place before payment (`POST /api/sessions/hold`). If the Worker does not offer these, the site falls back to the weekly rule in `TIMETABLE` (`content.ts`) with no cancellations or limits. The Worker keeps its own copy of the weekly rule, so change both together. "Add to calendar" adds one class, never a repeating event.
@@ -46,7 +46,7 @@ Static single-page app. No server code in this repo.
 - Classes: the Thursday Thurnby class is retired. The only weekly class is Oadby, Tuesday 6:30-7:30pm, Trinity Methodist Church. Elsewhere say new classes are coming soon and invite sign-ups.
 - The workplace service has one name everywhere: Sattvalife@Work.
 - British spelling. No medical or healing claims (no "detox", "healing", "improves digestion"). Posture Lab text stays in plain words.
-- Real photos and real Google reviews only. No stock imagery, no made-up testimonials. No prices on celebration/event flyers.
+- The client asked for real photos and real Google reviews only. On 2026-12-26 the owner allowed free stock in the empty photo slots until real photos arrive: only the files in [docs/STOCK-MEDIA.md](docs/STOCK-MEDIA.md), under the rules there. No made-up testimonials. No prices on celebration/event flyers.
 - Social icons in their original brand colours, no white discs, no floating social sidebar. Include Google Reviews.
 - Keep: dismissible newsletter popup with consent (shown once per browser, never while booking, paying or in the Posture Lab), a sticky booking button, a home link always reachable.
 - **A filled gold button (`btn-primary`) means booking, and its label is "Book a class"** (the Monthly Flow and Sattvalife@Work plans keep their own labels, because they sell something else). Every other action, form submits included, is `btn-outline`, or `btn-ghost-light` on dark bands. Gold tints on hover, the current page and selected chips stay.
@@ -59,7 +59,7 @@ Static single-page app. No server code in this repo.
 See [DEPLOYMENT.md](DEPLOYMENT.md) for the steps.
 
 - https://sattvalife.yoga serves `master` from Cloudflare Pages (first deployed by hand from a session on 2026-12-01; `www` 301s to the apex). The old WordPress site no longer answers on the domain.
-- Since 2026-12-26 GitHub Actions starts no jobs: the owner's GitHub account is locked for billing. Until that is fixed no merge deploys anything, to either host. The 2026-12-26 releases (PRs 13 to 18) were tested and deployed to Cloudflare Pages by hand, with the command in DEPLOYMENT.md. The Firebase copy still shows the older site.
+- Since 2026-12-26 GitHub Actions starts no jobs: the owner's GitHub account is locked for billing. Until that is fixed no merge deploys anything, to either host. The 2026-12-26 releases (PRs 13 to 18 and 22) were tested and deployed to Cloudflare Pages by hand, with the command in DEPLOYMENT.md. The Firebase copy still shows the older site.
 - After billing is fixed, the Cloudflare workflow also needs the repository secret `CLOUDFLARE_API_TOKEN`.
 
 ## Open work
@@ -71,7 +71,7 @@ Needs the owner or client:
 - Stripe live switch: the client's steps are in [docs/STRIPE.md](docs/STRIPE.md). Until live links are in place, sattvalife.yoga offers WhatsApp booking instead of a payment page that declines real cards.
 - Send a test form from https://sattvalife.yoga and confirm it arrives. (The CMS Worker answers CORS with `Access-Control-Allow-Origin: *`, checked 2026-12-01, so no allow-list change is needed.)
 - Add the domain to Google Search Console and submit `/sitemap.xml`.
-- Content still missing: TikTok and YouTube URLs (`SOCIALS` in `content.ts`), real photos for the first screen, sound bath, private sessions and the Tuesday hall (slots with `src: null` in `photos.ts`, plus `heroPortrait`, which holds a 500px garden photo for now). The admin app's "pose image" is no longer shown: the Back, Belly and Breath cards are text only.
+- Content still missing: TikTok and YouTube URLs (`SOCIALS` in `content.ts`), real photos for the first screen, sound bath and private sessions (slots marked `stock` in `photos.ts`) and the Tuesday hall (`src: null`). The admin app's "pose image" is no longer shown: the Back, Belly and Breath cards are text only.
 
 Engineering backlog:
 

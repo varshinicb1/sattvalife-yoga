@@ -16,14 +16,14 @@ export function Logo({ compact = false }: { compact?: boolean }) {
       <LotusMark className={`w-auto transition-all duration-300 ${compact ? 'h-5 xs:h-7 sm:h-8' : 'h-5 xs:h-8 sm:h-10'}`} />
       <span className="flex flex-col leading-none">
         <span
-          className={`font-serif text-cream-50 transition-all duration-300 ${
-            compact ? 'text-[1.4rem] xs:text-[1.55rem] sm:text-[1.8rem]' : 'text-[1.4rem] xs:text-[1.8rem] sm:text-[2.25rem]'
+          className={`font-display text-cream-50 transition-all duration-300 ${
+            compact ? 'text-[1.2rem] min-[360px]:text-[1.4rem] xs:text-[1.55rem] sm:text-[1.8rem]' : 'text-[1.2rem] min-[360px]:text-[1.4rem] xs:text-[1.8rem] sm:text-[2.25rem]'
           }`}
         >
           Sattvalife
         </span>{' '}
         <span
-          className="mt-1 hidden whitespace-nowrap text-[0.8125rem] italic text-gold-pale min-[360px]:block sm:text-[0.9rem]"
+          className="mt-1 hidden whitespace-nowrap text-[0.8125rem] text-gold-pale min-[360px]:block sm:text-[0.9rem]"
         >
           Yoga &amp; Wellness
         </span>
@@ -231,7 +231,7 @@ export default function Navbar() {
                       to={l.to}
                       end={l.to === '/' || l.to === '/services'}
                       className={({ isActive }) =>
-                        `flex items-center justify-between py-3 font-serif text-[1.9rem] leading-tight ${isActive ? 'text-cream-50 underline decoration-amber-300 decoration-1 underline-offset-8' : 'text-gold-pale'}`
+                        `flex items-center justify-between py-3 font-display text-[1.9rem] leading-tight ${isActive ? 'text-cream-50 underline decoration-amber-300 decoration-1 underline-offset-8' : 'text-gold-pale'}`
                       }
                     >
                       {l.label}

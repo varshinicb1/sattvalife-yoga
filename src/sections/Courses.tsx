@@ -24,21 +24,21 @@ export function PlanCards() {
               }`}
             >
               {featured && (
-                <p className="absolute -top-3 left-5 rounded-full bg-amber-300 px-3 py-1 text-sm italic text-ink-950 sm:left-6">
+                <p className="absolute -top-3 left-5 rounded-full bg-amber-300 px-3 py-1 text-sm text-ink-950 sm:left-6">
                   Most popular
                 </p>
               )}
               <h3 className="text-2xl">{c.name}</h3>
               <p className="mt-3 flex items-baseline gap-2">
-                <span className={`font-serif text-6xl leading-none ${featured ? 'text-gold-pale' : 'text-ink-900'}`}>£{c.price}</span>
-                <span className={featured ? 'text-cream-100' : 'text-ink-700/70'}>{c.unit}</span>
+                <span className={`font-display text-6xl leading-none ${featured ? 'text-gold-pale' : 'text-ink-900'}`}>£{c.price}</span>
+                <span className={featured ? 'text-cream-100' : 'text-ink-700'}>{c.unit}</span>
               </p>
-              <p className={`mt-3 leading-relaxed ${featured ? 'text-cream-100' : 'text-ink-700/80'}`}>{c.blurb}</p>
+              <p className={`mt-3 leading-relaxed ${featured ? 'text-cream-100' : 'text-ink-700'}`}>{c.blurb}</p>
               <ul className={`mt-4 flex-1 space-y-2 border-t pt-4 ${featured ? 'border-cream-50/15' : 'border-forest-900/[0.08]'}`}>
                 {c.features.map((f) => (
                   <li key={f} className="flex gap-3 text-base">
                     <Check className={`mt-0.5 h-4 w-4 shrink-0 ${featured ? 'text-amber-300' : 'text-forest-600'}`} strokeWidth={2.2} />
-                    <span className={featured ? 'text-cream-100' : 'text-ink-700/85'}>{f}</span>
+                    <span className={featured ? 'text-cream-100' : 'text-ink-700'}>{f}</span>
                   </li>
                 ))}
               </ul>
@@ -59,7 +59,7 @@ export function PlanCards() {
 
 export function PaymentNote({ className = '' }: { className?: string }) {
   return (
-    <p className={`text-center text-[0.95rem] text-ink-700/70 ${className}`}>
+    <p className={`text-center text-[0.95rem] text-ink-700 ${className}`}>
       Secure online payment by card, Apple Pay or Google Pay through Stripe. Under-18s need a parent or guardian’s consent.
     </p>
   )

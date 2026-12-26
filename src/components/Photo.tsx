@@ -56,7 +56,7 @@ export default function Photo({
           <PlateIllustration art={photo.art} />
         </span>
         {photo.plateLine && (
-          <p className="relative mt-6 max-w-[15rem] text-lg italic leading-snug text-cream-100/90 sm:text-xl">
+          <p className="relative mt-6 max-w-[15rem] text-lg leading-snug text-cream-100/90 sm:text-xl">
             {photo.plateLine}
           </p>
         )}

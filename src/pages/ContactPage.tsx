@@ -28,7 +28,7 @@ function RouteCard({
   const inner = (
     <>
       <h2 className="text-3xl leading-tight sm:text-4xl">{title}</h2>
-      <p className="mt-1.5 flex-1 text-base leading-relaxed text-ink-700/85">{text}</p>
+      <p className="mt-1.5 flex-1 text-base leading-relaxed text-ink-700">{text}</p>
       <span className="btn-outline mt-4 self-start">
         {action.label}
         <ArrowRight className="h-4 w-4" />
@@ -121,7 +121,7 @@ export default function ContactPage() {
             >
               <h2 className="text-xl">{c.heading}</h2>
               {c.body}
-              <p className="mt-1 text-sm text-ink-700/75">{c.note}</p>
+              <p className="mt-1 text-sm text-ink-700">{c.note}</p>
             </li>
           ))}
         </ul>
@@ -140,7 +140,7 @@ export default function ContactPage() {
                   <p className="mt-1 text-base font-semibold text-ink-900">
                     {v.day}s, {formatRange(v)}
                   </p>
-                  <p className="mt-1 flex items-start gap-2 text-base text-ink-700/85">
+                  <p className="mt-1 flex items-start gap-2 text-base text-ink-700">
                     <MapPin className="mt-1 h-4 w-4 shrink-0 text-amber-600" strokeWidth={1.8} />
                     {venueNote(v)}
                   </p>

@@ -44,13 +44,13 @@ export default function CheckoutNotice() {
             <div className="flex-1">
               {status === 'success' ? (
                 <>
-                  <p className="font-serif text-xl text-ink-900">Payment received. See you on the mat!</p>
+                  <p className="font-display text-xl text-ink-900">Payment received. See you on the mat!</p>
                   {booking && (
                     <p className="mt-1 text-[0.95rem] font-semibold text-ink-900">
                       {booking.plan === 'monthly' ? 'Monthly Flow, starting' : 'Your class:'} {formatSessionDate(booking.date)}
                     </p>
                   )}
-                  <p className="mt-1 text-[0.95rem] text-ink-700/80">
+                  <p className="mt-1 text-[0.95rem] text-ink-700">
                     Stripe has emailed your receipt, and we will send you the venue before class. New to Sattvalife? Please complete the{' '}
                     <Link to="/registration" onClick={() => setOpen(false)} className="link-underline font-semibold">
                       registration form
@@ -60,8 +60,8 @@ export default function CheckoutNotice() {
                 </>
               ) : (
                 <>
-                  <p className="font-serif text-xl text-ink-900">Checkout cancelled</p>
-                  <p className="mt-1 text-[0.95rem] text-ink-700/80">No payment was taken. You can book again whenever you are ready.</p>
+                  <p className="font-display text-xl text-ink-900">Checkout cancelled</p>
+                  <p className="mt-1 text-[0.95rem] text-ink-700">No payment was taken. You can book again whenever you are ready.</p>
                 </>
               )}
             </div>

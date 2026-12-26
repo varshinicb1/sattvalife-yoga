@@ -12,7 +12,7 @@ export default function PolicyPage({ path, title, intro, updated, children }: { 
   return (
     <>
       <PageHero compact title={title} intro={intro}>
-        <p className="-mt-2 text-sm text-ink-700/80">{updated}</p>
+        <p className="-mt-2 text-sm text-ink-700">{updated}</p>
       </PageHero>
       <div className="section-y">
         <div className="container-page">

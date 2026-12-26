@@ -48,7 +48,7 @@ export default function UpcomingClasses({
             {copy.eyebrow}
           </p>
           <h2 className="mt-2 text-3xl leading-tight sm:text-4xl">{copy.title}</h2>
-          <p className="mt-2 max-w-[52ch] text-base leading-relaxed text-ink-700/85">{copy.text}</p>
+          <p className="mt-2 max-w-[52ch] text-base leading-relaxed text-ink-700">{copy.text}</p>
         </div>
 
         <div className="lg:w-[28rem] xl:w-[34rem] lg:shrink-0">
@@ -85,7 +85,7 @@ export default function UpcomingClasses({
                   {error}
                 </p>
               )}
-              <p className="mt-3 text-sm text-ink-700/75">
+              <p className="mt-3 text-sm text-ink-700">
                 {copy.note}{' '}
                 <Link to="/privacy" className="link-underline inline-block py-0.5 font-medium">
                   Privacy policy

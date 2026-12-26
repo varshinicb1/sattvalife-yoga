@@ -146,7 +146,7 @@ export default function NewsletterPopup() {
           </h2>
           {!expanded && (
             <div className="mt-1 flex items-center justify-between gap-3 sm:hidden">
-              <p className="text-sm text-ink-700/85">Class news, a few times a year.</p>
+              <p className="text-sm text-ink-700">Class news, a few times a year.</p>
               <button
                 type="button"
                 onClick={() => setExpanded(true)}
@@ -156,7 +156,7 @@ export default function NewsletterPopup() {
               </button>
             </div>
           )}
-          <p className={`${expanded ? '' : 'hidden sm:block'} mt-2 text-sm leading-relaxed text-ink-700/85`}>
+          <p className={`${expanded ? '' : 'hidden sm:block'} mt-2 text-sm leading-relaxed text-ink-700`}>
             New classes, workshops and seasonal wellbeing tips from Amisha and Nish. A few emails a year, never more.
           </p>
 

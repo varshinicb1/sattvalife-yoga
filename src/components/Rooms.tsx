@@ -13,8 +13,8 @@ import { ring } from '@/lib/bowl'
  * instead has no plain wall, so it gets an even, darker veil.
  */
 const VEILS = {
-  breath: 'bg-[linear-gradient(180deg,rgb(32_33_16/0.78),rgb(32_33_16/0.45)_38%,transparent_60%)]',
-  sound: 'bg-[linear-gradient(180deg,rgb(34_36_18/0.72),rgb(34_36_18/0.3)_44%,transparent_66%)]',
+  breath: 'bg-[linear-gradient(180deg,rgb(28_29_14/0.9),rgb(28_29_14/0.8)_34%,transparent_58%)]',
+  sound: 'bg-[linear-gradient(180deg,rgb(28_30_14/0.9),rgb(28_30_14/0.8)_40%,transparent_64%)]',
 }
 
 /** The same picture in its other light, laid over the first. Fill a `relative` parent. */
@@ -41,7 +41,7 @@ function Room({ slot, veil, crop, label, picture, children }: {
   return (
     <section aria-label={label} className="room section-y min-h-[35rem] sm:min-h-[80svh] lg:min-h-[44rem]">
       {picture ?? <Photo slot={slot} className="room-picture" imgClassName={crop} />}
-      <div aria-hidden="true" className={`room-veil pointer-events-none ${PHOTOS[slot].scene ? VEILS[veil] : 'bg-forest-900/60'}`} />
+      <div aria-hidden="true" className={`room-veil pointer-events-none ${PHOTOS[slot].scene ? VEILS[veil] : 'bg-forest-900/75'}`} />
       {/* Taps beside the words must reach the picture */}
       <div className="container-page pointer-events-none [&_:is(a,button)]:pointer-events-auto">{children}</div>
     </section>
@@ -101,7 +101,7 @@ export function BreathRoom() {
     >
       <div ref={box}>
         <Reveal className="max-w-xl">
-          <h2 className="text-4xl leading-[1.05] sm:text-5xl lg:text-6xl">{title}</h2>
+          <h2 className="text-4xl leading-[1.12] sm:text-5xl lg:text-6xl">{title}</h2>
           <p className="lead mt-3 max-w-[40ch]">{text}</p>
         </Reveal>
         {moves && (
@@ -115,7 +115,7 @@ export function BreathRoom() {
               {paused ? <Play className="h-5 w-5" /> : <Pause className="h-5 w-5" />}
             </button>
             {!paused && (
-              <span aria-hidden="true" className="text-2xl italic text-gold-pale sm:text-3xl">
+              <span aria-hidden="true" className="font-display text-2xl text-gold-pale sm:text-3xl">
                 {inhale ? 'Breathe in' : 'Breathe out'}
               </span>
             )}
@@ -179,7 +179,7 @@ export function SoundRoom() {
       }
     >
       <Reveal className="max-w-xl">
-        <h2 className="text-4xl leading-[1.05] sm:text-5xl lg:text-6xl">{title}</h2>
+        <h2 className="text-4xl leading-[1.12] sm:text-5xl lg:text-6xl">{title}</h2>
         <p className="lead mt-3 max-w-[42ch]">{text}</p>
         <button type="button" onClick={() => strike(0)} className="btn-ghost-light btn-lg mt-5">
           {cta}

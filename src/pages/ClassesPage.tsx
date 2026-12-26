@@ -34,7 +34,7 @@ function ClassRow({ entry, index }: { entry: ClassEntry; index: number }) {
         {hasPhoto && <Photo slot={slot} className="w-full lg:h-full" />}
         <div className="card-pad flex flex-col">
           <h2 className="text-3xl sm:text-4xl">{entry.name}</h2>
-          <p className="mt-2 max-w-[56ch] text-base leading-relaxed text-ink-700/85">{entry.blurb}</p>
+          <p className="mt-2 max-w-[56ch] text-base leading-relaxed text-ink-700">{entry.blurb}</p>
           <p className="mt-3 inline-flex items-center gap-2 self-start rounded-full bg-cream-100 px-3.5 py-1.5 text-sm font-medium text-ink-700">
             <Users className="h-4 w-4 text-amber-600" strokeWidth={1.8} />
             Small group, personal attention
@@ -44,7 +44,7 @@ function ClassRow({ entry, index }: { entry: ClassEntry; index: number }) {
               <p>
                 Next class <span className="font-semibold text-ink-900">{relativeDay(sessions[0])}</span>
                 {sessions.length > 1 && (
-                  <span className="block text-ink-700/70">
+                  <span className="block text-ink-700">
                     Then {sessions.slice(1).map((d) => formatSessionDate(d, { day: 'numeric', month: 'short' })).join(', ')}
                   </span>
                 )}
@@ -56,8 +56,8 @@ function ClassRow({ entry, index }: { entry: ClassEntry; index: number }) {
           </div>
           {entry.price !== null && (
             <p className="mt-4 flex items-baseline gap-2.5">
-              <span className="font-serif text-4xl leading-none text-ink-900">£{entry.price}</span>
-              <span className="text-sm text-ink-700/75">{entry.priceNote}</span>
+              <span className="font-display text-4xl leading-none text-ink-900">£{entry.price}</span>
+              <span className="text-sm text-ink-700">{entry.priceNote}</span>
             </p>
           )}
           <div className="mt-3 grid gap-2.5 sm:flex sm:flex-wrap">
@@ -81,7 +81,7 @@ function ClassRow({ entry, index }: { entry: ClassEntry; index: number }) {
 
         <div className="card-pad border-t border-forest-900/[0.07] lg:flex lg:items-center lg:border-l lg:border-t-0 lg:!px-8">
           {/* Label beside answer at every width, so the answers line up and no row is half empty. */}
-          <dl className="grid grid-cols-[6rem_1fr] gap-x-4 gap-y-2.5 text-base sm:grid-cols-[6.5rem_1fr] sm:gap-x-6 lg:gap-y-3.5 [&>dt]:text-ink-700/75 [&>dd]:text-ink-900">
+          <dl className="grid grid-cols-[6rem_1fr] gap-x-4 gap-y-2.5 text-base sm:grid-cols-[6.5rem_1fr] sm:gap-x-6 lg:gap-y-3.5 [&>dt]:text-ink-700 [&>dd]:text-ink-900">
             <dt>When</dt>
             <dd className="font-semibold">
               {venue.day}s, {formatRange(venue)}
@@ -89,7 +89,7 @@ function ClassRow({ entry, index }: { entry: ClassEntry; index: number }) {
             <dt>Where</dt>
             <dd>
               <span className="font-semibold">{venue.area}</span>
-              <span className="block text-sm text-ink-700/75">{venueNote(venue)}</span>
+              <span className="block text-sm text-ink-700">{venueNote(venue)}</span>
             </dd>
             <dt>Level</dt>
             <dd className="font-semibold">{entry.audience}</dd>
@@ -208,7 +208,7 @@ export default function ClassesPage() {
                     {f.q}
                     <Plus className="h-5 w-5 shrink-0 text-amber-600 transition-transform duration-300 group-open:rotate-45" />
                   </summary>
-                  <p className="mt-2 max-w-[60ch] text-base leading-relaxed text-ink-700/85">{f.a}</p>
+                  <p className="mt-2 max-w-[60ch] text-base leading-relaxed text-ink-700">{f.a}</p>
                 </details>
               ))}
             </div>
@@ -217,8 +217,8 @@ export default function ClassesPage() {
       </section>
 
       <section className="band-y border-t border-forest-900/[0.07]">
-        <div className="container-page flex flex-wrap items-center justify-center gap-x-10 gap-y-4 text-center sm:text-left">
-          <p className="max-w-md text-lg text-ink-700/85">
+        <div className="container-page flex flex-wrap items-center justify-center gap-x-10 gap-y-4 text-center">
+          <p className="max-w-none text-lg text-ink-700">
             <Check className="mr-2 inline h-5 w-5 text-amber-600" strokeWidth={2.2} />
             Mats and props provided. Just bring water and clothes you can move in.
           </p>

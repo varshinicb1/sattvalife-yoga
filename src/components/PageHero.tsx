@@ -39,8 +39,8 @@ export default function PageHero({
     return (
       <section className="border-b border-amber-500/50 bg-cream-50 pt-[calc(84px+env(safe-area-inset-top))]">
         <div className="container-page py-6 sm:py-8">
-          <h1 className="pb-1 text-[2.6rem] leading-[1.05] sm:text-6xl">{title}</h1>
-          {intro && <p className="mt-2 max-w-[60ch] text-base leading-relaxed text-ink-700/85 sm:text-lg sm:leading-relaxed">{intro}</p>}
+          <h1 className="pb-1 text-[2.6rem] leading-[1.12] sm:text-6xl">{title}</h1>
+          {intro && <p className="mt-2 max-w-[60ch] text-base leading-relaxed text-ink-700 sm:text-lg sm:leading-relaxed">{intro}</p>}
           {children && <div className="mt-4">{children}</div>}
         </div>
       </section>
@@ -67,7 +67,7 @@ export default function PageHero({
       >
         <Reveal className="max-w-3xl">
           {eyebrow && <p className="eyebrow">{eyebrow}</p>}
-          <h1 className={`${eyebrow ? 'mt-1.5' : ''} pb-1 text-[2.9rem] leading-[1.02] sm:text-6xl lg:text-7xl`}>{title}</h1>
+          <h1 className={`${eyebrow ? 'mt-1.5' : ''} pb-1 text-[2.9rem] leading-[1.1] sm:text-6xl lg:text-7xl`}>{title}</h1>
           {intro && <p className="lead mt-3 max-w-[54ch] sm:mt-4">{intro}</p>}
           {children && <div className="mt-5">{children}</div>}
         </Reveal>

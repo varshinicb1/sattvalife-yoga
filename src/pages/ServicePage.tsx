@@ -35,7 +35,7 @@ export default function ServicePage() {
             <Reveal key={s.title} delay={i * 0.06}>
               <article className="flex h-full flex-col ruled">
                 <h2 className="text-3xl">{s.title}</h2>
-                <p className="mt-1.5 text-base leading-relaxed text-ink-700/85">{s.text}</p>
+                <p className="mt-1.5 text-base leading-relaxed text-ink-700">{s.text}</p>
                 {s.items && (
                   <ul className="mt-3 space-y-2">
                     {s.items.map((item) => (
@@ -64,7 +64,7 @@ export default function ServicePage() {
         title={enquiry.title}
         text={enquiry.text}
         aside={
-          <ul className="space-y-1.5 text-base text-ink-700/85">
+          <ul className="space-y-1.5 text-base text-ink-700">
             {notes.map((n) => (
               <li key={n} className="flex gap-3">
                 <Check className="mt-1.5 h-4 w-4 shrink-0 text-forest-600" strokeWidth={2.2} />

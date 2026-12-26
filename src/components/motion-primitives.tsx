@@ -54,7 +54,7 @@ export function SectionHeading({
     <Reveal className={`${centered ? 'mx-auto text-center' : ''} max-w-3xl ${className}`}>
       {eyebrow && <p className="eyebrow mb-2.5">{eyebrow}</p>}
       <Tag
-        className="text-4xl leading-[1.05] sm:text-5xl lg:text-6xl"
+        className="text-4xl leading-[1.12] sm:text-5xl lg:text-6xl"
       >
         {title}
       </Tag>

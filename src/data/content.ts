@@ -140,6 +140,7 @@ export interface Venue {
   day: string
   /** 0 = Sunday … 6 = Saturday */
   dayIndex: number
+  /** Empty = not published: the site says the venue is confirmed after payment. */
   hall: string
   area: string
   postcode: string
@@ -147,6 +148,12 @@ export interface Venue {
   start: string
   end: string
   mapsUrl: string
+  /**
+   * When the class starts, as YYYY-MM-DD. Leave it out for a class that is already
+   * running. null = announced but not confirmed: the class is listed, without dates
+   * or booking, until a date is filled in here.
+   */
+  firstDate?: string | null
 }
 
 export const TIMETABLE: { title: string; subtitle: string; venues: Venue[] } = {
@@ -157,12 +164,24 @@ export const TIMETABLE: { title: string; subtitle: string; venues: Venue[] } = {
       id: 'tue',
       day: 'Tuesday',
       dayIndex: 2,
-      hall: 'Trinity Methodist Church',
+      hall: '',
       area: 'Oadby',
-      postcode: 'LE2 5AB',
+      postcode: '',
       start: '18:30',
       end: '19:30',
-      mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Trinity+Methodist+Church+Oadby+LE2+5AB',
+      mapsUrl: '',
+    },
+    {
+      id: 'wed',
+      day: 'Wednesday',
+      dayIndex: 3,
+      hall: '',
+      area: 'Thurnby',
+      postcode: '',
+      start: '19:00',
+      end: '20:00',
+      mapsUrl: '',
+      firstDate: null,
     },
   ],
 }
@@ -174,7 +193,8 @@ export interface ClassEntry {
   /** Who the class suits, shown as the "Level" row when booking. */
   audience: string
   venueId: Venue['id']
-  price: number
+  /** null until the studio has set it. */
+  price: number | null
   priceNote: string
   /** How a place is held. Places left are shown when booking, once the studio sets a limit. */
   availability: string
@@ -195,19 +215,29 @@ export const CLASSES: ClassEntry[] = [
     availability: 'Small group, drop-in. Book ahead to reserve your mat.',
     photo: 'classTue',
   },
+  {
+    id: 'wed',
+    name: 'Wednesday Evening Yoga',
+    blurb: 'A second evening class, this time in Thurnby. We are confirming the start date, venue and price now. Ask us and we will tell you as soon as it opens.',
+    audience: 'To be confirmed',
+    venueId: 'wed',
+    price: null,
+    priceNote: '',
+    availability: 'Booking opens once the start date is set.',
+    photo: 'classWed',
+  },
 ]
 
 /**
- * Thursday evenings at Thurnby ended in October 2026. Rather than leave a dead
- * row in the timetable, the site asks people to register interest, so the studio
- * knows where the demand is before committing to a second night. Posts to the
+ * Asks people to register interest, so the studio knows where the demand is
+ * before adding another night. There is no Thursday class. Posts to the
  * Worker's /api/newsletter with its own source, so these sign-ups are
  * distinguishable from footer subscribers in the admin app.
  */
 export const UPCOMING = {
   eyebrow: 'Upcoming classes',
   title: 'Looking for another day?',
-  text: 'Right now we teach on Tuesday evenings in Oadby. More classes are being planned. Leave your email and we will tell you first when a new day, time or venue opens.',
+  text: 'We teach on Tuesday evenings in Oadby, and a Wednesday evening class in Thurnby is on its way. Leave your email and we will tell you first when a new day, time or venue opens.',
   cta: 'Keep me posted',
   note: 'Class news only, a few times a year. Unsubscribe any time.',
   source: 'upcoming-classes',
@@ -250,7 +280,7 @@ export const PRACTICES: Practice[] = [
   {
     id: 'yoga',
     name: 'Yoga',
-    text: 'Restorative & Vinyasa yoga, Tuesdays at 6:30pm in Oadby. Small group, every ability welcome.',
+    text: 'Restorative & Vinyasa yoga, Tuesdays at 6:30pm in Oadby, with Wednesdays in Thurnby coming next. Small group, every ability welcome.',
     to: '/classes',
     cta: 'See the timetable',
     photo: 'practiceYoga',

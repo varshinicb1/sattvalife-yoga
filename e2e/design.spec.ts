@@ -11,7 +11,7 @@ test('the first screen names the class, day, place and price, with one booking b
   await page.goto('/')
   const hero = page.locator('main section').first()
   await expect(hero.getByRole('heading', { level: 1 })).toHaveText('Restorative & Vinyasa Yoga')
-  for (const fact of [/Tuesdays, 6:30pm to 7:30pm/, /Trinity Methodist Church, Oadby/, /£10 per class/]) {
+  for (const fact of [/Tuesdays, 6:30pm to 7:30pm/, /Oadby\. Venue confirmed after payment/, /£10 per class/]) {
     await expect(hero.getByText(fact)).toBeInViewport()
   }
   await expect(hero.getByRole('button')).toHaveCount(1)

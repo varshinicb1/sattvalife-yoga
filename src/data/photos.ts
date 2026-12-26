@@ -44,7 +44,7 @@ const slots = {
   heroPortrait: {
     where: 'Homepage first screen, the large photo',
     brief:
-      'Amisha teaching the Tuesday class at Trinity Methodist Church, faces visible, space above the heads. It is cropped wide on phones and 4/5 on desktop, so keep the subject in the middle. Filled with stock footage of a mat being unrolled until that photo exists; when it arrives, remove wideSrc, footage and stock.',
+      'Amisha teaching the Tuesday class, faces visible, space above the heads. It is cropped wide on phones and 4/5 on desktop, so keep the subject in the middle. Filled with stock footage of a mat being unrolled until that photo exists; when it arrives, remove wideSrc, footage and stock.',
     ratio: '4/5',
     supply: '1600 x 1600px',
     src: '/images/opt/mat-unrolling-864.webp',
@@ -55,11 +55,19 @@ const slots = {
   },
   classTue: {
     where: 'Classes page, Tuesday row',
-    brief: 'The Tuesday class at Trinity Methodist Church: the room, mats down, a few students mid-flow',
+    brief: 'The Tuesday class: the room, mats down, a few students mid-flow',
     ratio: '4/3',
     supply: '1200 x 900px',
     src: null,
-    alt: 'The Tuesday evening class at Trinity Methodist Church, Oadby',
+    alt: 'The Tuesday evening class in Oadby',
+  },
+  classWed: {
+    where: 'Classes page, Wednesday row',
+    brief: 'The Wednesday class in Thurnby, once it is running',
+    ratio: '4/3',
+    supply: '1200 x 900px',
+    src: null,
+    alt: 'The Wednesday evening class in Thurnby',
   },
   celebration: {
     where: 'Celebrations page, top of the occasions row',

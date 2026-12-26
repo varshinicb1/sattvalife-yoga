@@ -7,7 +7,7 @@ import { holdPlace, useClassDates } from '@/lib/classDates'
 import { useCmsContent, whatsappHref } from '@/hooks/useCmsContent'
 import { closeBooking, type BookingRequest } from '@/lib/bookingStore'
 import { paymentLinkFor } from '@/lib/booking'
-import { formatRange, formatSessionDate, formatTime, nextSessions, relativeDay, sessionId } from '@/lib/schedule'
+import { formatRange, formatSessionDate, formatTime, nextSessions, relativeDay, sessionId, venueNote } from '@/lib/schedule'
 import { useScrollLock } from '@/lib/useScrollLock'
 
 interface SessionOption {
@@ -163,7 +163,7 @@ export default function BookingSheet({ request }: { request: BookingRequest }) {
                           {relativeDay(s.date)}, {formatTime(s.venue.start)}
                         </span>
                         <span className="block text-sm text-ink-700/75">
-                          {info?.status === 'cancelled' && info.note ? info.note : `${s.venue.hall}, ${s.venue.area}`}
+                          {info?.status === 'cancelled' && info.note ? info.note : `${s.venue.area}. ${venueNote(s.venue)}`}
                         </span>
                       </span>
                       {closed ? (
@@ -216,7 +216,7 @@ export default function BookingSheet({ request }: { request: BookingRequest }) {
             <p className="mb-4 text-[0.95rem] leading-snug text-ink-700/85" data-testid="booking-summary">
               {course.id === 'monthly' ? 'Starting' : 'Your class'}: <span className="font-semibold text-ink-900">{sessionLabel}</span>
               <span className="block text-sm">
-                {session.venue.hall}, {session.venue.area}
+                {session.venue.area}. {venueNote(session.venue)}
               </span>
             </p>
           )}

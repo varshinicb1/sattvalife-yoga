@@ -6,7 +6,7 @@ import { ContactForm, EnquirySection } from '@/sections/Contact'
 import { BrandIcon } from '@/components/BrandIcon'
 import { TIMETABLE } from '@/data/content'
 import { useCmsContent, whatsappHref } from '@/hooks/useCmsContent'
-import { formatRange } from '@/lib/schedule'
+import { formatRange, venueNote } from '@/lib/schedule'
 
 /**
  * Two routes, then the direct channels, then the form. The two cards are built
@@ -127,38 +127,21 @@ export default function ContactPage() {
       </section>
 
       <section className="section-y bg-cream-100/60">
-        <div className={`container-page grid gap-5 ${venues.length > 1 ? '' : 'lg:grid-cols-2 lg:items-center lg:gap-12'}`}>
-          <SectionHeading
-            title="Where to find us"
-            intro={
-              venues.length > 1
-                ? 'Tap a hall for directions.'
-                : `Our weekly class is at ${venues[0].hall} in ${venues[0].area}. Tap for directions.`
-            }
-          />
-          <div className={`grid gap-4 ${venues.length > 1 ? 'sm:grid-cols-2' : ''}`}>
+        <div className="container-page grid gap-5">
+          <SectionHeading title="Where we teach" intro="Evening classes in Oadby and Thurnby, on the edge of Leicester. We send you the full address once your place is booked." />
+          <div className="grid gap-4 sm:grid-cols-2">
             {venues.map((v, i) => (
               <Reveal key={v.id} delay={i * 0.08}>
-                <a
-                  href={v.mapsUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="group flex h-full flex-col gap-4 rounded-3xl border border-forest-900/[0.08] bg-white/85 card-pad shadow-soft transition-colors hover:border-amber-400/70 sm:flex-row sm:items-center sm:justify-between"
-                >
-                  <div>
-                    <h3 className="text-2xl">{v.hall}</h3>
-                    <p className="mt-1 flex items-start gap-2 text-base text-ink-700/85">
-                      <MapPin className="mt-1 h-4 w-4 shrink-0 text-amber-600" strokeWidth={1.8} />
-                      {v.area}, {v.postcode}
-                    </p>
-                    <p className="mt-1 text-base font-semibold text-ink-900">
-                      {v.day}s, {formatRange(v)}
-                    </p>
-                  </div>
-                  <span className="btn-outline shrink-0 group-hover:border-amber-400 group-hover:bg-amber-300 group-hover:text-ink-950">
-                    Get directions
-                  </span>
-                </a>
+                <article className="h-full rounded-3xl border border-forest-900/[0.08] bg-white/85 card-pad shadow-soft">
+                  <h3 className="text-2xl">{v.area}</h3>
+                  <p className="mt-1 text-base font-semibold text-ink-900">
+                    {v.day}s, {formatRange(v)}
+                  </p>
+                  <p className="mt-1 flex items-start gap-2 text-base text-ink-700/85">
+                    <MapPin className="mt-1 h-4 w-4 shrink-0 text-amber-600" strokeWidth={1.8} />
+                    {venueNote(v)}
+                  </p>
+                </article>
               </Reveal>
             ))}
           </div>

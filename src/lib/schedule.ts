@@ -24,6 +24,18 @@ export function formatDuration(v: Pick<Venue, 'start' | 'end'>): string {
   return `${Math.floor(total / 60)} hr ${total % 60} min`
 }
 
+/** Shown wherever a hall would be, while the studio keeps the address off the public site. */
+export const VENUE_AFTER_PAYMENT = 'Venue confirmed after payment'
+
+/** False for a class that is announced but has no start date yet. */
+export const isRunning = (v: Pick<Venue, 'firstDate'>) => v.firstDate !== null
+
+/** The hall if it is published, otherwise what the visitor should expect. */
+export function venueNote(v: Venue): string {
+  if (v.hall) return [v.hall, v.postcode].filter(Boolean).join(', ')
+  return isRunning(v) ? VENUE_AFTER_PAYMENT : 'Start date and venue to be confirmed'
+}
+
 function atTime(date: Date, hhmm: string): Date {
   const [h, m] = hhmm.split(':').map(Number)
   const d = new Date(date)
@@ -33,9 +45,15 @@ function atTime(date: Date, hhmm: string): Date {
 
 /**
  * Upcoming class start times for a weekly venue. Today's class is included
- * until it has finished.
+ * until it has finished. Empty for a class without a confirmed start date.
  */
 export function nextSessions(venue: Venue, count = 4, from = new Date()): Date[] {
+  if (!isRunning(venue)) return []
+  if (venue.firstDate) {
+    const [y, m, d] = venue.firstDate.split('-').map(Number)
+    const first = new Date(y, m - 1, d)
+    if (first > from) from = first
+  }
   const out: Date[] = []
   const cursor = new Date(from)
   cursor.setHours(0, 0, 0, 0)
@@ -116,8 +134,8 @@ export function buildIcs(venue: Venue, date: Date): string {
     `DTSTART;TZID=Europe/London:${icsLocal(date)}`,
     `DTEND;TZID=Europe/London:${icsLocal(end)}`,
     `SUMMARY:${icsEscape(`Sattvalife Yoga: ${venue.day} Vinyasa flow`)}`,
-    `LOCATION:${icsEscape(`${venue.hall}, ${venue.postcode}`)}`,
-    `DESCRIPTION:${icsEscape('Bring water and comfortable clothes. Mats and props are provided. Book at https://sattvalife.yoga/classes')}`,
+    `LOCATION:${icsEscape([venue.hall, venue.area, venue.postcode].filter(Boolean).join(', '))}`,
+    `DESCRIPTION:${icsEscape(`${venue.hall ? '' : `${VENUE_AFTER_PAYMENT}. `}Bring water and comfortable clothes. Mats and props are provided. Book at https://sattvalife.yoga/classes`)}`,
     'BEGIN:VALARM',
     'TRIGGER:-PT2H',
     'ACTION:DISPLAY',

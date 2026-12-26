@@ -7,7 +7,7 @@ import { Logo } from '@/sections/Navbar'
 import { FOOTER_EXPLORE, LEGAL_LINKS } from '@/lib/nav'
 import { TIMETABLE } from '@/data/content'
 import { useCmsContent, whatsappHref } from '@/hooks/useCmsContent'
-import { formatRange } from '@/lib/schedule'
+import { formatRange, venueNote } from '@/lib/schedule'
 
 export default function Footer() {
   const { settings } = useCmsContent()
@@ -99,15 +99,15 @@ export default function Footer() {
             <ul className="mt-2.5 space-y-2 text-base">
               {TIMETABLE.venues.map((v) => (
                 <li key={v.id}>
-                  <a href={v.mapsUrl} target="_blank" rel="noreferrer" className="group block py-0.5 text-cream-100/80 hover:text-cream-50">
-                    <span className="font-semibold text-cream-50">
-                      {v.day}s, {formatRange(v)}
+                  <span className="block font-semibold text-cream-50">
+                    {v.day}s, {formatRange(v)}
+                  </span>
+                  <span className="mt-0.5 flex items-start gap-1.5 text-sm text-cream-100/80">
+                    <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-300" strokeWidth={1.6} />
+                    <span>
+                      {v.area}. {venueNote(v)}
                     </span>
-                    <span className="mt-0.5 flex items-start gap-1.5 text-sm">
-                      <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-300" strokeWidth={1.6} />
-                      {v.hall}, {v.postcode}
-                    </span>
-                  </a>
+                  </span>
                 </li>
               ))}
             </ul>

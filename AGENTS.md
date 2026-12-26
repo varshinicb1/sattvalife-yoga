@@ -43,7 +43,7 @@ Static single-page app. No server code in this repo.
 
 - Palette: warm cream background, olive green, one warm gold for logo, buttons and capsules (gold capsule on hover), dark brown text rather than black. Gold trident (trishul) logo; SVGs in `public/`.
 - Positioning: "Mind-Body Mastery & Purposeful Living - Anywhere in the World". Guiding line: "You don't have to fit yoga. We help yoga fit into your life." Flyer lines: "Reset Lifestyle with Modern Yoga", "Move · Breathe · Be well". Do **not** use "Stop Worrying, Start Living".
-- Classes: the Thursday Thurnby class is retired. The only weekly class is Oadby, Tuesday 6:30-7:30pm, Trinity Methodist Church. Elsewhere say new classes are coming soon and invite sign-ups.
+- Classes (client, 2026-12-26): Tuesday 6:30-7:30pm in Oadby, and Wednesday 7-8pm in Thurnby. No Thursday class. The hall and postcode are not published anywhere, search markup and calendar files included: the site says "Venue confirmed after payment" while `hall` is empty. Wednesday has no start date, venue or price yet, so `firstDate: null` in `TIMETABLE` lists it without dates or booking; put the start date there (and the price in `CLASSES`) to open it. `e2e/timetable.spec.ts` checks all of this.
 - The workplace service has one name everywhere: Sattvalife@Work.
 - British spelling. No medical or healing claims (no "detox", "healing", "improves digestion"). Posture Lab text stays in plain words.
 - The client asked for real photos and real Google reviews only. On 2026-12-26 the owner allowed free stock in the empty photo slots until real photos arrive: only the files in [docs/STOCK-MEDIA.md](docs/STOCK-MEDIA.md), under the rules there. No made-up testimonials. No prices on celebration/event flyers.
@@ -72,7 +72,7 @@ Needs the owner or client:
 - Stripe live switch: the client's steps are in [docs/STRIPE.md](docs/STRIPE.md). Until live links are in place, sattvalife.yoga offers WhatsApp booking instead of a payment page that declines real cards.
 - Send a test form from https://sattvalife.yoga and confirm it arrives. (The CMS Worker answers CORS with `Access-Control-Allow-Origin: *`, checked 2026-12-01, so no allow-list change is needed.)
 - Add the domain to Google Search Console and submit `/sitemap.xml`.
-- Content still missing: TikTok and YouTube URLs (`SOCIALS` in `content.ts`), real photos for the first screen, sound bath and private sessions (slots marked `stock` in `photos.ts`) and the Tuesday hall (`src: null`). The admin app's "pose image" is no longer shown: the Back, Belly and Breath cards are text only.
+- Content still missing: TikTok and YouTube URLs (`SOCIALS` in `content.ts`), real photos for the first screen, sound bath and private sessions (slots marked `stock` in `photos.ts`) and the weekly classes (`src: null`). The admin app's "pose image" is no longer shown: the Back, Belly and Breath cards are text only.
 
 Engineering backlog:
 

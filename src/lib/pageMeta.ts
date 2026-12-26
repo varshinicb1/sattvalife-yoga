@@ -21,7 +21,7 @@ export const ROUTE_META: Record<string, PageMeta> = {
   },
   '/classes': {
     title: 'Classes & Timetable | Sattvalife Yoga Leicester',
-    desc: 'Tuesday evenings, 6:30pm at Trinity Methodist Church, Oadby. See what the class involves, who it suits and what it costs, then book online from £10.',
+    desc: 'Tuesday evenings, 6:30pm in Oadby, with Wednesday evenings in Thurnby coming next. See what the class involves, who it suits and what it costs.',
   },
   '/contact': {
     title: 'Contact Us | Sattvalife Yoga Leicester',

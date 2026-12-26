@@ -6,7 +6,7 @@ import Photo from '@/components/Photo'
 import { CLASSES, RATING, TIMETABLE } from '@/data/content'
 import { useCmsContent } from '@/hooks/useCmsContent'
 import { openBooking } from '@/lib/bookingStore'
-import { formatRange } from '@/lib/schedule'
+import { formatRange, venueNote } from '@/lib/schedule'
 import { GoogleG, Stars } from '@/components/motion-primitives'
 
 const EASE = [0.22, 1, 0.36, 1] as const
@@ -45,7 +45,7 @@ export default function Hero() {
               {venue.day}s, {formatRange(venue)}
             </p>
             <p className="mt-1 text-base leading-snug text-ink-700 sm:text-lg">
-              {venue.hall}, {venue.area}, {venue.postcode}
+              {venue.area}. {venueNote(venue)}.
             </p>
             <p className="mt-1 text-base leading-snug text-ink-700 sm:text-lg">
               <span className="font-semibold text-ink-900">£{cls.price} per class.</span> Mats and props provided.

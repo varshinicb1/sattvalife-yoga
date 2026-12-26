@@ -106,3 +106,9 @@ export const postMeta = (post: Pick<BlogPost, 'title' | 'excerpt'>): PageMeta =>
   title: `${post.title} | Sattvalife Journal`,
   desc: post.excerpt,
 })
+
+/** For a service added on the admin page. The built-in ones have their own entry above. */
+export const serviceMeta = (service: { name: string; page?: { intro: string } }): PageMeta => ({
+  title: `${service.name} | Sattvalife Yoga, Leicester`,
+  desc: service.page?.intro ?? ROUTE_META['/services'].desc,
+})

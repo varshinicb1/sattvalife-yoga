@@ -12,7 +12,7 @@ import UpcomingClasses from '@/components/UpcomingClasses'
 import CancelledDates from '@/components/CancelledDates'
 import { comingClasses, useClassDates } from '@/lib/classDates'
 import { useCmsContent, whatsappHref } from '@/hooks/useCmsContent'
-import { downloadIcs, formatDuration, formatRange, formatSessionDate, isRunning, relativeDay, venueNote } from '@/lib/schedule'
+import { downloadIcs, formatDuration, formatRange, formatSessionDate, isRunning, relativeDay, venueNote, weekInWords } from '@/lib/schedule'
 
 function ClassRow({ entry, index }: { entry: ClassEntry; index: number }) {
   const venue = TIMETABLE.venues.find((v) => v.id === entry.venueId)!
@@ -121,7 +121,7 @@ export default function ClassesPage() {
             Yoga that fits <em className="font-normal text-forest-600">your</em> week
           </>
         }
-        intro="Tuesday evenings in Oadby, with Wednesday evenings in Thurnby coming next. Small groups and personal attention for every body. See the next date and book in under a minute."
+        intro={`${weekInWords(TIMETABLE.venues)} Small groups and personal attention for every body. See the next date and book in under a minute.`}
       />
 
       <section className="section-pb">

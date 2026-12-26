@@ -33,7 +33,7 @@ export default function CheckoutPage() {
             Save your <em className="font-normal text-forest-600">mat</em>
           </>
         }
-        intro="Pick a drop-in or Monthly Flow, pay securely through Stripe, and we will see you on Tuesday."
+        intro="Pick a drop-in or Monthly Flow, pay securely through Stripe, and we will see you in class."
       />
 
       <section className="section-pb">

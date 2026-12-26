@@ -6,7 +6,7 @@ import { Reveal, SectionHeading } from '@/components/motion-primitives'
 import { ContactForm, EnquirySection } from '@/sections/Contact'
 import { OtherServices } from '@/sections/Services'
 import {
-  CELEBRATION_INTERESTS,
+  celebrationInterests,
   CELEBRATION_MENU,
   CELEBRATION_OCCASIONS,
 } from '@/data/content'
@@ -53,7 +53,7 @@ function EventFields() {
         <legend className="field-label">What are you drawn to?</legend>
         <p className="field-help !mt-0">Pick as many as you like, or leave it to us.</p>
         <div className="mt-3 flex flex-wrap gap-2">
-          {CELEBRATION_INTERESTS.map((item) => (
+          {celebrationInterests().map((item) => (
             <label key={item} className="cursor-pointer">
               <input type="checkbox" name="x_Interested_in" value={item} className="peer sr-only" />
               <span className="chip !px-4">

@@ -69,7 +69,7 @@ export default function BlogPostPage() {
           </Link>
           <Reveal>
             <p className="mt-4 text-sm text-ink-700/70">
-              {post.tags.join(', ')} · {readingMinutes(post)} min read
+              {[post.tags.join(', '), `${readingMinutes(post)} min read`].filter(Boolean).join(' · ')}
             </p>
             <h1 className="mt-1.5 text-[2.6rem] leading-[1.08] sm:text-5xl">{post.title}</h1>
             <p className="mt-3 text-ink-700/75">

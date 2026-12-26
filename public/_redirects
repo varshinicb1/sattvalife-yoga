@@ -1,6 +1,8 @@
 # Cloudflare Pages redirects. Mirrors the 301s in firebase.json (old WordPress URLs).
 # Keep both files in sync when adding a redirect.
 /shop / 301
+/book /checkout 301
+/join /checkout 301
 /courses /classes 301
 /timetable /classes 301
 /about-us /teachers 301

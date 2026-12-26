@@ -12,6 +12,16 @@
     ],
     "redirects": [
       {
+        "source": "/book",
+        "destination": "/checkout",
+        "type": 301
+      },
+      {
+        "source": "/join",
+        "destination": "/checkout",
+        "type": 301
+      },
+      {
         "source": "/shop",
         "destination": "/",
         "type": 301
@@ -145,12 +155,6 @@
         "source": "/about/",
         "destination": "/teachers",
         "type": 301
-      }
-    ],
-    "rewrites": [
-      {
-        "source": "**",
-        "destination": "/index.html"
       }
     ],
     "headers": [

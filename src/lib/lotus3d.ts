@@ -1,21 +1,21 @@
 /**
- * The gold lotus as a solid object: the logo's own outline pushed out into a relief,
- * lit like polished brass and turned in the light. Plain WebGL, so it adds no library.
- * lotus-relief.webp holds four grey pictures: the surface direction (left-right, up-down)
- * above, the outline and the height below.
+ * The gold lotus as a solid object: the logo's own outline cut from thin brass plate, with
+ * the fine raised rim of a gilt picture frame, curved a little and turned in the light.
+ * Plain WebGL, so it adds no library. lotus-relief.webp holds four grey pictures: the
+ * surface direction (left-right, up-down) above, the outline and the wear in the gold below.
  */
-const COLS = 144
-const ROWS = 78
-const BACKS = 12
+const COLS = 32
+const ROWS = 12
+const BACKS = 10
 
 /* `turn` is in both shaders, so both must give it the same precision or they do not link */
 const VERTEX = `
-attribute vec2 p; uniform sampler2D map; uniform mediump mat3 turn; uniform float layer;
+attribute vec2 p; uniform mediump mat3 turn; uniform float layer;
 varying vec2 uv; varying float back;
 void main() {
-  uv = mix(vec2(.004), vec2(.996), p); back = layer; // clear of the neighbouring picture
-  float z = layer > 0. ? -.011 * layer : texture2D(map, uv * .5 + vec2(.5)).r * .13;
-  vec3 at = turn * vec3((p.x - .5) * 1.72, (.5 - p.y) * .925, z);
+  uv = mix(vec2(.02), vec2(.98), p); back = layer; // each picture has a clear margin round it
+  vec2 q = p - .5;
+  vec3 at = turn * vec3(q.x * 1.72, -q.y * .925, q.x * q.x * .9 - .07 - .0036 * layer);
   float w = 3.4 - at.z;
   gl_Position = vec4(at.x * 3.4, at.y * 3.4 * 1.8, -at.z, w);
 }`
@@ -23,29 +23,30 @@ void main() {
 const FRAGMENT = `
 precision mediump float;
 uniform sampler2D map; uniform mediump mat3 turn; varying vec2 uv; varying float back;
-float bump(float a, float c, float s) { a = (a - c) / s; return exp(-a * a); }
+float part(float a, float b, float l) { return clamp((l - a) / (b - a), 0., 1.); }
 vec3 gold(float l) {
-  vec3 c = mix(vec3(.33,.15,0.), vec3(.60,.40,.075), smoothstep(0., .3, l));
-  c = mix(c, vec3(.80,.57,.165), smoothstep(.3, .56, l));
-  c = mix(c, vec3(.976,.81,.416), smoothstep(.56, .82, l));
-  return mix(c, vec3(1.,.97,.80), smoothstep(.82, 1., l));
+  vec3 c = mix(vec3(.30,.13,0.), vec3(.59,.40,.055), part(0., .32, l));
+  c = mix(c, vec3(.81,.59,.19), part(.32, .58, l));
+  c = mix(c, vec3(.94,.76,.36), part(.58, .82, l));
+  return mix(c, vec3(1.,.94,.70), part(.82, 1., l));
 }
 void main() {
-  float a = smoothstep(.3, .7, texture2D(map, uv * .5 + vec2(0., .5)).r);
+  float a = texture2D(map, uv * .5 + vec2(0., .5)).r;
   if (a < .02) discard;
-  if (back > .5) { gl_FragColor = vec4(gold(.12 + .015 * back) * a, a); return; }
+  if (back > .5) { gl_FragColor = vec4(gold(.33 - .02 * back) * a, a); return; }
   vec2 s = vec2(texture2D(map, uv * .5).r, texture2D(map, uv * .5 + vec2(.5, 0.)).r) * 2. - 1.;
   vec3 n = turn * vec3(s, sqrt(max(0., 1. - dot(s, s))));
-  vec3 r = vec3(2. * n.z * n.xy + vec2(uv.x - .5, .5 - uv.y) * vec2(.35, .55), 0.);
-  float l = .5 + .2 * smoothstep(-.1, .7, r.y) - .24 * bump(r.y, -.42, .27) + .16 * bump(r.y, -.85, .2);
-  l += .55 * bump(r.x, -.38, .3) * bump(r.y, .52, .28) + .3 * bump(r.x, .62, .18) * smoothstep(-.3, .3, r.y);
+  vec2 at = vec2(uv.x - .5, .5 - uv.y);
+  float l = .17 + .56 * max(0., dot(n, vec3(-.46, .62, .64) - vec3(at * vec2(.5, .2), 0.)));
+  l += .5 * pow(clamp(dot(n, vec3(-.27, .36, .89) - vec3(at * vec2(.35, .2), 0.)), 0., 1.), 30.);
+  l += .12 * max(0., -n.y) + texture2D(map, uv * .5 + vec2(.5)).r * .5 - .25;
   gl_FragColor = vec4(gold(clamp(l, 0., 1.)) * a, a);
 }`
 
 /** Returns a function that stops it, or null where WebGL is missing. */
 export function turnLotus(canvas: HTMLCanvasElement, relief: HTMLImageElement, onReady: () => void) {
   const gl = canvas.getContext('webgl', { alpha: true, antialias: true, premultipliedAlpha: true })
-  if (!gl || !gl.getParameter(gl.MAX_VERTEX_TEXTURE_IMAGE_UNITS)) return null
+  if (!gl) return null
 
   const program = gl.createProgram()
   for (const [type, source] of [[gl.VERTEX_SHADER, VERTEX], [gl.FRAGMENT_SHADER, FRAGMENT]] as const) {
@@ -60,7 +61,7 @@ export function turnLotus(canvas: HTMLCanvasElement, relief: HTMLImageElement, o
   gl.useProgram(program)
 
   const points = new Float32Array((COLS + 1) * (ROWS + 1) * 2)
-  const corners = new Uint16Array(COLS * ROWS * 6 + 6)
+  const corners = new Uint16Array(COLS * ROWS * 6)
   for (let y = 0, i = 0; y <= ROWS; y++) for (let x = 0; x <= COLS; x++) {
     points[i++] = x / COLS
     points[i++] = y / ROWS
@@ -71,9 +72,6 @@ export function turnLotus(canvas: HTMLCanvasElement, relief: HTMLImageElement, o
     corners.set([a, b, a + 1, a + 1, b, b + 1], i)
     i += 6
   }
-  // The flat backs need only the four corners of the grid
-  const low = ROWS * (COLS + 1)
-  corners.set([0, low, COLS, COLS, low, low + COLS], corners.length - 6)
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer())
   gl.bufferData(gl.ARRAY_BUFFER, points, gl.STATIC_DRAW)
   gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer())
@@ -87,8 +85,9 @@ export function turnLotus(canvas: HTMLCanvasElement, relief: HTMLImageElement, o
   for (const [key, value] of [
     [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE],
     [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE],
-    [gl.TEXTURE_MIN_FILTER, gl.LINEAR],
+    [gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR],
   ]) gl.texParameteri(gl.TEXTURE_2D, key, value)
+  gl.generateMipmap(gl.TEXTURE_2D)
 
   gl.enable(gl.BLEND)
   gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA)
@@ -111,15 +110,14 @@ export function turnLotus(canvas: HTMLCanvasElement, relief: HTMLImageElement, o
     }
     // Turns by itself, a little further with the scroll, and leans towards a mouse
     lean += (leanTo - lean) * 0.06
-    const y = Math.sin(now / 1900) * 0.5 + (canvas.getBoundingClientRect().top / window.innerHeight - 0.4) * 0.5 + lean
+    const y = Math.sin(now / 1900) * 0.36 + (canvas.getBoundingClientRect().top / window.innerHeight - 0.4) * 0.4 + lean
     const x = Math.sin(now / 2700) * 0.12 + 0.05
     const [cy, sy, cx, sx] = [Math.cos(y), Math.sin(y), Math.cos(x), Math.sin(x)]
     gl.uniformMatrix3fv(turn, false, [cy, sx * sy, -cx * sy, 0, cx, sx, sy, -sx * cy, cx * cy])
     gl.clear(gl.COLOR_BUFFER_BIT)
     for (let back = BACKS; back >= 0; back--) {
       gl.uniform1f(layer, back)
-      if (back) gl.drawElements(gl.TRIANGLES, 6, gl.UNSIGNED_SHORT, (corners.length - 6) * 2)
-      else gl.drawElements(gl.TRIANGLES, corners.length - 6, gl.UNSIGNED_SHORT, 0)
+      gl.drawElements(gl.TRIANGLES, corners.length, gl.UNSIGNED_SHORT, 0)
     }
     if (!ready) {
       ready = true
@@ -128,7 +126,7 @@ export function turnLotus(canvas: HTMLCanvasElement, relief: HTMLImageElement, o
   }
 
   const onMove = (e: PointerEvent) => {
-    if (e.pointerType === 'mouse') leanTo = (e.clientX / window.innerWidth - 0.5) * 0.6
+    if (e.pointerType === 'mouse') leanTo = (e.clientX / window.innerWidth - 0.5) * 0.5
   }
   window.addEventListener('pointermove', onMove, { passive: true })
   const seen = new IntersectionObserver(([entry]) => {

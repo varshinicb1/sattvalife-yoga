@@ -179,13 +179,13 @@
      Every other action is an outline (btn-ghost-light on dark bands). Gold stays
      as the hover, current-page and selected-chip tint the client asked for. */
   .btn-primary {
-    @apply btn bg-metal border border-[#A8711A]/70 text-ink-950 hover:brightness-[1.07];
+    @apply btn bg-metal border border-[#7A4C0B]/80 text-ink-950 hover:brightness-[1.07];
   }
   .btn-outline {
-    @apply btn border border-forest-900/20 bg-white/50 text-ink-800 shadow-[inset_0_1px_0_rgb(255_255_255/0.9)] hover:bg-metal hover:border-[#A8711A]/70 hover:text-ink-950;
+    @apply btn border border-forest-900/20 bg-white/50 text-ink-800 shadow-[inset_0_1px_0_rgb(255_255_255/0.9)] hover:bg-metal hover:border-[#7A4C0B]/80 hover:text-ink-950;
   }
   .btn-ghost-light {
-    @apply btn border border-white/30 bg-white/[0.14] text-cream-50 shadow-[inset_0_1px_0_rgb(255_255_255/0.35)] hover:bg-metal hover:border-[#A8711A]/70 hover:text-ink-950;
+    @apply btn border border-white/30 bg-white/[0.14] text-cream-50 shadow-[inset_0_1px_0_rgb(255_255_255/0.35)] hover:bg-metal hover:border-[#7A4C0B]/80 hover:text-ink-950;
   }
 
   /* Pill used for filters and checkbox/radio options. Hover = gold tint, selected = gold capsule. */
@@ -410,15 +410,15 @@
   /* ───── Polished gold, sampled from real gilding (dark #734100 to glint #FFED99) ─────
      bg-metal fills, text-metal letters, rule-metal lines. Flat amber is for small marks only. */
   .bg-metal {
-    background-color: #D9A33C;
-    background-image: linear-gradient(174deg, #F8DE94 0%, #EBC364 20%, #D9A33C 50%, #CB922D 74%, #E3B24F 100%);
-    box-shadow: inset 0 1px 0 rgb(255 247 214 / 0.8), inset 0 -1px 0 rgb(115 65 0 / 0.35), 0 2px 6px rgb(60 38 4 / 0.18);
+    background-color: #D29A35;
+    background-image: linear-gradient(100deg, #D9A441 0%, #E3B454 22%, #D19A36 48%, #C68D2A 68%, #DBA845 100%);
+    box-shadow: inset 0 0 0 1px rgb(255 226 140 / 0.55), 0 1px 2px rgb(60 38 4 / 0.28);
   }
   .text-metal {
     color: #F0CB78;
     padding-bottom: 0.14em;
     margin-bottom: -0.14em;
-    background-image: linear-gradient(102deg, #F5D78A 0%, #E2AF4B 20%, #FCE9AE 38%, #E8BB5C 56%, #DDA741 72%, #F7DB92 90%, #E6B655 100%);
+    background-image: linear-gradient(102deg, #E9BE62 0%, #DDAA45 24%, #F2D083 42%, #DFAE4C 62%, #D7A23C 78%, #EBC36B 100%);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;

@@ -84,7 +84,7 @@ See [DEPLOYMENT.md](DEPLOYMENT.md) for the steps.
 Needs the owner or client:
 
 - Fix GitHub billing, then add the `CLOUDFLARE_API_TOKEN` repository secret (above).
-- Mail: `mail.sattvalife.yoga` is a *proxied* Cloudflare record, so mail apps cannot connect to it. The drafted change and its undo are in [docs/MAIL-DNS.md](docs/MAIL-DNS.md). It is a mail record, so agents must not change it without the owner's yes.
+- Mail: `mail.sattvalife.yoga` was changed to DNS only on 2026-12-26 with the owner's yes, so mail apps can connect; undo is in [docs/MAIL-DNS.md](docs/MAIL-DNS.md). Someone still has to try it in a mail app. The mail server's certificate ends on 2027-01-05: check that Bluehost renewed it. Mail records must not be changed without the owner's yes.
 - Stripe live switch: the client's steps are in [docs/STRIPE.md](docs/STRIPE.md). Until live links are in place, sattvalife.yoga offers WhatsApp booking instead of a payment page that declines real cards.
 - Forms and email to `info@sattvalife.yoga` were tested on 2026-12-26: the mail server accepted the test alert. Someone still has to confirm they can open that inbox.
 - One client flyer ("Authentic Yoga for modern life") has a QR code for `sattvalife-yoga.web.app`, the Firebase copy, which shows an older site until billing is fixed. Reprint it with a code for https://sattvalife.yoga.

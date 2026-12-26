@@ -1,8 +1,12 @@
-# Mail record change for sattvalife.yoga (drafted, not applied)
+# Mail record change for sattvalife.yoga (applied 2026-12-26)
 
-Checked with read-only lookups on 2026-12-26. Nobody has changed a record. This is a mail record: apply it only with the owner's yes.
+**Applied on 2026-12-26 with the owner's yes.** Checked afterwards: `mail.sattvalife.yoga` resolves to 162.214.81.12, the MX record is unchanged and no longer goes through a stand-in name, the website, webmail and cPanel still load, and a test email sent after the change was accepted by the mail server. The server's certificate covers `mail.sattvalife.yoga` and ends on 2027-01-05; check that Bluehost has renewed it by then.
 
-## What is wrong
+Not checked: signing in from a mail app, because mail ports are blocked where the checks ran.
+
+The rest of this page is the plan as it was drafted.
+
+## What was wrong
 
 `mail.sattvalife.yoga` is an A record to the Bluehost server (162.214.81.12) with the Cloudflare proxy **on**. The proxy carries web traffic only, not mail.
 

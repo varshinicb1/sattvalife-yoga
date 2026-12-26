@@ -47,7 +47,7 @@ export const RATING = {
 
 export const WELCOME = {
   title: 'Welcome to Sattvalife Yoga',
-  body: 'Sattvalife offers personalised yoga classes in Leicester, suitable for small groups and individuals. We also work with companies and corporate to integrate wellness practices into the workplace. We believe yoga has the power to improve anyone’s quality of life, regardless of age or physical ability. We endeavour to learn more about our students and offer them a personalised yoga class that fits their schedule, needs and abilities. Our core objective is to spread awareness among everyone and share its boundless boon.',
+  body: 'Sattvalife offers personalised yoga classes in Leicester, suitable for small groups and individuals. We also work with companies and organisations to integrate wellness practices into the workplace. We believe yoga has the power to improve anyone’s quality of life, regardless of age or physical ability. We endeavour to learn more about our students and offer them a personalised yoga class that fits their schedule, needs and abilities. Our core objective is to spread awareness among everyone and share its boundless boon.',
 }
 
 export const VINYASA = {
@@ -73,7 +73,7 @@ export const JOURNEY = {
   quote: 'Yoga reminds me that everything is connected so we must live, act, and breathe with awareness.',
   title: 'Find What Feels Good',
   body: [
-    'Workout fads come and go, but virtually no other exercise program is as enduring as yoga. It’s been around for more than 5,000 years.',
+    'Workout fads come and go, but virtually no other exercise programme is as enduring as yoga. It’s been around for more than 5,000 years.',
     'Yoga does more than burn calories and tone muscles. It’s a total mind-body workout that combines strengthening and stretching poses with deep breathing and meditation or relaxation.',
   ],
   stats: ['Breathing', 'Metabolism', 'Flexibility', 'Toned Muscles'],
@@ -106,7 +106,7 @@ export const COURSES: Course[] = [
       'Mats and props provided',
     ],
     focus: ['Back', 'Belly', 'Breath'],
-    benefits: ['Improved back strength', 'Toned belly & improved digestion', 'Deeper, relaxed, corrective breathing'],
+    benefits: ['Improved back strength', 'Toned belly & stronger core', 'Deeper, slower, more relaxed breathing'],
   },
   {
     id: 'monthly',
@@ -121,7 +121,7 @@ export const COURSES: Course[] = [
       'Wellness tips and habit-building support',
     ],
     focus: ['Back', 'Belly', 'Breath'],
-    benefits: ['Improved back strength', 'Toned belly & improved digestion', 'Deeper, relaxed, corrective breathing'],
+    benefits: ['Improved back strength', 'Toned belly & stronger core', 'Deeper, slower, more relaxed breathing'],
     popular: true,
   },
   {
@@ -157,7 +157,7 @@ export interface Venue {
 
 export const TIMETABLE: { title: string; subtitle: string; venues: Venue[] } = {
   title: 'Class Timetable',
-  subtitle: 'Join our program',
+  subtitle: 'Join our programme',
   venues: [
     {
       id: 'tue',
@@ -236,7 +236,7 @@ export const ONLINE = {
 /**
  * "Find your practice" — the six services the client's brief names.
  *
- * Only Yoga and Corporate Wellness have a published price and a schedule, so
+ * Only Yoga and Sattvalife@Work have a published price and a schedule, so
  * only those two carry a booking route. The other four are things Sattvalife
  * genuinely offers (they already appear in the celebrations menu and as private
  * sessions) but has not priced as standing classes, so they route to the
@@ -295,7 +295,7 @@ export const PRACTICES: Practice[] = [
   },
   {
     id: 'corporate',
-    name: 'Corporate Wellness',
+    name: 'Sattvalife@Work',
     text: 'Classes and workshops curated to your organisation’s needs, in Leicestershire, London and UK wide.',
     to: '/corporate',
     cta: 'Request a proposal',
@@ -319,7 +319,7 @@ export const INSTRUCTORS: Instructor[] = [
     image: '/images/opt/amisha-800.webp',
     imageSmall: '/images/opt/amisha-480.webp',
     quote: 'Yoga changed my life by helping me fall in love with my imperfect self.',
-    bio: 'As a teenager I was already pondering upon the meaning of life. My curiosity towards life and a constant push from my father led me to learn yoga for my personal development. Little did I know that I will take it up as a full time profession immediately after completing my degree. Yoga changed my life by helping me fall in love with my imperfect self, discover my inner strength and truly appreciate everything in and around me. With a strong desire to share this knowledge and to help people discover their inner strength, I created Sattvalife yoga where people can trek on a journey of self discovery like never before. Come and join me in this journey!',
+    bio: 'As a teenager I was already pondering upon the meaning of life. My curiosity towards life and a constant push from my father led me to learn yoga for my personal development. Little did I know that I would take it up as a full-time profession immediately after completing my degree. Yoga changed my life by helping me fall in love with my imperfect self, discover my inner strength and truly appreciate everything in and around me. With a strong desire to share this knowledge and to help people discover their inner strength, I created Sattvalife yoga where people can trek on a journey of self discovery like never before. Come and join me in this journey!',
   },
   {
     name: 'Nish Soni',
@@ -332,18 +332,18 @@ export const INSTRUCTORS: Instructor[] = [
 ]
 
 export const CORPORATE = {
-  title: 'Sattvalife @Work',
+  title: 'Sattvalife@Work',
   tagline: 'Get traditional with yoga. It works at the workplace too.',
   body: 'At Sattvalife we take great pride in helping companies embrace a fitness culture amongst their employees with the help of regular yoga sessions within the company premises. Our yoga instructors are very popular with companies who want regular yoga sessions for their employees. We recently started conducting sessions for the employees of UK-based company NEXT in Leicester. Our sessions amp up with hybrid stretches and relaxation techniques that help desk-bound employees banish aches and pains, and understand chair ergonomics and fitness tips for daily office routines.',
   offersTitle: 'What we offer',
   offersIntro: 'Quality teaching and knowledge sharing of age-old, proven techniques for physical and mental wellbeing at work, through:',
   offers: [
-    'Specialised online programs for employees',
+    'Specialised online programmes for employees',
     'Workshops and webinars with expert teachers from India',
     'Well-tailored programmes',
     'Regular & traditional yoga practice',
-    'Attention to physical, mental & emotional well-being',
-    'Focus on long term habit-building, not short-term promises',
+    'Attention to physical, mental & emotional wellbeing',
+    'Focus on long-term habit-building, not short-term promises',
     'Consistent, tangible results in workforce happiness and productivity',
   ],
   images: [
@@ -421,7 +421,7 @@ export interface BlogPost {
 export const FOCUS_AREAS = {
   title: '3 Key Focus Areas',
   areas: ['Back', 'Belly', 'Breath'],
-  benefits: ['Improved back strength', 'Toned belly & improved digestion', 'Deeper, relaxed, corrective breathing'],
+  benefits: ['Improved back strength', 'Toned belly & stronger core', 'Deeper, slower, more relaxed breathing'],
 }
 
 export const FAQS: { q: string; a: string }[] = [
@@ -475,12 +475,12 @@ export const CELEBRATION_MENU: { group: string; note: string; items: string[] }[
   {
     group: 'Mindfulness & sound',
     note: 'Slower, restorative practices that work beautifully to close an event.',
-    items: ['Soundbath meditation', 'Breathwork', 'Candle meditation'],
+    items: ['Sound bath meditation', 'Breathwork', 'Candle meditation'],
   },
   {
     group: 'Nourishment',
     note: 'Added on request, so your guests have something to enjoy afterwards.',
-    items: ['Healthy nibbles', 'Detox shots', 'Seasonal mocktails'],
+    items: ['Healthy nibbles', 'Fresh juice shots', 'Seasonal mocktails'],
   },
 ]
 
@@ -504,15 +504,15 @@ export const EVENT_OFFERINGS: EventOffering[] = [
 export const REGISTRATION_FORM = {
   fields: [
     { label: 'Registering for', type: 'radio', options: ['Self', 'Someone else'] },
-    { label: 'Have you practiced yoga before?', type: 'radio', options: ['Yes', 'No'] },
+    { label: 'Have you practised yoga before?', type: 'radio', options: ['Yes', 'No'] },
     { label: 'If yes specify when and how long for?', type: 'text' },
     { label: 'Any past surgeries or illness not mentioned?', type: 'text' },
     { label: 'Additional notes / information', type: 'textarea' },
   ],
   painAreas: ['Neck', 'Shoulders', 'Elbows', 'Hands', 'Wrists', 'Hips', 'Lower Back', 'Upper Back', 'Knees', 'Feet', 'Other'],
   waiver: [
-    "If at any time during the class, you feel discomfort or strain, gently come out of the posture. You may rest at anytime during the class. It is important in yoga that you listen to your body, and respect its limits on any given day.",
-    "I understand that yoga is not a substitute for medical attention, examination, diagnosis, or treatment. I should consult a physician prior to beginning any activity program, including yoga. I recognise that it is my responsibility to notify my teacher of any serious illness or injury before yoga class. I will not perform any postures to the extent of the strain or pain.",
+    "If at any time during the class, you feel discomfort or strain, gently come out of the posture. You may rest at any time during the class. It is important in yoga that you listen to your body, and respect its limits on any given day.",
+    "I understand that yoga is not a substitute for medical attention, examination, diagnosis, or treatment. I should consult a physician prior to beginning any activity programme, including yoga. I recognise that it is my responsibility to notify my teacher of any serious illness or injury before yoga class. I will not perform any postures to the extent of the strain or pain.",
     "I accept that neither the instructor, nor the hosting facility, is liable for any injury, or any damages, to person or property, resulting from the taking of the class. Those under 18 years of age must have this form signed by a parent or guardian.",
   ],
   /**
@@ -555,7 +555,7 @@ export const BLOG_POSTS: BlogPost[] = [
     image: '/images/opt/daisies-1200.webp',
     tags: ['Meditation', 'Mindfulness'],
     content: [
-      'Yoga and meditation have become increasingly popular in the Western world, with practitioners praising their psychological and physical benefits. Current research suggests these ancient practices can boost overall well-being and resilience to stress factors.',
+      'Yoga and meditation have become increasingly popular in the Western world, with practitioners praising their psychological and physical benefits. Current research suggests these ancient practices can boost overall wellbeing and resilience to stress factors.',
       'Meditation is one of the main principles of yoga: a reliable method for achieving mental clarity and health. There are various meditation exercises designed for both advanced and beginner yoga students. It is essential to carefully analyse each technique to maximise results.',
       'Contrary to popular belief, meditation is not something that "comes naturally and cannot be taught." Timing matters: meditate either in the morning or late in the evening, when the atmosphere is charged with a high level of spiritual energy.',
       'Six tips for effective meditation: (1) Free your mind of all worries before starting. (2) Find a quiet place where you are not likely to be disturbed. (3) Choose the same time and same place for your routine. (4) Focus on meditation; do not let your mind wander. (5) Follow a pattern when breathing. (6) Keep your head, back, and neck in a perfect straight line.',

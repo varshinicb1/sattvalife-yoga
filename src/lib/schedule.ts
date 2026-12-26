@@ -97,9 +97,12 @@ const LONDON_TZ = [
   'END:VTIMEZONE',
 ]
 
-/** Builds an .ics file for a weekly recurring class starting on `first`. */
-export function buildIcs(venue: Venue, first: Date): string {
-  const end = atTime(first, venue.end)
+/**
+ * Builds an .ics file for one class. It does not repeat: a weekly entry would stay
+ * in people's calendars after a class is cancelled or the timetable changes.
+ */
+export function buildIcs(venue: Venue, date: Date): string {
+  const end = atTime(date, venue.end)
   const lines = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
@@ -108,11 +111,10 @@ export function buildIcs(venue: Venue, first: Date): string {
     'METHOD:PUBLISH',
     ...LONDON_TZ,
     'BEGIN:VEVENT',
-    `UID:${sessionId(venue, first)}@sattvalife.yoga`,
+    `UID:${sessionId(venue, date)}@sattvalife.yoga`,
     `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, '').split('.')[0]}Z`,
-    `DTSTART;TZID=Europe/London:${icsLocal(first)}`,
+    `DTSTART;TZID=Europe/London:${icsLocal(date)}`,
     `DTEND;TZID=Europe/London:${icsLocal(end)}`,
-    'RRULE:FREQ=WEEKLY',
     `SUMMARY:${icsEscape(`Sattvalife Yoga: ${venue.day} Vinyasa flow`)}`,
     `LOCATION:${icsEscape(`${venue.hall}, ${venue.postcode}`)}`,
     `DESCRIPTION:${icsEscape('Bring water and comfortable clothes. Mats and props are provided. Book at https://sattvalife.yoga/classes')}`,
@@ -127,12 +129,12 @@ export function buildIcs(venue: Venue, first: Date): string {
   return lines.join('\r\n')
 }
 
-export function downloadIcs(venue: Venue, first: Date) {
-  const blob = new Blob([buildIcs(venue, first)], { type: 'text/calendar;charset=utf-8' })
+export function downloadIcs(venue: Venue, date: Date) {
+  const blob = new Blob([buildIcs(venue, date)], { type: 'text/calendar;charset=utf-8' })
   const url = URL.createObjectURL(blob)
   const a = document.createElement('a')
   a.href = url
-  a.download = `sattvalife-${venue.day.toLowerCase()}-yoga.ics`
+  a.download = `sattvalife-yoga-${sessionId(venue, date)}.ics`
   document.body.appendChild(a)
   a.click()
   a.remove()

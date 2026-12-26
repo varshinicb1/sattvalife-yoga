@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useState } from 'react'
 import { Link } from 'react-router'
 import { CalendarPlus, Check, Clock, MapPin, Plus, Ticket, Users } from 'lucide-react'
 import PageHero from '@/components/PageHero'
@@ -9,11 +9,13 @@ import Photo from '@/components/Photo'
 import { PHOTOS } from '@/data/photos'
 import { openBooking } from '@/lib/bookingStore'
 import UpcomingClasses from '@/components/UpcomingClasses'
-import { downloadIcs, formatDuration, formatRange, formatSessionDate, nextSessions, relativeDay } from '@/lib/schedule'
+import CancelledDates from '@/components/CancelledDates'
+import { comingClasses, useClassDates } from '@/lib/classDates'
+import { downloadIcs, formatDuration, formatRange, formatSessionDate, relativeDay } from '@/lib/schedule'
 
 function ClassRow({ entry, index }: { entry: ClassEntry; index: number }) {
   const venue = TIMETABLE.venues.find((v) => v.id === entry.venueId)!
-  const sessions = useMemo(() => nextSessions(venue, 3), [venue])
+  const { going: sessions, cancelled } = comingClasses(venue, 3, useClassDates())
   const slot = entry.photo
   /* No empty placeholder panel: the photo column only exists once a real photo does. */
   const hasPhoto = Boolean(PHOTOS[slot].src)
@@ -33,12 +35,21 @@ function ClassRow({ entry, index }: { entry: ClassEntry; index: number }) {
             <Users className="h-4 w-4 text-amber-600" strokeWidth={1.8} />
             Small group, personal attention
           </p>
-          <p className="mt-6 rounded-2xl bg-cream-100/80 px-4 py-3 text-sm text-ink-700 lg:mt-auto">
-            Next class <span className="font-semibold text-ink-900">{relativeDay(sessions[0])}</span>
-            <span className="block text-ink-700/70">
-              Then {sessions.slice(1).map((d) => formatSessionDate(d, { day: 'numeric', month: 'short' })).join(', ')}
-            </span>
-          </p>
+          <div className="mt-6 rounded-2xl bg-cream-100/80 px-4 py-3 text-sm text-ink-700 lg:mt-auto">
+            {sessions.length > 0 ? (
+              <p>
+                Next class <span className="font-semibold text-ink-900">{relativeDay(sessions[0])}</span>
+                {sessions.length > 1 && (
+                  <span className="block text-ink-700/70">
+                    Then {sessions.slice(1).map((d) => formatSessionDate(d, { day: 'numeric', month: 'short' })).join(', ')}
+                  </span>
+                )}
+              </p>
+            ) : (
+              <p>New dates are coming soon.</p>
+            )}
+            <CancelledDates dates={cancelled} />
+          </div>
         </div>
 
         <div className="grid gap-5 border-t border-forest-900/[0.07] px-6 pb-6 pt-6 sm:px-8 lg:border-l lg:border-t-0 lg:px-8 lg:py-8">
@@ -90,10 +101,12 @@ function ClassRow({ entry, index }: { entry: ClassEntry; index: number }) {
             <button type="button" onClick={() => openBooking({ courseId: 'dropIn', venueId: venue.id })} className="btn-primary !tracking-[0.08em]">
               BOOK NOW
             </button>
-            <button type="button" onClick={() => downloadIcs(venue, sessions[0])} className="btn-outline">
-              <CalendarPlus className="h-4 w-4" strokeWidth={1.8} />
-              Add to calendar
-            </button>
+            {sessions.length > 0 && (
+              <button type="button" onClick={() => downloadIcs(venue, sessions[0])} className="btn-outline">
+                <CalendarPlus className="h-4 w-4" strokeWidth={1.8} />
+                Add to calendar
+              </button>
+            )}
           </div>
         </div>
       </article>

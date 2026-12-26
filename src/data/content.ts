@@ -182,7 +182,7 @@ export interface ClassEntry {
   venueId: Venue['id']
   price: number
   priceNote: string
-  /** How a place is held. No live seat count: bookings go through Stripe, not a seat map. */
+  /** How a place is held. Places left are shown when booking, once the studio sets a limit. */
   availability: string
   /** Named, not derived from the id: a new class without a slot would otherwise 404 the lookup. */
   photo: PhotoKey
@@ -512,6 +512,15 @@ export const REGISTRATION_FORM = {
     "I understand that yoga is not a substitute for medical attention, examination, diagnosis, or treatment. I should consult a physician prior to beginning any activity program, including yoga. I recognise that it is my responsibility to notify my teacher of any serious illness or injury before yoga class. I will not perform any postures to the extent of the strain or pain.",
     "I accept that neither the instructor, nor the hosting facility, is liable for any injury, or any damages, to person or property, resulting from the taking of the class. Those under 18 years of age must have this form signed by a parent or guardian.",
   ],
+  /**
+   * The exact words beside each tick box. They are stored with the visitor's
+   * answer, so keep the page showing these strings and nothing else.
+   */
+  consents: {
+    waiver: 'I have read and agree to the waiver above and the terms & conditions.',
+    health: 'I consent to Sattvalife Yoga storing the health information I have given, only to keep me safe in class. See our privacy policy.',
+    guardian: 'I am the parent or legal guardian of the person named above, who is under 18, and I agree to all of this on their behalf.',
+  },
   photoConsent: 'I give consent for any pictures or videos taken during the class to be used for Sattvalife Yoga promotion.',
 }
 

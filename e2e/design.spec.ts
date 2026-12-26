@@ -20,7 +20,7 @@ test('the first screen introduces the brand, not a sale, and the page has one bo
 })
 
 const SERVICE_PAGES = SERVICES.map((s) => servicePath(s.slug))
-const PAGES = ['/', '/classes', '/checkout', '/contact', '/services', ...SERVICE_PAGES, '/teachers', '/reviews', '/blog', '/blog/yoga-and-meditation', '/privacy', '/terms', '/cookies', '/accessibility', '/posture-lab', '/registration']
+const PAGES = ['/', '/classes', '/checkout', '/contact', '/services', ...SERVICE_PAGES, '/teachers', '/reviews', '/blog', '/blog/yoga-and-meditation', '/privacy', '/terms', '/cookies', '/accessibility', '/posture-lab', '/registration', '/feedback']
 
 test('no page scrolls sideways, uses tiny text or spends gold on anything but booking', async ({ page }) => {
   for (const path of PAGES) {

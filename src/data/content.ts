@@ -734,3 +734,17 @@ export const BLOG_POSTS: BlogPost[] = [
     ],
   },
 ]
+
+/** The feedback page. */
+export const FEEDBACK = {
+  title: 'Tell us how it was',
+  intro: 'Been to a class or an event with us? Your feedback goes straight to Amisha and Nish.',
+  question: 'What did you enjoy, and what could be better?',
+  hint: 'A sentence or two is plenty.',
+  ratings: ['Loved it', 'Good', 'Fine', 'Could be better'],
+  thanks: 'Your feedback is with Amisha and Nish. If you asked a question, they will reply by email.',
+  privateTitle: 'Just between us',
+  privacy: 'What you write here is private. We will not publish it without asking you first.',
+  publicTitle: 'Rather share it with everyone?',
+  publicText: 'Reviews on Google help other people find us.',
+}

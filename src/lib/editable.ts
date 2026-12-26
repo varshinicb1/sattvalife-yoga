@@ -37,6 +37,7 @@ const TITLES: Record<string, string> = {
   VINYASA: 'About Vinyasa',
   JOURNEY: 'Our journey',
   WELCOME: 'Welcome',
+  FEEDBACK: 'Feedback page',
   REGISTRATION_FORM: 'Registration form',
 }
 

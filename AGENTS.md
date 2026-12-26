@@ -81,7 +81,8 @@ Needs the owner or client:
 - Fix GitHub billing, then add the `CLOUDFLARE_API_TOKEN` repository secret (above).
 - Mail: `mail.sattvalife.yoga` is a *proxied* Cloudflare record, so mail apps cannot connect to it. The drafted change and its undo are in [docs/MAIL-DNS.md](docs/MAIL-DNS.md). It is a mail record, so agents must not change it without the owner's yes.
 - Stripe live switch: the client's steps are in [docs/STRIPE.md](docs/STRIPE.md). Until live links are in place, sattvalife.yoga offers WhatsApp booking instead of a payment page that declines real cards.
-- Send a test form from https://sattvalife.yoga and confirm it arrives. (The CMS Worker answers CORS with `Access-Control-Allow-Origin: *`, checked 2026-12-01, so no allow-list change is needed.)
+- Forms and email to `info@sattvalife.yoga` were tested on 2026-12-26: the mail server accepted the test alert. Someone still has to confirm they can open that inbox.
+- One client flyer ("Authentic Yoga for modern life") has a QR code for `sattvalife-yoga.web.app`, the Firebase copy, which shows an older site until billing is fixed. Reprint it with a code for https://sattvalife.yoga.
 - Add the domain to Google Search Console and submit `/sitemap.xml`.
 - Content still missing: TikTok and YouTube URLs (`SOCIALS` in `content.ts`), real photos for the first screen, sound bath and private sessions (slots marked `stock` in `photos.ts`) and the weekly classes (`src: null`). The admin app's "pose image" is no longer shown: the Back, Belly and Breath cards are text only.
 

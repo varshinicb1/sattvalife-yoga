@@ -44,6 +44,8 @@ Static single-page app. No server code in this repo.
 - Palette: warm cream background, olive green, one warm gold for logo, buttons and capsules (gold capsule on hover), dark brown text rather than black. Gold trident (trishul) logo; SVGs in `public/`.
 - Positioning: "Mind-Body Mastery & Purposeful Living - Anywhere in the World". Guiding line: "You don't have to fit yoga. We help yoga fit into your life." Flyer lines: "Reset Lifestyle with Modern Yoga", "Move · Breathe · Be well". Do **not** use "Stop Worrying, Start Living".
 - Classes: the Thursday Thurnby class is retired. The only weekly class is Oadby, Tuesday 6:30-7:30pm, Trinity Methodist Church. Elsewhere say new classes are coming soon and invite sign-ups.
+- The workplace service has one name everywhere: Sattvalife@Work.
+- British spelling. No medical or healing claims (no "detox", "healing", "improves digestion"). Posture Lab text stays in plain words.
 - Real photos and real Google reviews only. No stock imagery, no made-up testimonials. No prices on celebration/event flyers.
 - Social icons in their original brand colours, no white discs, no floating social sidebar. Include Google Reviews.
 - Keep: dismissible newsletter popup with consent (shown once per browser, never while booking, paying or in the Posture Lab), sticky Book Now, a home link always reachable.

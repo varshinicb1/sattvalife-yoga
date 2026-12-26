@@ -59,7 +59,7 @@ Static single-page app. No server code in this repo.
 See [DEPLOYMENT.md](DEPLOYMENT.md) for the steps.
 
 - https://sattvalife.yoga serves `master` from Cloudflare Pages (first deployed by hand from a session on 2026-12-01; `www` 301s to the apex). The old WordPress site no longer answers on the domain.
-- Since 2026-12-26 GitHub Actions starts no jobs: the owner's GitHub account is locked for billing. Until that is fixed no merge deploys anything, to either host. The 2026-12-26 releases (PRs 13 to 18) were tested and deployed to Cloudflare Pages by hand, with the command in DEPLOYMENT.md. The Firebase copy still shows the older site.
+- Since 2026-12-26 GitHub Actions starts no jobs: the owner's GitHub account is locked for billing. Until that is fixed no merge deploys anything, to either host. The 2026-12-26 releases (PRs 13 to 18 and 22) were tested and deployed to Cloudflare Pages by hand, with the command in DEPLOYMENT.md. The Firebase copy still shows the older site.
 - After billing is fixed, the Cloudflare workflow also needs the repository secret `CLOUDFLARE_API_TOKEN`.
 
 ## Open work

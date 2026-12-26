@@ -1,10 +1,12 @@
-import { useState } from 'react'
-import { m, useReducedMotion } from 'framer-motion'
+import { useRef } from 'react'
+import { m, useReducedMotion, useScroll, useTransform } from 'framer-motion'
 import { ArrowDown } from 'lucide-react'
-import { Footage, FootageToggle } from '@/components/Footage'
+import { Relit } from '@/components/Rooms'
 import Photo from '@/components/Photo'
 import { RATING, STORY } from '@/data/content'
+import { PHOTOS } from '@/data/photos'
 import { useCmsContent } from '@/hooks/useCmsContent'
+import { useMotionOk } from '@/hooks/useMotionOk'
 import { GoogleG, Stars } from '@/components/motion-primitives'
 
 const EASE = [0.22, 1, 0.36, 1] as const
@@ -13,50 +15,58 @@ const EASE = [0.22, 1, 0.36, 1] as const
  * The first screen says what Sattvalife is, not what it sells: the client asked
  * for a brand home page rather than a booking page (26 December 2026). Booking
  * stays one tap away in the menu bar, which never scrolls out of sight.
- * The photograph is the heroPortrait slot in photos.ts.
+ * The picture is the heroPortrait slot in photos.ts; as the page scrolls, its
+ * sunlight moves across the floor.
  */
 export default function Hero() {
   const { brand } = useCmsContent()
   const reduce = useReducedMotion()
-  const [paused, setPaused] = useState(false)
+  const motionOk = useMotionOk()
+  const room = useRef<HTMLElement>(null)
+  const { scrollYProgress } = useScroll({ target: room, offset: ['start start', 'end start'] })
+  const late = useTransform(scrollYProgress, [0.04, 0.6], [0, 1])
+  const { scene } = PHOTOS.heroPortrait
 
-  /* The headline and photo are what the page is measured on, so they slide but are never hidden. */
+  /* The headline is what the page is measured on, so it slides but is never hidden. */
   const enter = reduce ? {} : { initial: { y: 14 }, animate: { y: 0 }, transition: { duration: 0.8, ease: EASE } }
 
   return (
-    <section className="pt-[calc(84px+env(safe-area-inset-top))]">
-      <div className="container-page pt-1 sm:pt-3">
-        <div className="grid overflow-hidden rounded-[2rem] bg-gradient-to-br from-forest-100/80 via-cream-100/70 to-cream-200/60 sm:rounded-[2.5rem] lg:grid-cols-[1.25fr_0.75fr] lg:items-center lg:gap-10 lg:p-10 xl:p-12">
-          <div className="relative aspect-video w-full overflow-hidden sm:aspect-[2/1] lg:order-2 lg:aspect-[4/5] lg:max-h-[34rem] lg:rounded-[999px_999px_1.5rem_1.5rem] lg:shadow-lift">
-            <Photo slot="heroPortrait" priority className="!aspect-auto h-full w-full" />
-            <Footage slot="heroPortrait" paused={paused} />
-            <FootageToggle slot="heroPortrait" paused={paused} onToggle={() => setPaused((p) => !p)} className="bottom-3 right-3 lg:bottom-4 lg:right-4" />
-          </div>
+    <section ref={room} className="room min-h-[min(100svh,46rem)] sm:min-h-[min(100svh,60rem)]">
+      <Photo slot="heroPortrait" priority tall className="room-picture" imgClassName="object-[60%_100%] sm:object-[70%_60%]" />
+      {motionOk && (
+        <m.div aria-hidden="true" className="room-picture" style={{ opacity: late }}>
+          <Relit slot="heroPortrait" tall className="object-[60%_100%] sm:object-[70%_60%]" />
+        </m.div>
+      )}
+      <div
+        aria-hidden="true"
+        className={`room-veil ${
+          scene
+            ? 'bg-[linear-gradient(180deg,rgb(38_42_24/0.66),rgb(38_42_24/0.46)_46%,transparent_68%)] sm:bg-[linear-gradient(100deg,rgb(38_42_24/0.66),rgb(38_42_24/0.36)_40%,transparent_64%),linear-gradient(180deg,rgb(38_42_24/0.5),transparent_150px)]'
+            : 'bg-[linear-gradient(180deg,rgb(38_42_24/0.75),rgb(38_42_24/0.45))] sm:bg-[linear-gradient(100deg,rgb(38_42_24/0.8),rgb(38_42_24/0.3)_70%)]'
+        }`}
+      />
 
-          <m.div {...enter} className="px-5 pb-6 pt-4 sm:px-10 sm:pb-9 sm:pt-7 lg:p-0">
-            <p className="font-serif text-base italic text-forest-600 sm:text-xl">{brand.tagline}</p>
-            <h1 className="mt-1.5 pb-1 text-[2rem] leading-[1.08] tracking-[-0.02em] xs:text-[2.2rem] sm:mt-3 sm:text-6xl lg:text-[4.25rem] lg:leading-[1.04]">{STORY.hero.title}</h1>
-            <p className="mt-3 max-w-[48ch] text-base leading-relaxed text-ink-700 sm:mt-4 sm:text-xl sm:leading-relaxed">{STORY.hero.text}</p>
+      <div className="container-page flex flex-1 flex-col pt-[calc(92px+env(safe-area-inset-top))] sm:justify-center sm:pb-[20svh]">
+        <m.div {...enter} className="max-w-[46rem]">
+          <p className="text-base italic text-cream-100 sm:text-xl">{brand.tagline}</p>
+          <h1 className="mt-1.5 text-[2.7rem] leading-[1.02] xs:text-[3rem] sm:mt-3 sm:text-7xl lg:text-[5.25rem]">{STORY.hero.title}</h1>
+          <p className="mt-3 max-w-[46ch] text-base text-cream-50 sm:mt-5 sm:text-lg">{STORY.hero.text}</p>
 
-            <a href="#sattva" className="btn-outline btn-lg mt-5 sm:mt-6">
+          <div className="mt-4 flex flex-col items-start gap-4 sm:mt-7 sm:flex-row sm:items-center sm:gap-7">
+            <a href="#sattva" className="btn-ghost-light btn-lg">
               {STORY.hero.cta}
               <ArrowDown className="h-4 w-4" />
             </a>
-
-            <a
-              href={RATING.googleUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="group mt-5 flex w-fit items-center gap-2.5 text-sm font-medium text-ink-700"
-            >
+            <a href={RATING.googleUrl} target="_blank" rel="noreferrer" className="group flex w-fit items-center gap-2.5 text-sm text-cream-50">
               <GoogleG className="h-5 w-5" />
               <Stars className="h-3.5 w-3.5" label={`Rated ${RATING.value} out of 5 on Google`} />
-              <span className="group-hover:text-amber-700">
+              <span className="group-hover:text-gold-pale">
                 {RATING.value.toFixed(1)} from {RATING.total} reviews
               </span>
             </a>
-          </m.div>
-        </div>
+          </div>
+        </m.div>
       </div>
     </section>
   )

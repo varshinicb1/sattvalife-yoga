@@ -30,16 +30,16 @@ export default function CheckoutPage() {
         compact
         title={
           <>
-            Save your <em className="font-normal text-forest-600">mat</em>
+            Save your <em>mat</em>
           </>
         }
         intro="Pick a drop-in or Monthly Flow, pay securely through Stripe, and we will see you in class."
       />
 
-      <section className="section-pb">
+      <section className="section-y">
         <div className="container-page">
           <Reveal>
-            <div className="flex flex-col gap-4 rounded-3xl border border-forest-900/[0.08] bg-white/85 card-pad shadow-soft lg:flex-row lg:items-center lg:justify-between">
+            <div className="flex flex-col gap-4 panel card-pad lg:flex-row lg:items-center lg:justify-between">
               <div>
                 <p className="eyebrow">Next class</p>
                 <h2 className="mt-1.5 text-3xl sm:text-4xl">Restorative &amp; Vinyasa Yoga</h2>
@@ -67,7 +67,7 @@ export default function CheckoutPage() {
           </Reveal>
 
           <Reveal className="mt-4">
-            <p className="rounded-3xl border border-forest-900/[0.08] bg-cream-100/70 px-5 py-4 text-base text-ink-700">
+            <p className="border-l-2 border-amber-400 bg-cream-50 px-5 py-4 text-base text-ink-700">
               First time with us? Please fill in the{' '}
               <Link to="/registration" className="link-underline font-semibold">
                 short registration and health form
@@ -78,7 +78,7 @@ export default function CheckoutPage() {
         </div>
       </section>
 
-      <section className="section-y border-t border-forest-900/[0.07] bg-cream-100/50">
+      <section className="section-y border-t border-forest-900/[0.07] bg-cream-50">
         <div className="container-page">
           <SectionHeading align="center" title="Ways to pay" intro="Drop in whenever it suits you, or practise every week with Monthly Flow and cancel any time." />
           <div className="section-body">

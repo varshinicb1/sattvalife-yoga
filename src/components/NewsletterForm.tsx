@@ -59,7 +59,7 @@ export default function NewsletterForm({ source = 'website-footer' }: { source?:
           {error}
         </p>
       )}
-      <p className="mt-3 text-sm text-cream-100/60">
+      <p className="mt-3 text-sm text-cream-100/85">
         Class news and gentle wellbeing tips, a few times a year. Unsubscribe any time.{' '}
         <Link to="/privacy" className="inline-block py-1 underline underline-offset-4 hover:text-cream-50">
           Privacy policy

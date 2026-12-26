@@ -2,18 +2,20 @@ import { Link } from 'react-router'
 import { ArrowRight } from 'lucide-react'
 import Hero from '@/sections/Hero'
 import { Founders, Story } from '@/sections/About'
-import { ServiceCards } from '@/sections/Services'
+import { ServiceMenu } from '@/sections/Services'
 import FocusAreas from '@/sections/FocusAreas'
 import { WeeklySummary } from '@/sections/Timetable'
 import { ReviewsShowcase } from '@/sections/Reviews'
 import { JournalTeaser } from '@/sections/Blog'
 import { ContactSection } from '@/sections/Contact'
+import { BreathRoom, SoundRoom } from '@/components/Rooms'
 import { SectionHeading } from '@/components/motion-primitives'
 
 /**
  * Brand first, booking last (client, 26 December 2026): what Sattva means, who is
  * behind it, what they offer, what people say, then this week's classes with the
- * page's one booking button.
+ * page's one booking button. Olive rooms to look at stand between the cream
+ * sections to read.
  */
 export default function HomePage() {
   return (
@@ -22,20 +24,17 @@ export default function HomePage() {
       <Story />
       <Founders />
 
-      <section className="section-y border-t border-forest-900/[0.07]" aria-label="Our services">
-        <div className="container-page">
-          <SectionHeading title="Our services" intro="On your own, as a couple, with friends, at work or for a day worth remembering." />
-          <div className="section-body">
-            <ServiceCards />
-          </div>
-        </div>
+      <section className="on-dark section-y bg-forest-600" aria-label="Our services">
+        <ServiceMenu />
       </section>
 
       <FocusAreas />
+      <BreathRoom />
       <ReviewsShowcase />
       <WeeklySummary />
+      <SoundRoom />
 
-      <section className="section-y border-t border-forest-900/[0.07] bg-cream-100/60" aria-label="From the journal">
+      <section className="section-y bg-cream-100" aria-label="From the journal">
         <div className="container-page">
           <div className="flex flex-col justify-between gap-3 md:flex-row md:items-end">
             <SectionHeading title="From the journal" intro="Simple practices you can use at home and at your desk." />

@@ -76,8 +76,8 @@ export function applyEdits(edits: SiteEdits) {
     // A description only makes sense with the picture it was written for.
     const alt = src && isBag(edit) && typeof edit.alt === 'string' && edit.alt.trim() ? edit.alt : original.alt
     const next: PhotoSlot = src && src !== original.src
-      // The other sizes, the loop and the stock note all belong to the picture that was replaced.
-      ? { ...original, src, alt, srcSet: undefined, sizes: undefined, wideSrc: undefined, footage: undefined, stock: undefined }
+      // The other sizes, light, loop and notes all belong to the picture that was replaced.
+      ? { ...original, src, alt, srcSet: undefined, sizes: undefined, wideSrc: undefined, tallSrc: undefined, relit: undefined, scene: undefined, footage: undefined, stock: undefined }
       : { ...original, alt }
     refill(PHOTOS[id], next)
   }

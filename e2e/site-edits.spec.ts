@@ -32,13 +32,21 @@ test('text, photo and contact changes replace the built-in ones', async ({ page 
         CONTACT: { whatsapp: '+44 7700 900123' },
         FAQS: [{ q: 'Is there parking?', a: 'Yes, outside the hall.' }],
       },
-      photos: { heroPortrait: { src: '/images/opt/garden-1-500.webp', alt: 'The garden class' } },
+      photos: {
+        heroPortrait: { src: '/images/opt/garden-1-500.webp', alt: 'The garden class' },
+        homeMat: { src: '/images/opt/garden-2-500.webp', alt: 'A pose on the lawn' },
+        roomBowls: { src: '/images/opt/garden-3-500.webp', alt: 'The studio bowls' },
+      },
     },
     settings: { whatsappNumber: '+44 7000 000000' },
   })
   await page.goto('/')
   await expect(page.getByText('A new line from the studio')).toBeVisible()
   await expect(page.getByRole('img', { name: 'The garden class' })).toHaveAttribute('src', '/images/opt/garden-1-500.webp')
+  // What was drawn for the replaced pictures goes with them: the late sunlight, the loop and the bowls to tap
+  await expect(page.locator('img[src*="morning"], source[srcset*="morning"]')).toHaveCount(0)
+  await expect(page.getByRole('img', { name: 'The studio bowls' })).toBeAttached()
+  await expect(page.getByRole('button', { name: 'Ring the large bowl' })).toHaveCount(0)
   await expect(page.locator('video[src*="mat-"], video source[src*="mat-"]')).toHaveCount(0)
   await expect(page.locator('a[href*="wa.me/447700900123"]').first()).toBeAttached()
   await expect(page.locator('a[href*="wa.me/447000000000"]')).toHaveCount(0)
@@ -91,6 +99,8 @@ test('new posts appear, edited ones replace the original and hidden ones go', as
 test('a service can be changed, added and opened', async ({ page }) => {
   const [first, ...rest] = SERVICES
   const added = { ...first, slug: 'family-wellness', name: 'Family Wellness', page: { ...first.page!, title: 'Move as a family', notes: [] } }
+  // Already asked, so the newsletter card cannot slide over the link being clicked
+  await page.addInitScript(() => localStorage.setItem('sattvalife_newsletter_prompt', 'dismissed'))
   await stub(page, { site: { content: { SERVICES: [{ ...first, name: 'One to One' }, ...rest, added] } } })
   await page.goto('/services')
   await expect(page.getByRole('heading', { name: 'One to One' })).toBeVisible()

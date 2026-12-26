@@ -27,7 +27,7 @@ function RouteCard({
 }) {
   const inner = (
     <>
-      <h2 className="text-[1.9rem] leading-tight sm:text-[2.2rem]">{title}</h2>
+      <h2 className="text-3xl leading-tight sm:text-4xl">{title}</h2>
       <p className="mt-1.5 flex-1 text-base leading-relaxed text-ink-700/85">{text}</p>
       <span className="btn-outline mt-4 self-start">
         {action.label}
@@ -35,7 +35,7 @@ function RouteCard({
       </span>
     </>
   )
-  const shell = 'flex h-full flex-col rounded-3xl border border-forest-900/[0.08] bg-white/85 card-pad shadow-soft transition-colors hover:border-amber-400/50'
+  const shell = 'flex h-full flex-col panel card-pad transition-colors hover:border-amber-400/50'
 
   return (
     <Reveal delay={delay} className="h-full">
@@ -64,7 +64,7 @@ export default function ContactPage() {
         intro="Ask us anything, or register as a new student before your first class."
       />
 
-      <section className="section-pb">
+      <section className="section-y">
         <div className="container-page grid gap-4 lg:grid-cols-2">
           <RouteCard
             title="General enquiry"
@@ -81,7 +81,7 @@ export default function ContactPage() {
       </section>
 
       {/* Direct channels, as a slim band rather than a tall section of mostly air */}
-      <section aria-label="Ways to reach us" className="band-y border-y border-forest-900/[0.07] bg-white/60">
+      <section aria-label="Ways to reach us" className="band-y border-y border-forest-900/[0.07] bg-cream-50">
         <ul className="container-page grid gap-5 md:grid-cols-2">
           {[
             {
@@ -127,7 +127,7 @@ export default function ContactPage() {
         </ul>
       </section>
 
-      <section className="section-y bg-cream-100/60">
+      <section className="section-y bg-cream-50">
         <div className="container-page grid gap-5">
           <SectionHeading title="Where we teach" intro={`Classes in ${new Intl.ListFormat('en-GB').format(TIMETABLE.venues.map((v) => v.area))}, on the edge of Leicester. We send you the full address once your place is booked.`} />
           <div className="grid gap-4 lg:grid-cols-[1fr_1.4fr]">
@@ -135,7 +135,7 @@ export default function ContactPage() {
             <div className="grid gap-4 sm:grid-cols-2 lg:order-first lg:grid-cols-1">
             {venues.map((v, i) => (
               <Reveal key={v.id} delay={i * 0.08}>
-                <article className="h-full rounded-3xl border border-forest-900/[0.08] bg-white/85 card-pad shadow-soft">
+                <article className="h-full panel card-pad">
                   <h3 className="text-2xl">{v.area}</h3>
                   <p className="mt-1 text-base font-semibold text-ink-900">
                     {v.day}s, {formatRange(v)}

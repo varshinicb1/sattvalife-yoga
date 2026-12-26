@@ -3,16 +3,18 @@
 @tailwind utilities;
 
 /*
- * Shape system (keep consistent site-wide):
- *   buttons & chips  → full pill (rounded-full)
- *   cards & images   → rounded-3xl (24px); hero/portrait frames use the arch (rounded-t-full)
- *   inputs           → rounded-xl (12px)
+ * The look (26 December 2026, from the owner's homepage design): olive rooms and warm
+ * cream paper, gold for headings on olive, Libre Caslon throughout.
+ *   buttons & chips         full pill
+ *   pictures, panels, forms cut square (3px)
+ *   lists of text           ruled with a gold line (.ruled), not boxed
+ *   .on-dark                put on any olive section: headings, links and buttons follow
  */
 
 @layer base {
   :root {
     /* ───── Brand theme (sage / brass / cream) ───── */
-    --background: 38 30% 96%;         /* cream-100 */
+    --background: 42 48% 90%;         /* cream-100 */
     --foreground: 26 40% 12%;         /* ink-900, warm dark brown */
     --card: 0 0% 100%;
     --card-foreground: 26 40% 12%;
@@ -31,7 +33,7 @@
     --border: 78 15% 80%;
     --input: 78 15% 80%;
     --ring: 78 20% 27%;
-    --radius: 0.75rem;
+    --radius: 0.1875rem;
     --sidebar-background: 38 30% 96%;
     --sidebar-foreground: 26 40% 12%;
     --sidebar-primary: 78 20% 27%;
@@ -56,8 +58,8 @@
   }
 
   body {
-    @apply bg-cream-50 text-ink-800 font-sans text-base antialiased;
-    /* Playfair sets old-style figures by default; prices & times read better lining */
+    @apply bg-cream-100 text-ink-800 font-sans text-base antialiased;
+    /* Prices and times read better in lining figures */
     font-variant-numeric: lining-nums proportional-nums;
     font-feature-settings: "lnum" 1;
     text-rendering: optimizeLegibility;
@@ -65,9 +67,28 @@
 
   h1, h2, h3, h4 {
     @apply font-serif text-ink-900;
-    font-weight: 500;
-    letter-spacing: -0.015em;
+    font-weight: 400;
+    letter-spacing: -0.014em;
     text-wrap: balance;
+  }
+  h3, h4 {
+    @apply font-sans;
+    letter-spacing: -0.025em;
+  }
+  /* The display cut has no italic of its own, so a browser would fake one */
+  :is(h1, h2) em {
+    @apply font-sans;
+    letter-spacing: -0.045em;
+  }
+
+  /* Nor a bold one, and small italics need the sturdier cut */
+  .font-serif:is(.italic, .font-medium, .font-semibold, .font-bold) {
+    @apply font-sans;
+  }
+
+  /* Its italic joins s and t with an old-fashioned loop that reads as a stray accent */
+  .italic, em, i {
+    font-variant-ligatures: no-common-ligatures;
   }
 
   p {
@@ -80,7 +101,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid #8A6310;
+    outline: 2px solid #7D5510;
     outline-offset: 3px;
     border-radius: 6px;
   }
@@ -102,13 +123,10 @@
   }
 
   /* Vertical rhythm: every page takes its spacing from here, so change it here and not per page.
-     section-y / section-pb: a full section. band-y: a slim band. section-body: from a heading to
+     section-y: a full section. band-y: a slim band. section-body: from a heading to
      what it introduces. section-split: the gap in a two-column section. card-pad: inside a card. */
   .section-y {
     @apply py-9 sm:py-10 lg:py-12;
-  }
-  .section-pb {
-    @apply pb-9 sm:pb-10 lg:pb-12;
   }
   .band-y {
     @apply py-6 sm:py-7;
@@ -124,7 +142,7 @@
   }
 
   .eyebrow {
-    @apply text-xs font-semibold uppercase tracking-[0.22em] text-amber-600;
+    @apply text-base italic text-amber-600;
   }
 
   .lead {
@@ -181,8 +199,78 @@
     @apply mt-1.5 text-sm text-ink-600/80;
   }
 
-  .card {
-    @apply rounded-3xl border border-forest-900/[0.06] bg-white/80 shadow-soft;
+  /* A box, for things you act on: a class to book, a plan, a form. */
+  .panel {
+    @apply rounded border border-forest-900/15 bg-cream-50;
+  }
+  /* Words that belong side by side: a gold line above each instead of a box around it. */
+  .ruled {
+    @apply border-t border-amber-500/70 pt-4;
+  }
+
+  /* ───── Olive sections ───── */
+  .on-dark {
+    @apply text-cream-100;
+  }
+  .on-dark :is(h1, h2, h3) {
+    @apply text-gold-pale;
+  }
+  .on-dark :focus-visible {
+    outline-color: #EBC878;
+  }
+  .on-dark .eyebrow {
+    @apply text-cream-200;
+  }
+  .on-dark .lead {
+    @apply text-cream-100;
+  }
+  .on-dark .btn-outline {
+    @apply border-cream-50/60 text-cream-50 hover:border-amber-300 hover:text-ink-950;
+  }
+
+  /* ───── Rooms: a whole picture, edge to edge, with words on its wall ───── */
+  .room {
+    @apply on-dark relative isolate flex flex-col overflow-hidden bg-forest-800;
+    text-shadow: 0 1px 18px rgb(38 43 26 / 0.55);
+  }
+  .room :is(.btn, button) {
+    text-shadow: none;
+  }
+  .room-picture,
+  .room-veil {
+    @apply absolute inset-0 -z-10 h-full w-full;
+  }
+  .room-picture {
+    @apply object-cover;
+  }
+
+  /* The bowls: a stage cropped exactly like object-fit: cover, so each button stays on its bowl */
+  .bowl-frame {
+    @apply absolute inset-0 -z-10 overflow-hidden;
+    container-type: size;
+  }
+  .bowl-stage {
+    --stage-w: max(100cqw, 100cqh * 1800 / 1180);
+    position: absolute;
+    bottom: 0;
+    width: var(--stage-w);
+    aspect-ratio: 1800 / 1180;
+    left: calc((100cqw - var(--stage-w)) * 0.34);
+  }
+  /* Out of the picture on an upright screen */
+  @container (max-aspect-ratio: 1/1) {
+    .bowl-side {
+      display: none;
+    }
+  }
+  .bowl-ring {
+    @apply pointer-events-none absolute left-1/2 top-[14%] aspect-[3/1] w-full -translate-x-1/2 -translate-y-1/2 rounded-[50%] border border-amber-200;
+    animation: bowlRing 3.4s cubic-bezier(0.15, 0.6, 0.35, 1) both;
+  }
+  .bowl-glow {
+    @apply pointer-events-none absolute inset-[-12%] rounded-full;
+    background: radial-gradient(closest-side, rgb(255 224 150 / 0.55), transparent);
+    animation: bowlGlow 4s ease-out both;
   }
 
   /* ───── Policy pages: the look of the plain elements inside <PolicyPage> ───── */
@@ -219,10 +307,6 @@
     @apply space-y-2 rounded-2xl bg-forest-50 p-5;
   }
 
-  /* Temple-arch frame used for portraits & hero imagery */
-  .arch {
-    border-radius: 999px 999px 1.5rem 1.5rem;
-  }
 }
 
 @layer utilities {
@@ -258,6 +342,15 @@
   .gold-click:active::after {
     animation: goldShimmer 0.5s ease-out forwards;
   }
+}
+@keyframes bowlRing {
+  from { transform: translate(-50%, -50%) scale(0.9); opacity: 0.9; }
+  to   { transform: translate(-50%, -50%) scale(2.4); opacity: 0; }
+}
+@keyframes bowlGlow {
+  0%   { opacity: 0; }
+  5%   { opacity: 1; }
+  100% { opacity: 0; }
 }
 @keyframes goldShimmer {
   0%   { background-position: 200% 200%; opacity: 0.9; }

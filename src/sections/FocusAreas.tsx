@@ -1,29 +1,33 @@
-import { Reveal, SectionHeading } from '@/components/motion-primitives'
+import { useState } from 'react'
+import { Footage, FootageToggle } from '@/components/Footage'
+import { Reveal } from '@/components/motion-primitives'
+import Photo from '@/components/Photo'
 import { FOCUS_AREAS } from '@/data/content'
 
-/** Back, belly and breath carry equal weight in every class, so they get three equal cards. */
+/** Back, belly and breath carry equal weight in every class, so they are set as three equal lines. */
 export default function FocusAreas() {
-  // No bottom padding: Reviews follows on the same background and brings its own.
+  const [paused, setPaused] = useState(false)
   return (
-    <section className="section-y !pb-0 bg-cream-100">
-      <div className="container-page">
-        <SectionHeading
-          title={
-            <>
-              Back, belly <em className="font-normal text-forest-600">&amp;</em> breath
-            </>
-          }
-          intro="Every class is built around our three key focus areas, so each flow leaves you stronger, lighter and calmer."
-        />
-        <Reveal className="section-body">
-          <ul className="grid gap-3 sm:grid-cols-3 sm:gap-5">
+    <section className="section-y bg-cream-100" aria-label="Back, belly and breath">
+      <div className="container-page section-split grid lg:grid-cols-[1.1fr_1fr] lg:items-center">
+        <Reveal className="relative overflow-hidden rounded">
+          <Photo slot="homeMat" className="!aspect-[16/10] w-full lg:!aspect-[5/4]" />
+          <Footage slot="homeMat" paused={paused} />
+          <FootageToggle slot="homeMat" paused={paused} onToggle={() => setPaused((p) => !p)} className="bottom-3 right-3" />
+        </Reveal>
+        <Reveal delay={0.1}>
+          <h2 className="text-4xl leading-[1.05] sm:text-5xl lg:text-6xl">
+            Back, belly <em className="mr-[0.08em]">&amp;</em> breath
+          </h2>
+          <p className="lead mt-3 max-w-[46ch]">Every class is built around our three key focus areas, so each flow leaves you stronger, lighter and calmer.</p>
+          <dl className="mt-5 divide-y divide-amber-500/50 border-y border-amber-500/50">
             {FOCUS_AREAS.areas.map((area, i) => (
-              <li key={area} className="rounded-3xl border border-forest-900/[0.08] bg-white/85 px-5 py-4 shadow-soft sm:p-6">
-                <h3 className="text-3xl sm:text-4xl">{area}</h3>
-                <p className="mt-1 text-base text-ink-700/85 sm:text-lg">{FOCUS_AREAS.benefits[i]}.</p>
-              </li>
+              <div key={area} className="grid grid-cols-[6.5rem_1fr] items-baseline gap-4 py-3 sm:grid-cols-[9rem_1fr]">
+                <dt className="font-serif text-3xl leading-tight text-ink-900 sm:text-4xl">{area}</dt>
+                <dd className="text-base text-ink-700 sm:text-lg">{FOCUS_AREAS.benefits[i]}.</dd>
+              </div>
             ))}
-          </ul>
+          </dl>
         </Reveal>
       </div>
     </section>

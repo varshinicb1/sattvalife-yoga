@@ -5,19 +5,20 @@ import { ArrowLeft, ArrowRight, Pause, Play } from 'lucide-react'
 import { GoogleG, Reveal, Stars } from '@/components/motion-primitives'
 import { RATING, REVIEWS, type Review } from '@/data/content'
 
-export function RatingSummary({ dark = false }: { dark?: boolean }) {
+/** For the olive band at the top of the Reviews page. */
+export function RatingSummary() {
   return (
     <div>
       <div className="flex items-end gap-4">
-        <span className={`font-serif text-7xl font-medium leading-none sm:text-8xl ${dark ? 'text-cream-50' : 'text-ink-900'}`}>{RATING.value.toFixed(1)}</span>
+        <span className="font-serif text-7xl leading-none text-gold-pale sm:text-8xl">{RATING.value.toFixed(1)}</span>
         <div className="pb-2">
           <Stars className="h-5 w-5" label={`Rated ${RATING.value} out of 5`} />
-          <p className={`mt-1.5 flex items-center gap-2 text-sm ${dark ? 'text-cream-100/75' : 'text-ink-700/75'}`}>
+          <p className="mt-1.5 flex items-center gap-2 text-sm">
             <GoogleG className="h-4 w-4" /> {RATING.total} Google reviews
           </p>
         </div>
       </div>
-      <a href={RATING.googleUrl} target="_blank" rel="noreferrer" className={`mt-3 inline-flex items-center gap-2 font-semibold ${dark ? 'text-cream-50' : 'text-ink-700'}`}>
+      <a href={RATING.googleUrl} target="_blank" rel="noreferrer" className="mt-3 inline-flex items-center gap-2 font-semibold text-cream-50">
         <span className="link-underline">Read every review on Google</span>
         <ArrowRight className="h-4 w-4" />
       </a>
@@ -79,7 +80,7 @@ export function ReviewsShowcase() {
       <div className="container-page">
         <Reveal className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <h2 className="text-4xl leading-[1.08] sm:text-5xl">Loved in Leicester</h2>
+            <h2 className="text-4xl leading-[1.05] sm:text-5xl lg:text-6xl">Loved in Leicester</h2>
             <a href={RATING.googleUrl} target="_blank" rel="noreferrer" className="group mt-3 flex w-fit flex-wrap items-center gap-x-2.5 gap-y-1 text-base text-ink-700">
               <GoogleG className="h-5 w-5" />
               <span className="font-semibold text-ink-900">{RATING.value.toFixed(1)}</span>
@@ -117,7 +118,7 @@ export function ReviewsShowcase() {
         >
           {shown.map((r) => (
             <li key={r.author} className="w-[84vw] max-w-[26rem] shrink-0 snap-start sm:w-[26rem]">
-              <ReviewCard review={r} />
+              <ReviewCard review={r} short />
             </li>
           ))}
         </ul>
@@ -126,12 +127,15 @@ export function ReviewsShowcase() {
   )
 }
 
-function ReviewCard({ review }: { review: Review }) {
+/** `short` keeps the moving row level: one long review would leave the others half empty. */
+function ReviewCard({ review, short = false }: { review: Review; short?: boolean }) {
   return (
-    <figure className="flex h-full flex-col rounded-3xl border border-forest-900/[0.07] bg-white/85 card-pad shadow-soft">
+    <figure className="flex h-full flex-col panel card-pad">
       <Stars className="h-4 w-4" label={`${review.rating} out of 5 stars`} n={review.rating} />
-      <blockquote className="mt-3 flex-1 text-[1.05rem] leading-relaxed text-ink-900">“{review.text}”</blockquote>
-      <figcaption className="mt-4 flex items-center justify-between gap-3 border-t border-forest-900/[0.07] pt-3">
+      <blockquote className="mt-3 flex-1 text-lg leading-relaxed text-ink-900">
+        <p className={short ? 'line-clamp-6' : ''}>“{review.text}”</p>
+      </blockquote>
+      <figcaption className="mt-4 flex items-center justify-between gap-3 border-t border-amber-500/40 pt-3">
         <span>
           <span className="block font-semibold text-ink-900">{review.author}</span>
           {review.context && <span className="text-sm text-ink-700/70">{review.context}</span>}

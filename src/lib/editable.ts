@@ -17,6 +17,7 @@ export const FIXED = ['SOCIALS', 'COURSES', 'REGISTRATION_FORM']
 
 const TITLES: Record<string, string> = {
   STORY: 'Home: first screen and what Sattva means',
+  ROOMS: 'Home: the breathing exercise and the singing bowls',
   SERVICES: 'Our services',
   PRACTICES: 'What we bring to every service',
   INSTRUCTORS: 'Teachers',
@@ -67,7 +68,7 @@ export const editableJson = () => ({
       ...(FIXED.includes(key) ? { fixed: true } : {}),
     })),
   photos: Object.fromEntries(
-    Object.entries(PHOTOS).map(([id, { where, ratio, supply, src, alt, stock }]) => [id, { where, ratio, supply, src, alt, ...(stock ? { stock } : {}) }]),
+    Object.entries(PHOTOS).map(([id, { where, ratio, supply, src, alt, stock, scene }]) => [id, { where, ratio, supply, src, alt, ...(stock || scene ? { stock: true } : {}) }]),
   ),
   blog: content.BLOG_POSTS,
   timetable: { venues: content.TIMETABLE.venues, classes: content.CLASSES },

@@ -9,10 +9,9 @@ module.exports = {
         xs: '400px',
       },
       fontFamily: {
-        /* Self-hosted (@fontsource), imported in main.tsx. Display is drawn for large sizes only:
-           h1, h2 and big figures. Everything else, h3 included, is set in Text. */
-        serif: ['"Libre Caslon Display"', '"Libre Caslon Text Variable"', 'Georgia', 'serif'],
-        sans: ['"Libre Caslon Text Variable"', '"Libre Caslon Text"', 'Georgia', 'serif'],
+        /* Self-hosted (@fontsource), imported in main.tsx; the families are named in index.css */
+        display: ['var(--font-display)'],
+        sans: ['var(--font-text)'],
       },
       /* z-index scale: nav 40 · floating buttons 30 · cookie banner 50 · sheets/modals 60 · toasts 70 · grain overlay 80 */
       zIndex: {
@@ -27,7 +26,7 @@ module.exports = {
         /* Bumped up from Tailwind defaults — body copy read too small */
         xs: ['0.8125rem', { lineHeight: '1.25rem' }],    /* 13px, small labels */
         sm: ['0.9375rem', { lineHeight: '1.55rem' }],    /* 15px, small print */
-        base: ['1.0625rem', { lineHeight: '1.75rem' }],  /* 17px body: Caslon runs large */
+        base: ['1.0625rem', { lineHeight: '1.75rem' }],  /* 17px body */
         lg: ['1.1875rem', { lineHeight: '1.9rem' }],     /* 19px */
         xl: ['1.3125rem', { lineHeight: '2rem' }],       /* 21px lead */
       },

@@ -4,12 +4,23 @@
 
 /*
  * The look (26 December 2026, from the owner's homepage design): olive rooms and warm
- * cream paper, gold for headings on olive, Libre Caslon throughout.
+ * cream paper, gold for headings on olive, cream for words on a picture, Cormorant Garamond (bold) for
+ * headings and Inter for text, the pairing the client asked for.
  *   buttons & chips         full pill
  *   pictures, panels, forms cut square (3px)
  *   lists of text           ruled with a gold line (.ruled), not boxed
  *   .on-dark                put on any olive section: headings, links and buttons follow
  */
+
+/* Cormorant is drawn small for its size, so it is scaled up here once instead of at every heading */
+@font-face {
+  font-family: 'Cormorant Garamond Display';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300 700;
+  size-adjust: 114%;
+  src: url('../node_modules/@fontsource-variable/cormorant-garamond/files/cormorant-garamond-latin-wght-normal.woff2') format('woff2-variations');
+}
 
 @layer base {
   :root {
@@ -34,6 +45,9 @@
     --input: 78 15% 80%;
     --ring: 78 20% 27%;
     --radius: 0.1875rem;
+    --font-display: 'Cormorant Garamond Display', 'Cormorant Garamond', Georgia, serif;
+    --font-text: 'Inter Variable', Inter, system-ui, sans-serif;
+    --display-weight: 700;
     --sidebar-background: 38 30% 96%;
     --sidebar-foreground: 26 40% 12%;
     --sidebar-primary: 78 20% 27%;
@@ -65,30 +79,26 @@
     text-rendering: optimizeLegibility;
   }
 
+  /* Headings are heavy enough to read at arm's length on a phone, on a picture too */
   h1, h2, h3, h4 {
-    @apply font-serif text-ink-900;
-    font-weight: 400;
-    letter-spacing: -0.014em;
+    @apply font-display text-ink-900;
+    font-weight: var(--display-weight);
+    letter-spacing: -0.012em;
     text-wrap: balance;
   }
-  h3, h4 {
-    @apply font-sans;
-    letter-spacing: -0.025em;
-  }
-  /* The display cut has no italic of its own, so a browser would fake one */
+  /* Emphasis inside a heading is a change of colour, not of letters */
   :is(h1, h2) em {
-    @apply font-sans;
-    letter-spacing: -0.045em;
+    @apply not-italic text-amber-600;
   }
 
-  /* Nor a bold one, and small italics need the sturdier cut */
-  .font-serif:is(.italic, .font-medium, .font-semibold, .font-bold) {
-    @apply font-sans;
+  .font-display {
+    font-weight: var(--display-weight);
   }
 
-  /* Its italic joins s and t with an old-fashioned loop that reads as a stray accent */
-  .italic, em, i {
-    font-variant-ligatures: no-common-ligatures;
+  /* Quotes run to several lines, so they sit one step lighter than headings */
+  blockquote.font-display {
+    font-weight: 600;
+    text-wrap: balance;
   }
 
   p {
@@ -142,11 +152,11 @@
   }
 
   .eyebrow {
-    @apply text-base italic text-amber-600;
+    @apply text-base font-semibold text-amber-600;
   }
 
   .lead {
-    @apply text-lg leading-relaxed text-ink-700/85 sm:text-xl sm:leading-relaxed;
+    @apply text-lg leading-relaxed text-ink-700 sm:text-xl sm:leading-relaxed;
   }
 
   /* ───── Buttons ───── */
@@ -193,10 +203,10 @@
     @apply w-full rounded-xl border border-forest-300/70 bg-white px-4 py-3 text-base text-ink-900 shadow-xs outline-none transition placeholder:text-ink-500/80 focus:border-forest-600 focus:ring-4 focus:ring-forest-600/15;
   }
   .field-dark {
-    @apply w-full rounded-xl border border-cream-50/25 bg-cream-50/10 px-4 py-3 text-base text-cream-50 outline-none transition placeholder:text-cream-100/60 focus:border-amber-300 focus:ring-4 focus:ring-amber-300/20;
+    @apply w-full rounded-xl border border-cream-50/25 bg-cream-50/10 px-4 py-3 text-base text-cream-50 outline-none transition placeholder:text-cream-100/80 focus:border-amber-300 focus:ring-4 focus:ring-amber-300/20;
   }
   .field-help {
-    @apply mt-1.5 text-sm text-ink-600/80;
+    @apply mt-1.5 text-sm text-ink-700;
   }
 
   /* A box, for things you act on: a class to book, a plan, a form. */
@@ -215,6 +225,9 @@
   .on-dark :is(h1, h2, h3) {
     @apply text-gold-pale;
   }
+  .on-dark :is(h1, h2) em {
+    @apply text-cream-50;
+  }
   .on-dark :focus-visible {
     outline-color: #EBC878;
   }
@@ -231,7 +244,11 @@
   /* ───── Rooms: a whole picture, edge to edge, with words on its wall ───── */
   .room {
     @apply on-dark relative isolate flex flex-col overflow-hidden bg-forest-800;
-    text-shadow: 0 1px 18px rgb(38 43 26 / 0.55);
+    text-shadow: 0 1px 2px rgb(24 26 14 / 0.5), 0 0 22px rgb(24 26 14 / 0.55);
+  }
+  /* Gold on a lit wall is too faint; words on a picture are cream */
+  .room :is(h1, h2, .lead) {
+    @apply text-cream-50;
   }
   .room :is(.btn, button) {
     text-shadow: none;

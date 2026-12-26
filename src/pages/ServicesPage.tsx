@@ -32,7 +32,7 @@ export default function ServicesPage() {
               {PRACTICES.map((p) => (
                 <li key={p.name} className="ruled">
                   <h3 className="text-xl sm:text-2xl">{p.name}</h3>
-                  <p className="mt-1.5 text-base leading-relaxed text-ink-700/85">{p.text}</p>
+                  <p className="mt-1.5 text-base leading-relaxed text-ink-700">{p.text}</p>
                 </li>
               ))}
             </ul>

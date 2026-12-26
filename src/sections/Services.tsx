@@ -78,7 +78,7 @@ function ServiceCard({ service: s, as: Tag }: { service: Service; as: 'h2' | 'h3
         </div>
         <div className="flex flex-1 flex-col card-pad">
           <Tag className="text-2xl leading-tight sm:text-3xl">{s.name}</Tag>
-          <p className="mt-1.5 flex-1 text-base leading-relaxed text-ink-700/85">{s.summary}</p>
+          <p className="mt-1.5 flex-1 text-base leading-relaxed text-ink-700">{s.summary}</p>
           <span className="mt-3 inline-flex items-center gap-2 text-[0.95rem] font-semibold text-ink-800">
             <span className="link-underline">Find out more</span>
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />

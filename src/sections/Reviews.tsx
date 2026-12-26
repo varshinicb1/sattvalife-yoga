@@ -10,7 +10,7 @@ export function RatingSummary() {
   return (
     <div>
       <div className="flex items-end gap-4">
-        <span className="font-serif text-7xl leading-none text-gold-pale sm:text-8xl">{RATING.value.toFixed(1)}</span>
+        <span className="font-display text-7xl leading-none text-gold-pale sm:text-8xl">{RATING.value.toFixed(1)}</span>
         <div className="pb-2">
           <Stars className="h-5 w-5" label={`Rated ${RATING.value} out of 5`} />
           <p className="mt-1.5 flex items-center gap-2 text-sm">
@@ -80,7 +80,7 @@ export function ReviewsShowcase() {
       <div className="container-page">
         <Reveal className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <h2 className="text-4xl leading-[1.05] sm:text-5xl lg:text-6xl">Loved in Leicester</h2>
+            <h2 className="text-4xl leading-[1.12] sm:text-5xl lg:text-6xl">Loved in Leicester</h2>
             <a href={RATING.googleUrl} target="_blank" rel="noreferrer" className="group mt-3 flex w-fit flex-wrap items-center gap-x-2.5 gap-y-1 text-base text-ink-700">
               <GoogleG className="h-5 w-5" />
               <span className="font-semibold text-ink-900">{RATING.value.toFixed(1)}</span>
@@ -138,7 +138,7 @@ function ReviewCard({ review, short = false }: { review: Review; short?: boolean
       <figcaption className="mt-4 flex items-center justify-between gap-3 border-t border-amber-500/40 pt-3">
         <span>
           <span className="block font-semibold text-ink-900">{review.author}</span>
-          {review.context && <span className="text-sm text-ink-700/70">{review.context}</span>}
+          {review.context && <span className="text-sm text-ink-700">{review.context}</span>}
         </span>
         <GoogleG className="h-5 w-5 shrink-0" />
       </figcaption>

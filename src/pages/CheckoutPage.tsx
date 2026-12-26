@@ -85,7 +85,7 @@ export default function CheckoutPage() {
             <PlanCards />
           </div>
           <PaymentNote className="mt-6" />
-          <p className="mt-2 flex items-center justify-center gap-2 text-sm text-ink-700/70">
+          <p className="mt-2 flex items-center justify-center gap-2 text-sm text-ink-700">
             <ShieldCheck className="h-4 w-4 text-amber-600" strokeWidth={1.8} />
             Card details go straight to Stripe. We never see or store them.
           </p>

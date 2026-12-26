@@ -42,23 +42,30 @@ export default function Hero() {
         aria-hidden="true"
         className={`room-veil ${
           scene
-            ? 'bg-[linear-gradient(180deg,rgb(38_42_24/0.66),rgb(38_42_24/0.46)_46%,transparent_68%)] sm:bg-[linear-gradient(100deg,rgb(38_42_24/0.66),rgb(38_42_24/0.36)_40%,transparent_64%),linear-gradient(180deg,rgb(38_42_24/0.5),transparent_150px)]'
-            : 'bg-[linear-gradient(180deg,rgb(38_42_24/0.75),rgb(38_42_24/0.45))] sm:bg-[linear-gradient(100deg,rgb(38_42_24/0.8),rgb(38_42_24/0.3)_70%)]'
+            ? 'sm:bg-[linear-gradient(100deg,rgb(28_31_16/0.86),rgb(28_31_16/0.72)_38%,transparent_70%),linear-gradient(180deg,rgb(38_42_24/0.5),transparent_150px)]'
+            : 'bg-[linear-gradient(180deg,rgb(28_31_16/0.86),rgb(28_31_16/0.7))] sm:bg-[linear-gradient(100deg,rgb(28_31_16/0.86),rgb(28_31_16/0.45)_70%)]'
         }`}
       />
 
-      <div className="container-page flex flex-1 flex-col pt-[calc(92px+env(safe-area-inset-top))] sm:justify-center sm:pb-[20svh]">
-        <m.div {...enter} className="max-w-[46rem]">
-          <p className="text-base italic text-cream-100 sm:text-xl">{brand.tagline}</p>
-          <h1 className="mt-1.5 text-[2.7rem] leading-[1.02] xs:text-[3rem] sm:mt-3 sm:text-7xl lg:text-[5.25rem]">{STORY.hero.title}</h1>
-          <p className="mt-3 max-w-[46ch] text-base text-cream-50 sm:mt-5 sm:text-lg">{STORY.hero.text}</p>
+      <div className="container-page flex flex-1 flex-col pb-24 pt-[calc(92px+env(safe-area-inset-top))] sm:justify-center sm:pb-[20svh]">
+        <m.div {...enter} className="relative isolate max-w-[46rem]">
+          {/* On phones the shade follows the words, however tall they run, so no line lands on the sunlit floor. */}
+          {scene && (
+            <div
+              aria-hidden="true"
+              className="absolute -inset-x-8 -bottom-24 -top-44 -z-10 bg-[linear-gradient(180deg,rgb(28_31_16/0.86),rgb(28_31_16/0.78)_calc(100%_-_104px),transparent)] sm:hidden"
+            />
+          )}
+          <p className="text-base font-semibold text-gold-pale sm:text-xl">{brand.tagline}</p>
+          <h1 className="mt-1.5 text-[2.35rem] leading-[1.1] xs:text-[2.6rem] sm:mt-3 sm:text-6xl lg:text-[4.5rem]">{STORY.hero.title}</h1>
+          <p className="mt-3 max-w-[46ch] text-[1.0625rem] font-medium leading-relaxed text-cream-50 sm:mt-5 sm:text-xl sm:leading-relaxed">{STORY.hero.text}</p>
 
           <div className="mt-4 flex flex-col items-start gap-4 sm:mt-7 sm:flex-row sm:items-center sm:gap-7">
             <a href="#sattva" className="btn-ghost-light btn-lg">
               {STORY.hero.cta}
               <ArrowDown className="h-4 w-4" />
             </a>
-            <a href={RATING.googleUrl} target="_blank" rel="noreferrer" className="group flex w-fit items-center gap-2.5 text-sm text-cream-50">
+            <a href={RATING.googleUrl} target="_blank" rel="noreferrer" className="group flex w-fit items-center gap-2.5 text-sm font-semibold text-cream-50">
               <GoogleG className="h-5 w-5" />
               <Stars className="h-3.5 w-3.5" label={`Rated ${RATING.value} out of 5 on Google`} />
               <span className="group-hover:text-gold-pale">

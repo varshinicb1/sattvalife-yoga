@@ -81,15 +81,15 @@ export default function CorporatePage() {
               loading="lazy"
               className="mb-5 aspect-[16/9] w-full rounded object-cover object-[50%_60%]"
             />
-            <h2 className="text-4xl leading-[1.05] sm:text-5xl">Healthier, happier teams</h2>
-            <Paragraphs text={CORPORATE.body} className="mt-3 max-w-[62ch] sm:mt-4 text-lg leading-relaxed text-ink-700/85" />
+            <h2 className="text-4xl leading-[1.12] sm:text-5xl">Healthier, happier teams</h2>
+            <Paragraphs text={CORPORATE.body} className="mt-3 max-w-[62ch] sm:mt-4 text-lg leading-relaxed text-ink-700" />
           </Reveal>
           <Reveal delay={0.1}>
-            <h3 className="text-2xl">{CORPORATE.offersTitle}</h3>
-            <p className="mt-2 text-ink-700/80">{CORPORATE.offersIntro}</p>
+            <h2 className="text-4xl leading-[1.12] sm:text-5xl">{CORPORATE.offersTitle}</h2>
+            <p className="mt-3 text-lg leading-relaxed text-ink-700 sm:mt-4">{CORPORATE.offersIntro}</p>
             <ul className="mt-4 divide-y divide-forest-900/[0.08] border-y border-forest-900/[0.08]">
               {CORPORATE.offers.map((o) => (
-                <li key={o} className="flex gap-3 py-2.5 text-base text-ink-900">
+                <li key={o} className="flex gap-3 py-2.5 text-lg text-ink-900 lg:py-3.5">
                   <Check className="mt-2 h-4 w-4 shrink-0 text-forest-600" strokeWidth={2.2} />
                   {o}
                 </li>
@@ -104,7 +104,7 @@ export default function CorporatePage() {
           {quotes.map((q, i) => (
             <Reveal key={q.author} delay={i * 0.1}>
               <figure>
-                <blockquote className="text-xl italic leading-snug text-gold-pale sm:text-2xl">“{q.text}”</blockquote>
+                <blockquote className="font-display text-xl leading-snug text-gold-pale sm:text-2xl">“{q.text}”</blockquote>
                 <figcaption className="mt-3 text-cream-100">
                   <span className="font-semibold text-cream-50">{q.author}</span>, {q.context?.toLowerCase()}
                 </figcaption>
@@ -119,7 +119,7 @@ export default function CorporatePage() {
         title="Plan a session for your team"
         text="Tell us about your team, your space and what you would like to achieve. We will reply with ideas, dates and a quote."
         aside={
-          <ul className="space-y-1.5 text-base text-ink-700/85">
+          <ul className="space-y-1.5 text-base text-ink-700">
             {plan.features.map((f) => (
               <li key={f} className="flex gap-3">
                 <Check className="mt-1.5 h-4 w-4 shrink-0 text-forest-600" strokeWidth={2.2} />

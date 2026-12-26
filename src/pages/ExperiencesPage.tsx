@@ -30,7 +30,7 @@ function EventFields() {
       </div>
       <div>
         <label htmlFor={`${id}-date`} className="field-label">
-          Preferred date <span className="font-normal text-ink-700/80">(optional)</span>
+          Preferred date <span className="font-normal text-ink-700">(optional)</span>
         </label>
         <input id={`${id}-date`} name="x_Preferred_date" type="date" className="field" />
       </div>
@@ -94,7 +94,7 @@ export default function ExperiencesPage() {
             <Reveal key={o.title} delay={i * 0.06}>
               <article className="ruled h-full">
                 <h2 className="text-3xl">{o.title}</h2>
-                <p className="mt-1.5 text-base leading-relaxed text-ink-700/85">{o.text}</p>
+                <p className="mt-1.5 text-base leading-relaxed text-ink-700">{o.text}</p>
               </article>
             </Reveal>
           ))}
@@ -113,7 +113,7 @@ export default function ExperiencesPage() {
               <Reveal key={group.group} delay={i * 0.08}>
                 <article className="ruled h-full">
                   <h3 className="text-2xl">{group.group}</h3>
-                  <p className="mt-1 text-base text-ink-700/75">{group.note}</p>
+                  <p className="mt-1 text-base text-ink-700">{group.note}</p>
                   <ul className="mt-3 space-y-2">
                     {group.items.map((item) => (
                       <li key={item} className="flex gap-3 text-base text-ink-900">
@@ -127,7 +127,7 @@ export default function ExperiencesPage() {
             ))}
           </div>
           <Reveal className="mt-5">
-            <p className="text-base text-ink-700/75">
+            <p className="text-base text-ink-700">
               Tell us the occasion and roughly how long you have, and we will suggest a shape for the session, then send a quote.
             </p>
           </Reveal>
@@ -140,7 +140,7 @@ export default function ExperiencesPage() {
         title="Tell us about your event"
         text="Every celebration is quoted individually, because they are all different. Share a few details and we will come back with ideas, availability and a price. No obligation."
         aside={
-          <ul className="space-y-1.5 text-base text-ink-700/85">
+          <ul className="space-y-1.5 text-base text-ink-700">
             {['We come to you, at home or a venue of your choice', 'Adapted for every guest, including complete beginners', 'We confirm what we bring and what the venue needs'].map((t) => (
               <li key={t} className="flex gap-3">
                 <Check className="mt-1.5 h-4 w-4 shrink-0 text-forest-600" strokeWidth={2.2} />

@@ -122,7 +122,7 @@ export default function BookingSheet({ request }: { request: BookingRequest }) {
             <h2 id="booking-title" className="mt-2 text-3xl">
               {course.name}
             </h2>
-            <p className="mt-1 text-ink-700/80">
+            <p className="mt-1 text-ink-700">
               <span className="font-semibold text-ink-900">£{course.price}</span> {course.unit}
             </p>
           </div>
@@ -159,10 +159,10 @@ export default function BookingSheet({ request }: { request: BookingRequest }) {
                         {active && <span className="h-2 w-2 rounded-full bg-ink-950" />}
                       </span>
                       <span className="flex-1">
-                        <span className={`block font-semibold ${closed ? 'text-ink-700/75 line-through' : 'text-ink-900'}`}>
+                        <span className={`block font-semibold ${closed ? 'text-ink-700 line-through' : 'text-ink-900'}`}>
                           {relativeDay(s.date)}, {formatTime(s.venue.start)}
                         </span>
-                        <span className="block text-sm text-ink-700/75">
+                        <span className="block text-sm text-ink-700">
                           {info?.status === 'cancelled' && info.note ? info.note : `${s.venue.area}. ${venueNote(s.venue)}`}
                         </span>
                       </span>
@@ -182,7 +182,7 @@ export default function BookingSheet({ request }: { request: BookingRequest }) {
               </div>
             </fieldset>
           ) : (
-            <p className="text-ink-700/85">
+            <p className="text-ink-700">
               Most teams start with a short chat so we can shape the session around your people and space. You can also pay for a session now and we will contact you to arrange the date.
             </p>
           )}
@@ -191,7 +191,7 @@ export default function BookingSheet({ request }: { request: BookingRequest }) {
             <p className="text-sm font-semibold text-ink-900">Included</p>
             <ul className="mt-3 space-y-2">
               {course.features.map((f) => (
-                <li key={f} className="flex gap-3 text-base text-ink-700/85">
+                <li key={f} className="flex gap-3 text-base text-ink-700">
                   <Check className="mt-0.5 h-4 w-4 shrink-0 text-forest-600" strokeWidth={2.2} />
                   {f}
                 </li>
@@ -213,7 +213,7 @@ export default function BookingSheet({ request }: { request: BookingRequest }) {
         {/* Footer */}
         <div className="border-t border-forest-900/[0.07] bg-white/70 px-6 pb-[calc(1.25rem+env(safe-area-inset-bottom))] pt-5 sm:px-8 sm:pb-6">
           {session && (
-            <p className="mb-4 text-[0.95rem] leading-snug text-ink-700/85" data-testid="booking-summary">
+            <p className="mb-4 text-[0.95rem] leading-snug text-ink-700" data-testid="booking-summary">
               {course.id === 'monthly' ? 'Starting' : 'Your class'}: <span className="font-semibold text-ink-900">{sessionLabel}</span>
               <span className="block text-sm">
                 {session.venue.area}. {venueNote(session.venue)}
@@ -235,7 +235,7 @@ export default function BookingSheet({ request }: { request: BookingRequest }) {
                   </>
                 )}
               </button>
-              <p className="mt-3 flex items-center justify-center gap-2 text-center text-sm text-ink-700/70">
+              <p className="mt-3 flex items-center justify-center gap-2 text-center text-sm text-ink-700">
                 <Lock className="h-3.5 w-3.5" />
                 Secure checkout by Stripe. Card, Apple Pay or Google Pay.
               </p>
@@ -247,7 +247,7 @@ export default function BookingSheet({ request }: { request: BookingRequest }) {
             </>
           ) : (
             <>
-              <p className="text-[0.95rem] text-ink-700/85">{needsSession && !session
+              <p className="text-[0.95rem] text-ink-700">{needsSession && !session
                   ? 'There are no places to book online on these dates. Message us and we will help you find one.'
                   : 'Online booking is paused at the moment. Message us and we will reserve your place.'}</p>
               <a href={whatsappHref(settings.whatsappNumber, `Hi! I'd like to book: ${course.name}${sessionLabel ? ` (${course.id === 'monthly' ? 'starting ' : ''}${sessionLabel})` : ''}.`)} target="_blank" rel="noreferrer" className="btn-primary btn-lg mt-4 w-full">

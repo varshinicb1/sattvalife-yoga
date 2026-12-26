@@ -15,8 +15,8 @@ export function Story() {
     <section id="sattva" className="section-y scroll-mt-16">
       <div className="container-page">
         <Reveal className="grid gap-3 lg:grid-cols-[0.8fr_1.2fr] lg:gap-12">
-          <h2 className="text-4xl leading-[1.08] sm:text-5xl lg:text-6xl">{STORY.title}</h2>
-          <div className="space-y-3 text-lg leading-relaxed text-ink-700/85 sm:text-xl sm:leading-relaxed">
+          <h2 className="text-4xl leading-[1.1] sm:text-5xl lg:text-6xl">{STORY.title}</h2>
+          <div className="space-y-3 text-lg leading-relaxed text-ink-700 sm:text-xl sm:leading-relaxed">
             {STORY.text.map((p) => (
               <p key={p} className="max-w-[62ch]">{p}</p>
             ))}
@@ -27,7 +27,7 @@ export function Story() {
             <li key={p.title} className="ruled">
               <Reveal delay={i * 0.08}>
                 <h3 className="text-xl sm:text-2xl">{p.title}</h3>
-                <p className="mt-1.5 text-base leading-relaxed text-ink-700/85 sm:text-lg sm:leading-relaxed">{p.text}</p>
+                <p className="mt-1.5 text-base leading-relaxed text-ink-700 sm:text-lg sm:leading-relaxed">{p.text}</p>
               </Reveal>
             </li>
           ))}
@@ -43,7 +43,7 @@ export function Founders() {
     <section className="section-y bg-cream-50" aria-label="Meet the founders">
       <div className="container-page">
         <Reveal className="grid gap-3 lg:grid-cols-[0.8fr_1.2fr] lg:gap-12">
-          <h2 className="text-4xl leading-[1.05] sm:text-5xl lg:text-6xl">The people behind Sattvalife</h2>
+          <h2 className="text-4xl leading-[1.12] sm:text-5xl lg:text-6xl">The people behind Sattvalife</h2>
           <p className="lead max-w-[62ch]">
             Amisha and Nish teach every session themselves. Groups stay small, so each pose is adapted to the body in front of them, whatever your age or experience. Choose a photograph to read their story.
           </p>
@@ -57,10 +57,10 @@ export function Founders() {
                   <Photo slot={TEACHER_PHOTOS[i]} className="w-full transition-transform duration-700 group-hover:scale-[1.02]" />
                 </div>
                 <div className="lg:flex lg:flex-col lg:justify-between lg:border-y lg:border-amber-500/50 lg:py-4">
-                  <p className="hidden text-xl italic leading-snug text-ink-700 sm:mb-3 sm:block lg:text-[1.75rem] lg:leading-snug">“{t.quote}”</p>
+                  <p className="hidden font-display text-xl leading-snug text-ink-900 sm:mb-3 sm:block lg:text-[1.75rem] lg:leading-snug">“{t.quote}”</p>
                   <div>
-                    <p className="font-serif text-2xl leading-tight text-ink-900 sm:text-3xl">{t.name}</p>
-                    <p className="mt-0.5 text-sm text-ink-700/85">{t.role}</p>
+                    <p className="font-display text-2xl leading-tight text-ink-900 sm:text-3xl">{t.name}</p>
+                    <p className="mt-0.5 text-sm text-ink-700">{t.role}</p>
                     <span className="mt-2 inline-flex items-center gap-1.5 text-sm font-semibold text-ink-800 sm:text-base">
                       <span className="link-underline">Read profile</span>
                       <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -84,15 +84,15 @@ export function WelcomeFull() {
     <section className="section-y border-t border-forest-900/[0.07] bg-cream-50">
       <div className="container-page">
         <Reveal className="grid gap-3 lg:grid-cols-[0.8fr_1.2fr] lg:gap-12">
-          <h2 className="text-4xl leading-[1.08] sm:text-5xl">{welcome.title}</h2>
-          <Paragraphs text={welcome.body} className="max-w-[66ch] text-lg leading-relaxed text-ink-700/85" />
+          <h2 className="text-4xl leading-[1.1] sm:text-5xl">{welcome.title}</h2>
+          <Paragraphs text={welcome.body} className="max-w-[66ch] text-lg leading-relaxed text-ink-700" />
         </Reveal>
         <ul className="section-body grid gap-5 md:grid-cols-3 md:gap-10">
           {aboutVinyasa.pillars.map((p, i) => (
             <li key={p.title} className="ruled">
               <img src={PILLAR_ICONS[i % PILLAR_ICONS.length]} alt="" aria-hidden="true" width={48} height={48} loading="lazy" className="h-11 w-auto" />
               <h3 className="mt-2 text-xl sm:text-2xl">{p.title}</h3>
-              <p className="mt-1 text-base leading-relaxed text-ink-700/75">{p.text}</p>
+              <p className="mt-1 text-base leading-relaxed text-ink-700">{p.text}</p>
             </li>
           ))}
         </ul>

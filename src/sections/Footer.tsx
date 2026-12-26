@@ -113,7 +113,7 @@ export default function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div className="flex flex-col gap-2.5 border-t border-gold-pale/40 py-4 text-sm text-cream-100/80 md:flex-row md:items-center md:justify-between">
+        <div className="flex flex-col gap-2.5 border-t border-gold-pale/40 py-4 text-sm text-cream-100/90 md:flex-row md:items-center md:justify-between">
           <ul className="grid grid-cols-2 gap-x-6 gap-y-1 sm:flex sm:flex-wrap">
             {LEGAL_LINKS.map((l) => (
               <li key={l.to}>

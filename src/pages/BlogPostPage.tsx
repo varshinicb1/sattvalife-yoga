@@ -12,7 +12,7 @@ function Paragraph({ text }: { text: string }) {
   if (m) {
     return (
       <div className="grid grid-cols-[2.5rem_1fr] gap-x-2">
-        <span className="font-serif text-3xl leading-none text-amber-600">{m[1]}</span>
+        <span className="font-display text-3xl leading-none text-amber-600">{m[1]}</span>
         <div>
           <h2 className="text-xl leading-snug sm:text-[1.7rem]">{m[2]}</h2>
           <p className="mt-2">{m[3]}</p>
@@ -29,7 +29,7 @@ function Paragraph({ text }: { text: string }) {
         <ol className="mt-3 space-y-2.5">
           {items.map((item, i) => (
             <li key={item} className="grid grid-cols-[2.5rem_1fr] items-baseline gap-x-2">
-              <span aria-hidden="true" className="font-serif text-2xl leading-none text-amber-600">{i + 1}</span>
+              <span aria-hidden="true" className="font-display text-2xl leading-none text-amber-600">{i + 1}</span>
               {item}
             </li>
           ))}
@@ -64,15 +64,15 @@ export default function BlogPostPage() {
     <article className="pt-[calc(84px+env(safe-area-inset-top))]">
       <header className="container-page pt-5 sm:pt-8">
         <div className="mx-auto max-w-[700px]">
-          <Link to="/blog" className="inline-flex items-center gap-2 text-sm font-semibold text-ink-700/80 hover:text-ink-900">
+          <Link to="/blog" className="inline-flex items-center gap-2 text-sm font-semibold text-ink-700 hover:text-ink-900">
             <ArrowLeft className="h-4 w-4" /> Journal
           </Link>
           <Reveal>
-            <p className="mt-4 text-sm text-ink-700/70">
+            <p className="mt-4 text-sm text-ink-700">
               {[post.tags.join(', '), `${readingMinutes(post)} min read`].filter(Boolean).join(' · ')}
             </p>
-            <h1 className="mt-1.5 text-[2.6rem] leading-[1.08] sm:text-5xl">{post.title}</h1>
-            <p className="mt-3 text-ink-700/75">
+            <h1 className="mt-1.5 text-[2.6rem] leading-[1.1] sm:text-5xl">{post.title}</h1>
+            <p className="mt-3 text-ink-700">
               By <span className="font-semibold text-ink-900">{post.author}</span> · {formatPostDate(post.date)}
             </p>
           </Reveal>
@@ -83,7 +83,7 @@ export default function BlogPostPage() {
       </header>
 
       <div className="container-page pb-9 pt-6 lg:pb-12 lg:pt-8">
-        <div className="mx-auto max-w-[700px] space-y-5 text-lg leading-[1.8] text-ink-900/85 sm:text-[1.2rem]">
+        <div className="mx-auto max-w-[700px] space-y-5 text-lg leading-[1.8] text-ink-800 sm:text-[1.2rem]">
           {post.content.map((p, i) => (
             <Paragraph key={i} text={p} />
           ))}

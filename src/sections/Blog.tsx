@@ -24,7 +24,7 @@ export function JournalList({ posts }: { posts: BlogPost[] }) {
               {[featured.tags.join(', '), `${readingMinutes(featured)} min read`].filter(Boolean).join(' · ')}
             </p>
             <h2 className="mt-1.5 text-4xl leading-tight group-hover:text-ink-600 sm:text-5xl">{featured.title}</h2>
-            <p className="mt-3 max-w-[55ch] text-lg leading-relaxed text-ink-700">{featured.excerpt}</p>
+            <p className="mt-3 max-w-[55ch] text-base leading-relaxed sm:text-lg sm:leading-relaxed text-ink-700">{featured.excerpt}</p>
             <span className="mt-4 inline-flex items-center gap-2 font-semibold text-ink-700">
               <span className="link-underline">Read the article</span>
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -59,11 +59,11 @@ export function JournalList({ posts }: { posts: BlogPost[] }) {
 export function JournalTeaser() {
   const { blogPosts } = useCmsContent()
   return (
-    <ul className="section-body grid gap-3 md:gap-5 md:grid-cols-3">
+    <ul className="section-body max-md:panel max-md:rule-metal-rows max-md:divide-y max-md:px-3 md:grid md:grid-cols-3 md:gap-5">
       {blogPosts.slice(0, 3).map((post, i) => (
         <li key={post.slug}>
           <Reveal delay={i * 0.06} className="h-full">
-            <Link to={`/blog/${post.slug}`} className="group panel grid h-full grid-cols-[6rem_1fr] items-center gap-4 p-3 md:block">
+            <Link to={`/blog/${post.slug}`} className="group grid h-full grid-cols-[5rem_1fr] items-center gap-4 py-3 md:panel md:block md:p-3">
               <div className="overflow-hidden rounded-xl bg-cream-200">
                 <img src={post.image} alt="" loading="lazy" className="block aspect-square w-full object-cover object-[50%_30%] transition-transform duration-700 group-hover:scale-[1.03] md:aspect-[16/10]" />
               </div>

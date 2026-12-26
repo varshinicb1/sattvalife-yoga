@@ -298,12 +298,8 @@ export const STORY = {
   ],
 }
 
-/** Home: the two rooms you can take part in, a breath with the candles and the singing bowls. */
+/** Home: the singing bowls you can ring. */
 export const ROOMS = {
-  breath: {
-    title: 'Take one breath with us',
-    text: 'Breathe in as the candles brighten, and out as they dim. In for four, out for six.',
-  },
   sound: {
     title: 'Listen until it fades',
     text: 'Ring a bowl and follow the sound all the way to silence. We bring singing bowls to sound baths, on their own or to close a session.',

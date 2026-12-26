@@ -40,7 +40,7 @@ export default function UpcomingClasses({
   }
 
   return (
-    <div className={`rounded border border-amber-500/40 bg-amber-50/70 card-pad ${className}`}>
+    <div className={`panel card-pad ${className}`}>
       <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:gap-10">
         <div className="lg:flex-1">
           <p className="eyebrow flex items-center gap-2">

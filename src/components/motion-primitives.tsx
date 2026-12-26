@@ -3,9 +3,12 @@ import { m, useReducedMotion } from 'framer-motion'
 
 const EASE = [0.22, 1, 0.36, 1] as const
 
+/* A thumb scrolls faster than a fade: on phones and tablets it left blank gaps, so content is simply there. */
+const WIDE = window.matchMedia('(min-width: 1024px)').matches
+
 /**
  * Fades content up as it enters the viewport (once). Collapses to a plain div
- * under prefers-reduced-motion. `amount` is kept low so tall blocks still trigger.
+ * on phones and under prefers-reduced-motion. `amount` is kept low so tall blocks still trigger.
  */
 export function Reveal({
   children,
@@ -19,7 +22,7 @@ export function Reveal({
   y?: number
 }) {
   const reduce = useReducedMotion()
-  if (reduce) return <div className={className}>{children}</div>
+  if (reduce || !WIDE) return <div className={className}>{children}</div>
   return (
     <m.div
       initial={{ opacity: 0, y }}

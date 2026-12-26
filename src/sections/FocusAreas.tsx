@@ -17,7 +17,7 @@ export default function FocusAreas() {
         </Reveal>
         <Reveal delay={0.1}>
           <h2 className="text-4xl leading-[1.12] sm:text-5xl lg:text-6xl">
-            Back, belly <em className="mr-[0.08em]">&amp;</em> breath
+            Back, belly &amp; breath
           </h2>
           <p className="lead mt-3 max-w-[46ch]">Every class is built around our three key focus areas, so each flow leaves you stronger, lighter and calmer.</p>
           <dl className="mt-4 panel rule-metal-rows divide-y px-4 sm:px-5">

@@ -61,7 +61,7 @@
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
     overscroll-behavior-y: none;
-    scroll-padding-top: 6rem;
+    scroll-padding-top: 5rem;
   }
 
   body {
@@ -93,10 +93,6 @@
     font-weight: var(--display-weight);
     letter-spacing: -0.024em;
     text-wrap: balance;
-  }
-  /* Emphasis inside a heading is a change of colour, not of letters */
-  :is(h1, h2) em {
-    @apply not-italic text-amber-600;
   }
 
   .font-display {
@@ -240,7 +236,25 @@
     backdrop-filter: blur(22px) saturate(1.6);
     box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.28), 0 14px 36px -14px rgb(12 14 6 / 0.6);
   }
-  /* Depth. Cards swing up into place as they scroll in and lean towards a mouse (useTilt.ts);
+  /* The menu bar. On phones and tablets it is a solid strip, so words passing under it
+     never read through; on wide screens it floats as a capsule. */
+  .menu-glass {
+    border-width: 0 0 1px;
+  }
+  .glass-light.menu-glass { background: rgb(250 245 233); box-shadow: 0 1px 0 rgb(60 44 16 / 0.08); }
+  .glass-dark.menu-glass { background: rgb(47 52 30); box-shadow: none; }
+  @media (min-width: 1180px) {
+    .menu-glass { @apply rounded-full border; }
+    .glass-light.menu-glass {
+      background: linear-gradient(170deg, rgb(255 253 247 / 0.94), rgb(250 245 233 / 0.88));
+      box-shadow: inset 0 1px 0 #fff, 0 12px 32px -12px rgb(40 32 12 / 0.3);
+    }
+    .glass-dark.menu-glass {
+      background: linear-gradient(160deg, rgb(52 57 33 / 0.78), rgb(30 33 18 / 0.84));
+      box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.28), 0 14px 36px -14px rgb(12 14 6 / 0.6);
+    }
+  }
+  /* Depth. On wide screens cards swing up into place as they scroll in and lean towards a mouse (useTilt.ts);
      pictures behind words drift slower than the page. All of it runs off the main thread. */
   @media (prefers-reduced-motion: no-preference) {
     main .panel:not(form) {
@@ -248,10 +262,12 @@
       transition: --tilt-x 0.35s ease-out, --tilt-y 0.35s ease-out, border-color 0.3s;
     }
     @supports (animation-timeline: view()) {
+      @media (min-width: 1024px) {
       main .panel:not(form) {
         animation: cardRise linear both;
         animation-timeline: view();
         animation-range: entry 0% entry 90%;
+      }
       }
       .room > :is(.room-picture, .bowl-frame) {
         animation: roomDrift linear both;
@@ -291,10 +307,6 @@
   /* Gold lettering catches the light like the lotus. Headings given their own colour keep it. */
   .on-dark:not(.room) :is(h1, h2, h3):not([class*='text-ink'], [class*='text-cream']) {
     @apply text-metal;
-  }
-  .on-dark :is(h1, h2) em {
-    @apply text-cream-50;
-    -webkit-text-fill-color: currentColor;
   }
   .on-dark :focus-visible {
     outline-color: #EBC878;

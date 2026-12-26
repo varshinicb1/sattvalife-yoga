@@ -13,7 +13,6 @@ test('people who prefer less motion get the still picture and no video download'
   await page.getByAltText('Hands unrolling a yoga mat on a wooden floor').scrollIntoViewIfNeeded()
   await page.waitForLoadState('networkidle')
   await expect(page.locator('video')).toHaveCount(0)
-  await expect(page.getByRole('button', { name: 'Pause the candles' })).toHaveCount(0)
   expect(videos).toEqual([])
 })
 
@@ -29,16 +28,11 @@ test('the footage on the home page is silent and can be paused', async ({ page }
   expect(await video.evaluate((v: HTMLVideoElement) => v.paused)).toBe(true)
 })
 
-test('the candles breathe in and out, and can be paused', async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: 'no-preference' })
+test('the breathing section the owner took off the home page stays off', async ({ page }) => {
   await page.goto('/')
-  const room = page.getByRole('region', { name: ROOMS.breath.title })
-  await room.scrollIntoViewIfNeeded()
-  await expect(room.getByText('Breathe in', { exact: true })).toBeVisible()
-  await expect(room.getByText('Breathe out', { exact: true })).toBeVisible({ timeout: 8000 })
-  await room.getByRole('button', { name: 'Pause the candles' }).click()
-  await expect(room.getByText('Breathe out', { exact: true })).toHaveCount(0)
-  await expect(room.getByRole('button', { name: 'Play the candles' })).toBeVisible()
+  await expect(page.getByRole('button', { name: ROOMS.sound.cta }).first()).toBeAttached()
+  await expect(page.getByText(/breathe in/i)).toHaveCount(0)
+  await expect(page.getByText('Take one breath with us')).toHaveCount(0)
 })
 
 test('nothing sounds until a bowl is rung, and every bowl can be tapped', async ({ page }) => {

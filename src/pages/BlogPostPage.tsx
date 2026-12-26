@@ -61,7 +61,7 @@ export default function BlogPostPage() {
   const related = blogPosts.filter((p) => p.slug !== post.slug).slice(0, 2)
 
   return (
-    <article className="pt-[calc(80px+env(safe-area-inset-top))]">
+    <article className="pt-[calc(72px+env(safe-area-inset-top))] min-[1180px]:pt-20">
       <header className="container-page pt-5 sm:pt-8">
         <div className="mx-auto max-w-[700px]">
           <Link to="/blog" className="inline-flex items-center gap-2 text-sm font-semibold text-ink-700 hover:text-ink-900">

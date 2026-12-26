@@ -47,7 +47,7 @@ export default function Hero() {
         }`}
       />
 
-      <div className="container-page flex flex-1 flex-col pb-6 pt-[calc(80px+env(safe-area-inset-top))] sm:justify-center sm:pb-8">
+      <div className="container-page flex flex-1 flex-col pb-6 pt-[calc(76px+env(safe-area-inset-top))] min-[1180px]:pt-20 sm:justify-center sm:pb-8">
         <m.div {...enter} className="glass-dark w-fit max-w-[40rem] rounded-3xl p-4 sm:p-7">
           <p className="text-base font-semibold text-gold-pale sm:text-xl">{brand.tagline}</p>
           <h1 className="mt-1.5 text-[1.88rem] leading-[1.1] xs:text-[2.08rem] sm:mt-3 sm:text-6xl sm:leading-[1.08] lg:text-[3.4rem] lg:leading-[1.06]">{STORY.hero.title}</h1>

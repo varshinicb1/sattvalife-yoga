@@ -32,31 +32,13 @@ export type PlateArt = 'bowl' | 'mat' | 'lotus'
 
 const slots = {
   heroPortrait: {
-    where: 'Homepage hero, the large arched photo',
+    where: 'Homepage first screen, the large photo',
     brief:
-      'Amisha or Nish mid-pose at Trinity Methodist Church, full body, upright crop with space above the head. Currently filled with a portrait of Amisha: it is the highest-resolution genuine photograph we hold, and the brief asks for real images of the instructors. Replace it with a class photograph from the shoot.',
+      'Amisha teaching the Tuesday class at Trinity Methodist Church, faces visible, space above the heads. It is cropped wide on phones and 4/5 on desktop, so keep the subject in the middle. Currently filled with a 500px garden photo, the only genuine picture we hold that shows a calm seated practice.',
     ratio: '4/5',
-    supply: '1230 x 1536px',
-    src: '/images/opt/amisha-800.webp',
-    srcSet: '/images/opt/amisha-480.webp 480w, /images/opt/amisha-800.webp 800w',
-    sizes: '(min-width: 1024px) 420px, 78vw',
-    alt: 'Amisha Soni, founder and teacher at Sattvalife Yoga',
-  },
-  focusBack: {
-    where: 'Homepage, the large "Back" panel in Back · Belly · Breath',
-    brief: 'A backbend or spine-lengthening pose, landscape, shot wide enough to crop. Currently filled by a 500px garden photo that is softer than the panel deserves.',
-    ratio: '16/10',
-    supply: '1600 x 1000px',
-    src: '/images/opt/garden-1-500.webp',
-    alt: 'A deep backbend during a Sattvalife class',
-  },
-  heroInset: {
-    where: 'Homepage hero, the small circle overlapping the photo',
-    brief: 'A warm close-up: hands in prayer, a seated student smiling, or a teaching moment',
-    ratio: '1/1',
-    supply: '600 x 600px',
+    supply: '1600 x 1600px',
     src: '/images/opt/garden-3-500.webp',
-    alt: 'Seated meditation during an outdoor Sattvalife class',
+    alt: 'Seated meditation on the mat during an outdoor Sattvalife session',
   },
   classTue: {
     where: 'Classes page, Tuesday row',
@@ -145,14 +127,6 @@ const slots = {
     supply: '760 x 950px',
     src: '/images/opt/office-session-1-1024.webp',
     alt: 'Amisha leading a workplace yoga session',
-  },
-  community: {
-    where: 'Pre-footer community band',
-    brief: 'Four recent Instagram posts: class moments, the community, a pose breakdown',
-    ratio: '1/1',
-    supply: '800 x 800px each',
-    src: null,
-    alt: 'A recent post from the Sattvalife Instagram',
   },
 } satisfies Record<string, PhotoSlot>
 

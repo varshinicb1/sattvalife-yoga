@@ -3,7 +3,6 @@ import { ArrowRight, Mail, MapPin } from 'lucide-react'
 import PageHero from '@/components/PageHero'
 import { Reveal, SectionHeading } from '@/components/motion-primitives'
 import { ContactForm } from '@/sections/Contact'
-import SocialLinks from '@/components/SocialLinks'
 import { BrandIcon } from '@/components/BrandIcon'
 import { TIMETABLE } from '@/data/content'
 import { useCmsContent, whatsappHref } from '@/hooks/useCmsContent'
@@ -18,28 +17,24 @@ function RouteCard({
   title,
   text,
   action,
-  primary = false,
   delay = 0,
 }: {
   title: string
   text: string
   action: { label: string; to?: string; href?: string }
-  primary?: boolean
   delay?: number
 }) {
   const inner = (
     <>
       <h2 className="text-[1.9rem] leading-tight sm:text-[2.2rem]">{title}</h2>
       <p className="mt-2.5 flex-1 text-base leading-relaxed text-ink-700/85">{text}</p>
-      <span className={`${primary ? 'btn-primary' : 'btn-outline'} mt-5 self-start`}>
+      <span className="btn-outline mt-5 self-start">
         {action.label}
         <ArrowRight className="h-4 w-4" />
       </span>
     </>
   )
-  const shell = `flex h-full flex-col rounded-3xl border p-6 shadow-soft transition-colors sm:p-7 ${
-    primary ? 'border-amber-400/35 bg-amber-50/60' : 'border-forest-900/[0.08] bg-white/85 hover:border-amber-400/50'
-  }`
+  const shell = 'flex h-full flex-col rounded-3xl border border-forest-900/[0.08] bg-white/85 p-6 shadow-soft transition-colors hover:border-amber-400/50 sm:p-7'
 
   return (
     <Reveal delay={delay} className="h-full">
@@ -63,7 +58,7 @@ export default function ContactPage() {
   return (
     <>
       <PageHero
-        eyebrow="Contact us"
+        compact
         title="How can we help?"
         intro="Ask us anything, or register as a new student before your first class."
       />
@@ -79,7 +74,6 @@ export default function ContactPage() {
             title="Register for classes"
             text="New to Sattvalife? A short health and consent form so we can adapt every pose to you. Takes about three minutes."
             action={{ label: 'Register now', to: '/registration' }}
-            primary
             delay={0.08}
           />
         </div>
@@ -87,7 +81,7 @@ export default function ContactPage() {
 
       {/* Direct channels, as a slim band rather than a tall section of mostly air */}
       <section aria-label="Ways to reach us" className="band-y border-y border-forest-900/[0.07] bg-white/60">
-        <ul className="container-page grid gap-8 sm:gap-6 md:grid-cols-3">
+        <ul className="container-page grid gap-8 sm:gap-6 md:grid-cols-2">
           {[
             {
               key: 'whatsapp',
@@ -118,12 +112,6 @@ export default function ContactPage() {
                 </a>
               ),
               note: 'For enquiries, quotes and anything in writing.',
-            },
-            {
-              key: 'social',
-              heading: 'Follow along',
-              body: <SocialLinks className="mt-2 -ml-2.5" />,
-              note: 'Class news, workshops and the occasional pose breakdown.',
             },
           ].map((c, i) => (
             <li

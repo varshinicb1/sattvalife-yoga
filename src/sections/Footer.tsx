@@ -4,17 +4,10 @@ import NewsletterForm from '@/components/NewsletterForm'
 import { BrandIcon } from '@/components/BrandIcon'
 import SocialLinks from '@/components/SocialLinks'
 import { Logo } from '@/sections/Navbar'
-import { FOOTER_EXPLORE } from '@/lib/nav'
+import { FOOTER_EXPLORE, LEGAL_LINKS } from '@/lib/nav'
 import { TIMETABLE } from '@/data/content'
 import { useCmsContent, whatsappHref } from '@/hooks/useCmsContent'
 import { formatRange } from '@/lib/schedule'
-
-const LEGAL = [
-  { label: 'Privacy', to: '/privacy' },
-  { label: 'Cookies', to: '/cookies' },
-  { label: 'Terms & Conditions', to: '/terms' },
-  { label: 'Accessibility', to: '/accessibility' },
-]
 
 export default function Footer() {
   const { settings } = useCmsContent()
@@ -34,7 +27,7 @@ export default function Footer() {
 
       <div className="container-page relative">
         {/* Newsletter */}
-        <div className="grid gap-8 border-b border-cream-50/10 py-12 md:grid-cols-2 md:items-center md:py-14">
+        <div className="grid gap-6 border-b border-cream-50/10 py-10 md:grid-cols-2 md:items-center md:gap-8">
           <div>
             <h2 className="text-3xl !text-cream-50 sm:text-4xl">Stay in the flow</h2>
             <p className="mt-3 max-w-md text-cream-100/70">New classes, workshops and seasonal wellbeing tips from Amisha and Nish.</p>
@@ -42,11 +35,11 @@ export default function Footer() {
           <NewsletterForm />
         </div>
 
-        {/* Four columns */}
-        <div className="grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-4 lg:py-14">
+        {/* Four columns; on phones the two link lists sit side by side */}
+        <div className="grid grid-cols-2 gap-x-6 gap-y-9 py-10 lg:grid-cols-[1.3fr_1fr_0.8fr_1.3fr] lg:gap-10 lg:py-12">
           {/* 1. Brand */}
-          <div>
-            <Link to="/" aria-label="Sattvalife Yoga, home" className="inline-block">
+          <div className="col-span-2 sm:col-span-1">
+            <Link to="/" aria-label="Sattvalife Yoga & Wellness, home" className="inline-block">
               <Logo light />
             </Link>
             <p className="mt-5 max-w-xs text-base leading-relaxed text-cream-100/70">
@@ -57,10 +50,10 @@ export default function Footer() {
           {/* 2. Explore */}
           <nav aria-label="Explore">
             <h2 className="font-sans text-xs font-semibold uppercase tracking-[0.2em] !text-amber-300">Explore</h2>
-            <ul className="mt-5 space-y-2.5 text-base">
+            <ul className="mt-4 space-y-1.5 text-base">
               {FOOTER_EXPLORE.map((l) => (
                 <li key={l.to}>
-                  <Link to={l.to} className="inline-block py-1 text-cream-100/80 transition-colors hover:text-cream-50">
+                  <Link to={l.to} className="inline-block py-1 leading-snug text-cream-100/80 transition-colors hover:text-cream-50">
                     {l.label}
                   </Link>
                 </li>
@@ -68,19 +61,26 @@ export default function Footer() {
             </ul>
           </nav>
 
-          {/* 3. Join & contact */}
-          <nav aria-label="Join and contact">
+          {/* 3. Join */}
+          <nav aria-label="Join us">
             <h2 className="font-sans text-xs font-semibold uppercase tracking-[0.2em] !text-amber-300">Join us</h2>
-            <ul className="mt-5 space-y-2.5 text-base">
+            <ul className="mt-4 space-y-1.5 text-base">
               <li>
-                <Link to="/classes" className="inline-block py-1 text-cream-100/80 transition-colors hover:text-cream-50">Book a class</Link>
+                <Link to="/classes" className="inline-block py-1 leading-snug text-cream-100/80 transition-colors hover:text-cream-50">Book a class</Link>
               </li>
               <li>
-                <Link to="/registration" className="inline-block py-1 text-cream-100/80 transition-colors hover:text-cream-50">Register</Link>
+                <Link to="/registration" className="inline-block py-1 leading-snug text-cream-100/80 transition-colors hover:text-cream-50">Register</Link>
               </li>
               <li>
-                <Link to="/contact" className="inline-block py-1 text-cream-100/80 transition-colors hover:text-cream-50">Contact us</Link>
+                <Link to="/contact" className="inline-block py-1 leading-snug text-cream-100/80 transition-colors hover:text-cream-50">Contact us</Link>
               </li>
+            </ul>
+          </nav>
+
+          {/* 4. Socials + where we teach */}
+          <div className="col-span-2 sm:col-span-1">
+            <h2 className="font-sans text-xs font-semibold uppercase tracking-[0.2em] !text-amber-300">Contact &amp; follow</h2>
+            <ul className="mt-4 space-y-1.5 text-base">
               <li>
                 <a href={whatsappHref(settings.whatsappNumber)} target="_blank" rel="noreferrer" className="flex items-center gap-2 py-1 text-cream-100/80 transition-colors hover:text-cream-50">
                   <BrandIcon name="whatsapp" className="h-4 w-4" colored onDark />
@@ -94,13 +94,8 @@ export default function Footer() {
                 </a>
               </li>
             </ul>
-          </nav>
-
-          {/* 4. Socials + where we teach */}
-          <div>
-            <h2 className="font-sans text-xs font-semibold uppercase tracking-[0.2em] !text-amber-300">Follow</h2>
-            <SocialLinks tone="dark" className="mt-5" />
-            <h2 className="mt-8 font-sans text-xs font-semibold uppercase tracking-[0.2em] !text-amber-300">Weekly classes</h2>
+            <SocialLinks tone="dark" className="-ml-2.5 mt-3" />
+            <h2 className="mt-6 font-sans text-xs font-semibold uppercase tracking-[0.2em] !text-amber-300">Weekly classes</h2>
             <ul className="mt-4 space-y-3 text-base">
               {TIMETABLE.venues.map((v) => (
                 <li key={v.id}>
@@ -121,8 +116,8 @@ export default function Footer() {
 
         {/* Bottom bar */}
         <div className="flex flex-col gap-4 border-t border-cream-50/10 py-7 text-sm text-cream-100/60 md:flex-row md:items-center md:justify-between">
-          <ul className="flex flex-wrap gap-x-6 gap-y-1">
-            {LEGAL.map((l) => (
+          <ul className="grid grid-cols-2 gap-x-6 gap-y-1 sm:flex sm:flex-wrap">
+            {LEGAL_LINKS.map((l) => (
               <li key={l.to}>
                 <Link to={l.to} className="inline-block py-1 hover:text-cream-50">
                   {l.label}

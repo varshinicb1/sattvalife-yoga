@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router'
-import { CalendarPlus, Check, Clock, MapPin, Plus, Ticket, Users } from 'lucide-react'
+import { CalendarPlus, Check, Plus, Users } from 'lucide-react'
 import PageHero from '@/components/PageHero'
 import { Reveal, SectionHeading } from '@/components/motion-primitives'
 import { PlanCards, PaymentNote } from '@/sections/Courses'
@@ -53,53 +53,37 @@ function ClassRow({ entry, index }: { entry: ClassEntry; index: number }) {
         </div>
 
         <div className="grid gap-5 border-t border-forest-900/[0.07] px-6 pb-6 pt-6 sm:px-8 lg:border-l lg:border-t-0 lg:px-8 lg:py-8">
-          <div className="grid gap-3 text-base">
-            <p className="flex items-baseline justify-between gap-4">
-              <span className="text-ink-700/70">When</span>
-              <span className="text-right font-semibold text-ink-900">
-                {venue.day}s, {formatRange(venue)}
-              </span>
-            </p>
-            <p className="flex items-baseline justify-between gap-4">
-              <span className="text-ink-700/70">Where</span>
-              <a href={venue.mapsUrl} target="_blank" rel="noreferrer" className="group text-right font-semibold text-ink-900">
-                <span className="group-hover:underline">{venue.hall}</span>
-                <span className="block text-sm font-normal text-ink-700/75">
-                  <MapPin className="mr-1 inline h-3.5 w-3.5 text-amber-600" strokeWidth={1.8} />
+          {/* Label over answer on phones, label beside answer from sm. Answers always start on one line. */}
+          <dl className="grid gap-x-6 gap-y-3 text-base sm:grid-cols-[6.5rem_1fr] [&>dt]:text-ink-700/75 [&>dd]:-mt-2.5 [&>dd]:text-ink-900 sm:[&>dd]:mt-0">
+            <dt>When</dt>
+            <dd className="font-semibold">
+              {venue.day}s, {formatRange(venue)}
+            </dd>
+            <dt>Where</dt>
+            <dd>
+              <a href={venue.mapsUrl} target="_blank" rel="noreferrer" className="group">
+                <span className="font-semibold group-hover:underline">{venue.hall}</span>
+                <span className="block text-sm text-ink-700/75">
                   {venue.area}, {venue.postcode}
                 </span>
               </a>
-            </p>
-            <p className="flex items-baseline justify-between gap-4">
-              <span className="text-ink-700/70">Level</span>
-              <span className="text-right font-semibold text-ink-900">{entry.audience}</span>
-            </p>
-            <p className="flex items-baseline justify-between gap-4">
-              <span className="text-ink-700/70">Duration</span>
-              <span className="text-right font-semibold text-ink-900">
-                <Clock className="mr-1 inline h-3.5 w-3.5 text-amber-600" strokeWidth={1.8} />
-                {formatDuration(venue)}
-              </span>
-            </p>
-            <p className="flex items-baseline justify-between gap-4">
-              <span className="text-ink-700/70">Availability</span>
-              <span className="text-right font-medium text-ink-900">
-                <Ticket className="mr-1 inline h-3.5 w-3.5 text-amber-600" strokeWidth={1.8} />
-                {entry.availability}
-              </span>
-            </p>
-            <p className="flex items-baseline justify-between gap-4">
-              <span className="text-ink-700/70">Price</span>
-              <span className="text-right">
-                <span className="font-serif text-3xl font-semibold text-ink-900">£{entry.price}</span>
-                <span className="block text-sm text-ink-700/75">{entry.priceNote}</span>
-              </span>
-            </p>
-          </div>
+            </dd>
+            <dt>Level</dt>
+            <dd className="font-semibold">{entry.audience}</dd>
+            <dt>Duration</dt>
+            <dd className="font-semibold">{formatDuration(venue)}</dd>
+            <dt>Availability</dt>
+            <dd>{entry.availability}</dd>
+            <dt>Price</dt>
+            <dd>
+              <span className="block font-serif text-3xl font-semibold">£{entry.price}</span>
+              <span className="block text-sm text-ink-700/75">{entry.priceNote}</span>
+            </dd>
+          </dl>
 
           <div className="grid gap-2.5 sm:grid-cols-2">
-            <button type="button" onClick={() => openBooking({ courseId: 'dropIn', venueId: venue.id })} className="btn-primary !tracking-[0.08em]">
-              BOOK NOW
+            <button type="button" onClick={() => openBooking({ courseId: 'dropIn', venueId: venue.id })} className="btn-primary">
+              Book a class
             </button>
             {sessions.length > 0 && (
               <button type="button" onClick={() => downloadIcs(venue, sessions[0])} className="btn-outline">
@@ -147,11 +131,7 @@ export default function ClassesPage() {
                 type="button"
                 aria-pressed={filter === f}
                 onClick={() => setFilter(f)}
-                className={`rounded-full border px-5 py-2 text-[0.95rem] font-medium transition-colors duration-200 ${
-                  filter === f
-                    ? 'border-amber-400 bg-amber-300 text-ink-950'
-                    : 'border-forest-900/15 text-ink-700 hover:border-amber-400 hover:bg-amber-300 hover:text-ink-950'
-                }`}
+                className="chip"
               >
                 {f}
               </button>
@@ -239,8 +219,8 @@ export default function ClassesPage() {
             <Check className="mr-2 inline h-5 w-5 text-amber-600" strokeWidth={2.2} />
             Mats and props provided. Just bring water and clothes you can move in.
           </p>
-          <button type="button" onClick={() => openBooking({ courseId: 'dropIn' })} className="btn-primary btn-lg !tracking-[0.08em]">
-            BOOK NOW
+          <button type="button" onClick={() => openBooking({ courseId: 'dropIn' })} className="btn-primary btn-lg">
+            Book a class
           </button>
         </div>
       </section>

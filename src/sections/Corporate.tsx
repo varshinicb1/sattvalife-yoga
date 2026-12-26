@@ -37,7 +37,7 @@ export function CorporateTeaser() {
               </figcaption>
             </figure>
           )}
-          <Link to="/corporate" className="btn-primary btn-lg mt-10">
+          <Link to="/corporate" className="btn-ghost-light btn-lg mt-10">
             Explore Sattvalife@Work
             <ArrowRight className="h-4 w-4" />
           </Link>

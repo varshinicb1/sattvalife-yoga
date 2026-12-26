@@ -24,3 +24,11 @@ export const FOOTER_EXPLORE = [
   { label: 'Reviews', to: '/reviews' },
   { label: 'Journal', to: '/blog' },
 ]
+
+/** The four policy pages, in the footer and at the end of each policy. */
+export const LEGAL_LINKS = [
+  { label: 'Privacy', to: '/privacy' },
+  { label: 'Cookies', to: '/cookies' },
+  { label: 'Terms & Conditions', to: '/terms' },
+  { label: 'Accessibility', to: '/accessibility' },
+]

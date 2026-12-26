@@ -27,7 +27,7 @@ export default function CheckoutPage() {
   return (
     <>
       <PageHero
-        eyebrow="Book & pay"
+        compact
         title={
           <>
             Save your <em className="font-normal text-forest-600">mat</em>
@@ -60,7 +60,7 @@ export default function CheckoutPage() {
                 onClick={() => openBooking({ courseId: 'dropIn', venueId: tue.id })}
                 className="btn-primary btn-lg self-start lg:self-auto"
               >
-                Book this class
+                Book a class
                 <ArrowRight className="h-4 w-4" />
               </button>
             </div>

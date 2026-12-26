@@ -51,7 +51,7 @@ export default function UpcomingClasses({
           <p className="mt-3 max-w-[52ch] text-base leading-relaxed text-ink-700/85">{copy.text}</p>
         </div>
 
-        <div className="lg:w-[25rem] lg:shrink-0">
+        <div className="lg:w-[28rem] xl:w-[34rem] lg:shrink-0">
           {status === 'sent' ? (
             <p role="status" className="flex items-start gap-3 rounded-2xl border border-amber-400/40 bg-white/80 px-5 py-4 text-ink-800">
               <Check className="mt-0.5 h-5 w-5 shrink-0 text-amber-600" strokeWidth={2.2} />
@@ -75,7 +75,7 @@ export default function UpcomingClasses({
                   className="field sm:flex-1"
                 />
                 <input type="text" name={HONEYPOT} tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
-                <button type="submit" disabled={status === 'sending'} className="btn-primary shrink-0">
+                <button type="submit" disabled={status === 'sending'} className="btn-outline shrink-0">
                   {status === 'sending' ? 'Sending…' : copy.cta}
                   <ArrowRight className="h-4 w-4" />
                 </button>

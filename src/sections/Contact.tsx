@@ -86,7 +86,7 @@ export function ContactForm({
         </div>
         <div>
           <label htmlFor={`${id}-phone`} className="field-label">
-            Phone <span className="font-normal text-ink-700/60">(optional)</span>
+            Phone <span className="font-normal text-ink-700/80">(optional)</span>
           </label>
           <input id={`${id}-phone`} name="phone" type="tel" autoComplete="tel" inputMode="tel" className="field" />
         </div>
@@ -102,7 +102,7 @@ export function ContactForm({
           {error}
         </p>
       )}
-      <button type="submit" disabled={status === 'sending'} className="btn-primary btn-lg mt-6 w-full sm:w-auto">
+      <button type="submit" disabled={status === 'sending'} className="btn-outline btn-lg mt-6 w-full sm:w-auto">
         {status === 'sending' ? 'Sending…' : submitLabel}
       </button>
     </form>

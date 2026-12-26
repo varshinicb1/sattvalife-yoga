@@ -127,16 +127,17 @@
   .btn-lg {
     @apply px-8 py-4 text-base;
   }
-  /* One gold capsule everywhere: gold fill for actions, a gold tint for hover,
-     current page and selected chips. Forest stays as the resting outline colour. */
+  /* A filled gold button means "book" and nothing else, so it always stands out.
+     Every other action is an outline (btn-ghost-light on dark bands). Gold stays
+     as the hover, current-page and selected-chip tint the client asked for. */
   .btn-primary {
     @apply btn border border-amber-400/40 bg-amber-300 text-ink-950 shadow-soft hover:border-amber-300 hover:bg-amber-200 hover:shadow-lift;
   }
   .btn-outline {
-    @apply btn border border-forest-600/35 text-ink-800 hover:border-amber-400 hover:bg-amber-300 hover:text-ink-950;
+    @apply btn border border-forest-600/70 text-ink-800 hover:border-amber-400 hover:bg-amber-300 hover:text-ink-950;
   }
   .btn-ghost-light {
-    @apply btn border border-cream-50/35 text-cream-50 hover:border-amber-300 hover:bg-amber-300 hover:text-ink-950;
+    @apply btn border border-cream-50/60 text-cream-50 hover:border-amber-300 hover:bg-amber-300 hover:text-ink-950;
   }
 
   /* Pill used for filters and checkbox/radio options. Hover = gold tint, selected = gold capsule. */
@@ -171,6 +172,24 @@
 
   .card {
     @apply rounded-3xl border border-forest-900/[0.06] bg-white/80 shadow-soft;
+  }
+
+  /* ───── Policy pages: the look of the plain elements inside <PolicyPage> ───── */
+  .policy {
+    @apply space-y-9 text-base leading-relaxed text-ink-800;
+  }
+  .policy section {
+    @apply space-y-3;
+  }
+  .policy h2 {
+    @apply text-2xl sm:text-[1.7rem];
+  }
+  .policy ul {
+    /* Bullets hang outside the text, so wrapped lines line up with the first */
+    @apply list-outside list-disc space-y-2 pl-6 marker:text-amber-600;
+  }
+  .policy-note {
+    @apply space-y-2 rounded-2xl bg-forest-50 p-5;
   }
 
   /* Temple-arch frame used for portraits & hero imagery */

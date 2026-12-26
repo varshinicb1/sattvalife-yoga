@@ -3,6 +3,7 @@ import { Link } from 'react-router'
 import { Check } from 'lucide-react'
 import PageHero from '@/components/PageHero'
 import { Reveal } from '@/components/motion-primitives'
+import Paragraphs from '@/components/Paragraphs'
 import { ContactForm } from '@/sections/Contact'
 import { CORPORATE, COURSES, REVIEWS } from '@/data/content'
 import { openBooking } from '@/lib/bookingStore'
@@ -46,10 +47,10 @@ export default function CorporatePage() {
         intro={CORPORATE.tagline}
       >
         <div className="flex flex-col gap-3 sm:flex-row">
-          <Link to="/corporate#enquire" className="btn-primary btn-lg">
+          <Link to="/corporate#enquire" className="btn-outline btn-lg">
             Request a proposal
           </Link>
-          <button type="button" onClick={() => openBooking({ courseId: 'corporate' })} className="btn-outline btn-lg">
+          <button type="button" onClick={() => openBooking({ courseId: 'corporate' })} className="btn-primary btn-lg">
             Book at £{plan.price} a session
           </button>
         </div>
@@ -87,15 +88,15 @@ export default function CorporatePage() {
         <div className="container-page grid gap-14 lg:grid-cols-2 lg:gap-20">
           <Reveal>
             <h2 className="text-4xl leading-[1.08] sm:text-5xl">Healthier, happier teams</h2>
-            <p className="mt-6 text-lg leading-relaxed text-ink-700/85">{CORPORATE.body}</p>
+            <Paragraphs text={CORPORATE.body} className="mt-6 max-w-[62ch] text-lg leading-relaxed text-ink-700/85" />
           </Reveal>
           <Reveal delay={0.1}>
             <h3 className="text-3xl">{CORPORATE.offersTitle}</h3>
             <p className="mt-3 text-ink-700/80">{CORPORATE.offersIntro}</p>
-            <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+            <ul className="mt-6 divide-y divide-forest-900/[0.08] border-y border-forest-900/[0.08]">
               {CORPORATE.offers.map((o) => (
-                <li key={o} className="flex gap-3 rounded-2xl bg-white/80 p-4 text-base text-ink-900 shadow-soft">
-                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-forest-600" strokeWidth={2.2} />
+                <li key={o} className="flex gap-3 py-3.5 text-base text-ink-900">
+                  <Check className="mt-2 h-4 w-4 shrink-0 text-forest-600" strokeWidth={2.2} />
                   {o}
                 </li>
               ))}

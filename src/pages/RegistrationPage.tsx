@@ -10,7 +10,7 @@ function Field({ label, id, optional, children }: { label: string; id: string; o
   return (
     <div>
       <label htmlFor={id} className="field-label">
-        {label} {optional && <span className="font-normal text-ink-700/60">(optional)</span>}
+        {label} {optional && <span className="font-normal text-ink-700/80">(optional)</span>}
       </label>
       {children}
     </div>
@@ -93,14 +93,14 @@ export default function RegistrationPage() {
   return (
     <>
       <PageHero
-        eyebrow="New students"
+        compact
         title="Registration & health form"
         intro="Please complete this once before your first class. It helps us understand your body and keep you safe. It takes about three minutes."
       />
 
       <section className="section-pb pt-2">
         <div className="container-page">
-          <Reveal className="mx-auto max-w-3xl">
+          <Reveal className="max-w-3xl">
             <form onSubmit={handleSubmit} className="space-y-10 rounded-3xl border border-forest-900/[0.08] bg-white p-6 shadow-soft sm:p-10">
               <Section title="About you">
                 <Field label="First name" id={f('first')}>
@@ -228,7 +228,7 @@ export default function RegistrationPage() {
                   <label className="flex items-start gap-3 text-ink-900">
                     <input type="checkbox" name="photoConsent" className="mt-1 h-5 w-5 shrink-0 accent-forest-600" />
                     <span>
-                      {REGISTRATION_FORM.photoConsent} <span className="text-ink-700/60">(optional)</span>
+                      {REGISTRATION_FORM.photoConsent} <span className="text-ink-700/80">(optional)</span>
                     </span>
                   </label>
                 </div>
@@ -242,7 +242,7 @@ export default function RegistrationPage() {
                 </p>
               )}
 
-              <button type="submit" disabled={status === 'sending'} className="btn-primary btn-lg w-full">
+              <button type="submit" disabled={status === 'sending'} className="btn-outline btn-lg w-full">
                 {status === 'sending' ? 'Submitting…' : 'Submit registration'}
               </button>
             </form>

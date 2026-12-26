@@ -84,9 +84,9 @@ export function ReviewsShowcase() {
 
 function ReviewCard({ review }: { review: Review }) {
   return (
-    <figure className="break-inside-avoid rounded-3xl border border-forest-900/[0.07] bg-white/85 p-7 shadow-soft">
+    <figure className="flex h-full flex-col rounded-3xl border border-forest-900/[0.07] bg-white/85 p-7 shadow-soft">
       <Stars className="h-4 w-4" label={`${review.rating} out of 5 stars`} n={review.rating} />
-      <blockquote className="mt-4 text-[1.05rem] leading-relaxed text-ink-900">“{review.text}”</blockquote>
+      <blockquote className="mt-4 flex-1 text-[1.05rem] leading-relaxed text-ink-900">“{review.text}”</blockquote>
       <figcaption className="mt-5 flex items-center justify-between gap-3 border-t border-forest-900/[0.07] pt-4">
         <span>
           <span className="block font-semibold text-ink-900">{review.author}</span>
@@ -98,12 +98,25 @@ function ReviewCard({ review }: { review: Review }) {
   )
 }
 
-/** Reviews page: every verified review in a masonry layout. */
+const SPAN: Record<number, string> = { 2: 'md:col-span-2', 3: 'md:col-span-3', 6: 'md:col-span-6' }
+
+/** Fills whole rows of a six-column grid, `per` cards to a row; a short last row stretches to the edge. */
+function fillRows(reviews: Review[], per: 2 | 3) {
+  const leftover = reviews.length % per
+  return reviews.map((review, i) => ({ review, span: SPAN[6 / (i >= reviews.length - leftover ? leftover : per)] }))
+}
+
+/** Reviews page: every verified review, longest first, in rows with no gaps. */
 export function ReviewWall() {
+  const sorted = [...REVIEWS].sort((a, b) => b.text.length - a.text.length)
+  const isShort = (r: Review) => r.text.length < 60
+  const cards = [...fillRows(sorted.filter((r) => !isShort(r)), 2), ...fillRows(sorted.filter(isShort), 3)]
   return (
-    <div className="columns-1 gap-5 space-y-5 md:columns-2 lg:columns-3">
-      {REVIEWS.map((r) => (
-        <ReviewCard key={r.author} review={r} />
+    <div className="grid gap-5 md:grid-cols-6">
+      {cards.map(({ review, span }) => (
+        <div key={review.author} className={span}>
+          <ReviewCard review={review} />
+        </div>
       ))}
     </div>
   )

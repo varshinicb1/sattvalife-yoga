@@ -274,7 +274,6 @@ export const ONLINE = {
 export const STORY = {
   hero: {
     title: 'Mind-body mastery & purposeful living',
-    text: 'Sattvalife brings yoga, breath and stillness into everyday life, for people, couples, families and teams. You don’t have to fit yoga. We help yoga fit into your life.',
     cta: 'Discover Sattvalife',
   },
   title: 'What Sattva means',
@@ -293,7 +292,7 @@ export const STORY = {
     },
     {
       title: 'Our philosophy',
-      text: 'Practice should meet you where you are. We learn about each person first, then shape the session around their needs, their abilities and their time.',
+      text: 'You don’t have to fit yoga. We help yoga fit into your life. We learn about each person first, then shape the session around their needs, their abilities and their time.',
     },
   ],
 }

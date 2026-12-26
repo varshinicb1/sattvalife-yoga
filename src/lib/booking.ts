@@ -41,10 +41,11 @@ export function paymentLinkFor(
 
 /**
  * Reads the class date back out of a booking reference such as
- * "dropin-tue-2026-12-29" or "monthly-from-tue-2026-12-29".
+ * "dropin-tue-2026-12-29" or "monthly-from-tue-2026-12-29". When places are
+ * limited, a drop-in also ends in the id of the held place ("-h" and 16 characters).
  */
 export function parseBookingReference(ref: string | null): { plan: 'dropIn' | 'monthly'; date: Date } | null {
-  const match = /^(dropin|monthly-from)-[a-z]+-(\d{4})-(\d{2})-(\d{2})$/.exec(ref ?? '')
+  const match = /^(dropin|monthly-from)-[a-z]+-(\d{4})-(\d{2})-(\d{2})(?:-h[0-9a-f]{16})?$/.exec(ref ?? '')
   if (!match) return null
   const [y, m, d] = match.slice(2).map(Number)
   const date = new Date(y, m - 1, d)

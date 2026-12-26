@@ -1,4 +1,3 @@
-import { useMemo } from 'react'
 import { Link } from 'react-router'
 import { ArrowRight, CalendarDays, MapPin, ShieldCheck } from 'lucide-react'
 import PageHero from '@/components/PageHero'
@@ -6,7 +5,9 @@ import { Reveal, SectionHeading } from '@/components/motion-primitives'
 import { PlanCards, PaymentNote } from '@/sections/Courses'
 import { TIMETABLE } from '@/data/content'
 import { openBooking } from '@/lib/bookingStore'
-import { formatRange, nextSessions, relativeDay } from '@/lib/schedule'
+import CancelledDates from '@/components/CancelledDates'
+import { comingClasses, useClassDates } from '@/lib/classDates'
+import { formatRange, relativeDay } from '@/lib/schedule'
 
 /**
  * Book & pay. Every plan, price and time here comes from content.ts, the same
@@ -20,7 +21,8 @@ import { formatRange, nextSessions, relativeDay } from '@/lib/schedule'
  */
 export default function CheckoutPage() {
   const [tue] = TIMETABLE.venues
-  const next = useMemo(() => nextSessions(tue, 1)[0], [tue])
+  const { going, cancelled } = comingClasses(tue, 1, useClassDates())
+  const next = going.at(0)
 
   return (
     <>
@@ -44,13 +46,14 @@ export default function CheckoutPage() {
                 <div className="mt-4 flex flex-col gap-2 text-base text-ink-700 sm:flex-row sm:gap-6">
                   <span className="inline-flex items-center gap-2">
                     <CalendarDays className="h-4 w-4 text-amber-600" strokeWidth={1.8} />
-                    {relativeDay(next)}, {formatRange(tue)}
+                    {next ? `${relativeDay(next)}, ${formatRange(tue)}` : 'New dates are coming soon'}
                   </span>
                   <a href={tue.mapsUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 hover:underline">
                     <MapPin className="h-4 w-4 text-amber-600" strokeWidth={1.8} />
                     {tue.hall}, {tue.area} {tue.postcode}
                   </a>
                 </div>
+                <CancelledDates dates={cancelled} />
               </div>
               <button
                 type="button"

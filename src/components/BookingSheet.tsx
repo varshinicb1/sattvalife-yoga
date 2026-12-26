@@ -3,6 +3,7 @@ import { m, useReducedMotion } from 'framer-motion'
 import { Link } from 'react-router'
 import { ArrowRight, Check, Lock, X } from 'lucide-react'
 import { COURSES, TIMETABLE, type Venue } from '@/data/content'
+import { holdPlace, useClassDates } from '@/lib/classDates'
 import { useCmsContent, whatsappHref } from '@/hooks/useCmsContent'
 import { closeBooking, type BookingRequest } from '@/lib/bookingStore'
 import { paymentLinkFor } from '@/lib/booking'
@@ -27,11 +28,14 @@ export default function BookingSheet({ request }: { request: BookingRequest }) {
   const reduce = useReducedMotion()
   const course = COURSES.find((c) => c.id === request.courseId) ?? COURSES[0]
   const sessions = useMemo(() => upcomingSessions(), [])
-  const [selected, setSelected] = useState(() => {
-    const preferred = request.venueId ? sessions.find((s) => s.venue.id === request.venueId) : undefined
-    return (preferred ?? sessions[0]).id
-  })
+  const dates = useClassDates()
+  const isOpen = (s: SessionOption) => (dates.get(s.id)?.status ?? 'open') === 'open'
+  const [chosen, setChosen] = useState<string | null>(null)
+  // A date that fills up or is cancelled while the sheet is open stops being the choice
+  const open = sessions.filter(isOpen)
+  const selected = (open.find((s) => s.id === chosen) ?? open.find((s) => s.venue.id === request.venueId) ?? open[0])?.id ?? null
   const [redirecting, setRedirecting] = useState(false)
+  const [error, setError] = useState('')
   const panelRef = useRef<HTMLDivElement>(null)
   const closeRef = useRef<HTMLButtonElement>(null)
 
@@ -39,7 +43,7 @@ export default function BookingSheet({ request }: { request: BookingRequest }) {
   const reference = needsSession ? (course.id === 'monthly' ? `monthly-from-${selected}` : `dropin-${selected}`) : 'corporate-session'
   const session = needsSession ? sessions.find((s) => s.id === selected) : undefined
   const sessionLabel = session ? `${formatSessionDate(session.date)}, ${formatRange(session.venue)}` : null
-  const link = paymentLinkFor(stripe.paymentLinks, course.id, { reference })
+  const link = needsSession && !session ? null : paymentLinkFor(stripe.paymentLinks, course.id, { reference })
 
   useScrollLock(true)
 
@@ -75,10 +79,19 @@ export default function BookingSheet({ request }: { request: BookingRequest }) {
     return () => window.removeEventListener('pageshow', onShow)
   }, [])
 
-  const pay = () => {
+  const pay = async () => {
     if (!link) return
     setRedirecting(true)
-    window.location.assign(link)
+    setError('')
+    try {
+      // Only a drop-in for a class with a limit needs a place kept while paying
+      const limited = course.id === 'dropIn' && session && typeof dates.get(session.id)?.placesLeft === 'number'
+      const hold = limited ? await holdPlace(session.id) : null
+      window.location.assign((hold && paymentLinkFor(stripe.paymentLinks, course.id, { reference: `${reference}-h${hold}` })) || link)
+    } catch (err) {
+      setError((err as Error).message)
+      setRedirecting(false)
+    }
   }
 
   return (
@@ -128,25 +141,41 @@ export default function BookingSheet({ request }: { request: BookingRequest }) {
               <div className="mt-3 grid gap-2">
                 {sessions.map((s) => {
                   const active = s.id === selected
+                  const info = dates.get(s.id)
+                  const closed = !isOpen(s)
                   return (
                     <label
                       key={s.id}
-                      className={`flex cursor-pointer items-center gap-4 rounded-2xl border px-4 py-3 transition-colors ${
-                        active ? 'border-amber-400 bg-amber-50 shadow-soft' : 'border-forest-900/10 hover:border-amber-300/70 hover:bg-amber-50/60'
+                      className={`flex items-center gap-4 rounded-2xl border px-4 py-3 transition-colors ${
+                        closed
+                          ? 'cursor-not-allowed border-forest-900/10 bg-forest-900/[0.03]'
+                          : active
+                            ? 'cursor-pointer border-amber-400 bg-amber-50 shadow-soft'
+                            : 'cursor-pointer border-forest-900/10 hover:border-amber-300/70 hover:bg-amber-50/60'
                       }`}
                     >
-                      <input type="radio" name="session" value={s.id} checked={active} onChange={() => setSelected(s.id)} className="sr-only" />
+                      <input type="radio" name="session" value={s.id} checked={active} disabled={closed} onChange={() => { setChosen(s.id); setError('') }} className="sr-only" />
                       <span className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border ${active ? 'border-amber-400 bg-amber-300' : 'border-forest-900/25'}`}>
                         {active && <span className="h-2 w-2 rounded-full bg-ink-950" />}
                       </span>
                       <span className="flex-1">
-                        <span className="block font-semibold text-ink-900">
+                        <span className={`block font-semibold ${closed ? 'text-ink-700/75 line-through' : 'text-ink-900'}`}>
                           {relativeDay(s.date)}, {formatTime(s.venue.start)}
                         </span>
                         <span className="block text-sm text-ink-700/75">
-                          {s.venue.hall}, {s.venue.area}
+                          {info?.status === 'cancelled' && info.note ? info.note : `${s.venue.hall}, ${s.venue.area}`}
                         </span>
                       </span>
+                      {closed ? (
+                        <span className="shrink-0 text-sm font-semibold text-red-800">{info?.status === 'cancelled' ? 'Cancelled' : 'Full'}</span>
+                      ) : (
+                        typeof info?.placesLeft === 'number' &&
+                        info.placesLeft <= 5 && (
+                          <span className="shrink-0 text-sm font-semibold text-amber-700">
+                            {info.placesLeft} {info.placesLeft === 1 ? 'place' : 'places'} left
+                          </span>
+                        )
+                      )}
                     </label>
                   )
                 })}
@@ -191,6 +220,11 @@ export default function BookingSheet({ request }: { request: BookingRequest }) {
               </span>
             </p>
           )}
+          {error && (
+            <p role="alert" className="mb-4 rounded-xl bg-red-50 px-4 py-3 text-[0.95rem] text-red-800">
+              {error}
+            </p>
+          )}
           {link ? (
             <>
               <button type="button" onClick={pay} disabled={redirecting} className="btn-primary btn-lg w-full">
@@ -213,7 +247,9 @@ export default function BookingSheet({ request }: { request: BookingRequest }) {
             </>
           ) : (
             <>
-              <p className="text-[0.95rem] text-ink-700/85">Online booking is paused at the moment. Message us and we will reserve your place.</p>
+              <p className="text-[0.95rem] text-ink-700/85">{needsSession && !session
+                  ? 'There are no places to book online on these dates. Message us and we will help you find one.'
+                  : 'Online booking is paused at the moment. Message us and we will reserve your place.'}</p>
               <a href={whatsappHref(settings.whatsappNumber, `Hi! I'd like to book: ${course.name}${sessionLabel ? ` (${course.id === 'monthly' ? 'starting ' : ''}${sessionLabel})` : ''}.`)} target="_blank" rel="noreferrer" className="btn-primary btn-lg mt-4 w-full">
                 Book on WhatsApp
               </a>

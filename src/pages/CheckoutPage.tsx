@@ -7,7 +7,7 @@ import { TIMETABLE } from '@/data/content'
 import { openBooking } from '@/lib/bookingStore'
 import CancelledDates from '@/components/CancelledDates'
 import { comingClasses, useClassDates } from '@/lib/classDates'
-import { formatRange, relativeDay } from '@/lib/schedule'
+import { formatRange, relativeDay, venueNote } from '@/lib/schedule'
 
 /**
  * Book & pay. Every plan, price and time here comes from content.ts, the same
@@ -15,7 +15,7 @@ import { formatRange, relativeDay } from '@/lib/schedule'
  *
  * This page previously sold a "30-Day Global Pass", a 5-class pass, Saturday
  * classes, a replay archive and live-converted USD/EUR/INR prices. None of those
- * exist: Sattvalife runs one Tuesday class in Oadby, and the Stripe links charge
+ * exist, and the Stripe links charge
  * in GBP (the 5-class pass even fell through to the £10 drop-in link). It was
  * replaced before the site went live on the main domain.
  */
@@ -48,10 +48,10 @@ export default function CheckoutPage() {
                     <CalendarDays className="h-4 w-4 text-amber-600" strokeWidth={1.8} />
                     {next ? `${relativeDay(next)}, ${formatRange(tue)}` : 'New dates are coming soon'}
                   </span>
-                  <a href={tue.mapsUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 hover:underline">
-                    <MapPin className="h-4 w-4 text-amber-600" strokeWidth={1.8} />
-                    {tue.hall}, {tue.area} {tue.postcode}
-                  </a>
+                  <span className="inline-flex items-center gap-2">
+                    <MapPin className="h-4 w-4 shrink-0 text-amber-600" strokeWidth={1.8} />
+                    {tue.area}. {venueNote(tue)}
+                  </span>
                 </div>
                 <CancelledDates dates={cancelled} />
               </div>

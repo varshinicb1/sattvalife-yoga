@@ -30,6 +30,14 @@ test('Tuesday can be booked, Wednesday is announced without dates or payment, Th
   await expect(page.locator('input[name="session"][value^="wed-"]')).toHaveCount(0)
 })
 
+test('no page shows a hall, a postcode or a link to a map of one', async ({ page }) => {
+  for (const path of ['/', '/classes', '/checkout', '/contact']) {
+    await page.goto(path)
+    await expect(page.getByText('Venue confirmed after payment').first()).toBeAttached()
+    await expect(page.locator('a[href=""], a[href*="maps/search"]:not([href*="Sattvalife"])')).toHaveCount(0)
+  }
+})
+
 test('the Tuesday hall is not in anything the site publishes', () => {
   const files = readdirSync('dist', { recursive: true, encoding: 'utf8' }).filter((f) => /\.(html|js|json|xml|txt)$/.test(f))
   expect(files.length).toBeGreaterThan(10)

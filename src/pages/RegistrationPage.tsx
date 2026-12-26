@@ -5,6 +5,7 @@ import PageHero from '@/components/PageHero'
 import { Reveal } from '@/components/motion-primitives'
 import { REGISTRATION_FORM } from '@/data/content'
 import { HONEYPOT, submitForm } from '@/lib/api'
+import { ageInYears, isoDay } from '@/lib/age'
 
 function Field({ label, id, optional, children }: { label: string; id: string; optional?: boolean; children: React.ReactNode }) {
   return (
@@ -26,18 +27,54 @@ function Section({ title, children }: { title: string; children: React.ReactNode
   )
 }
 
+type ConsentId = keyof typeof REGISTRATION_FORM.consents | 'photo'
+
+const CONSENT_TEXT: Record<ConsentId, string> = { ...REGISTRATION_FORM.consents, photo: REGISTRATION_FORM.photoConsent }
+
+/** What is stored as agreed to: for the waiver, the waiver itself and then the line beside the box. */
+const consentWording = (id: ConsentId) => (id === 'waiver' ? [...REGISTRATION_FORM.waiver, CONSENT_TEXT.waiver].join('\n\n') : CONSENT_TEXT[id])
+
+/** Shows `text` with the words in `linkText` turned into a link. */
+function LinkedText({ text, linkText, to }: { text: string; linkText: string; to: string }) {
+  const [before, after] = text.split(linkText)
+  return (
+    <>
+      {before}
+      <Link to={to} target="_blank" className="link-underline font-semibold">{linkText}</Link>
+      {after}
+    </>
+  )
+}
+
+function ConsentBox({ required, onAnswer, children }: { required?: boolean; onAnswer: (accepted: boolean) => void; children: React.ReactNode }) {
+  return (
+    <label className="flex items-start gap-3 text-ink-900">
+      <input type="checkbox" required={required} onChange={(e) => onAnswer(e.target.checked)} className="mt-1 h-5 w-5 shrink-0 accent-forest-600" />
+      <span>{children}</span>
+    </label>
+  )
+}
+
 export default function RegistrationPage() {
   const id = useId()
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle')
   const [error, setError] = useState('')
   const [experienced, setExperienced] = useState(false)
+  const [someoneElse, setSomeoneElse] = useState(false)
+  const [dob, setDob] = useState('')
+  const [answers, setAnswers] = useState<Partial<Record<ConsentId, { accepted: boolean; answeredAt: string }>>>({})
+
+  const age = ageInYears(dob)
+  const minor = age !== null && age < 18
+  const forOther = someoneElse || minor
+  const consentIds: ConsentId[] = minor ? ['waiver', 'health', 'guardian', 'photo'] : ['waiver', 'health', 'photo']
+  const answer = (consent: ConsentId) => (accepted: boolean) =>
+    setAnswers((a) => ({ ...a, [consent]: { accepted, answeredAt: new Date().toISOString() } }))
 
   const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault()
     const fd = new FormData(e.currentTarget)
     const get = (k: string) => String(fd.get(k) ?? '').trim()
-    const photo = fd.get('photoConsent') === 'on'
-    const notes = [get('notes'), `Photo/video consent: ${photo ? 'yes' : 'no'}`].filter(Boolean).join('\n\n')
 
     setStatus('sending')
     setError('')
@@ -54,12 +91,19 @@ export default function RegistrationPage() {
         email: get('email'),
         phone: get('phone'),
         emergencyContact: get('emergencyContact'),
-        regType: get('regType'),
+        regType: forOther ? 'someone-else' : 'self',
+        completedBy: forOther ? { firstName: get('byFirstName'), lastName: get('byLastName'), relationship: get('relationship') } : undefined,
         experience: get('experience'),
         experienceDetail: get('experienceDetail'),
         painAreas: fd.getAll('pain').map(String),
         surgeries: get('surgeries'),
-        notes,
+        notes: get('notes'),
+        consents: consentIds.map((consent) => ({
+          id: consent,
+          accepted: answers[consent]?.accepted ?? false,
+          answeredAt: answers[consent]?.answeredAt,
+          wording: consentWording(consent),
+        })),
         [HONEYPOT]: get(HONEYPOT),
       })
       setStatus('sent')
@@ -102,15 +146,45 @@ export default function RegistrationPage() {
         <div className="container-page">
           <Reveal className="max-w-3xl">
             <form onSubmit={handleSubmit} className="space-y-10 rounded-3xl border border-forest-900/[0.08] bg-white p-6 shadow-soft sm:p-10">
-              <Section title="About you">
+              <fieldset>
+                <legend className="field-label">Who are you registering?</legend>
+                <div className="flex gap-6 pt-2">
+                  {[['self', 'Myself'], ['someone-else', 'Someone else']].map(([v, l]) => (
+                    <label key={v} className="flex min-h-11 items-center gap-2.5 text-ink-900">
+                      <input
+                        type="radio"
+                        name="regType"
+                        value={v}
+                        defaultChecked={v === 'self'}
+                        onChange={() => setSomeoneElse(v === 'someone-else')}
+                        className="h-5 w-5 accent-forest-600"
+                      />
+                      {l}
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+
+              <Section title={forOther ? 'The person coming to class' : 'About you'}>
                 <Field label="First name" id={f('first')}>
-                  <input id={f('first')} name="firstName" required autoComplete="given-name" className="field" />
+                  <input id={f('first')} name="firstName" required autoComplete={someoneElse ? 'off' : 'given-name'} className="field" />
                 </Field>
                 <Field label="Last name" id={f('last')}>
-                  <input id={f('last')} name="lastName" required autoComplete="family-name" className="field" />
+                  <input id={f('last')} name="lastName" required autoComplete={someoneElse ? 'off' : 'family-name'} className="field" />
                 </Field>
-                <Field label="Date of birth" id={f('dob')} optional>
-                  <input id={f('dob')} name="dob" type="date" autoComplete="bday" className="field" />
+                <Field label="Date of birth" id={f('dob')}>
+                  <input
+                    id={f('dob')}
+                    name="dob"
+                    type="date"
+                    required
+                    min="1900-01-01"
+                    max={isoDay(new Date())}
+                    value={dob}
+                    onChange={(e) => setDob(e.target.value)}
+                    autoComplete={someoneElse ? 'off' : 'bday'}
+                    className="field"
+                  />
                 </Field>
                 <Field label="Occupation" id={f('occupation')} optional>
                   <input id={f('occupation')} name="occupation" autoComplete="organization-title" className="field" />
@@ -128,6 +202,23 @@ export default function RegistrationPage() {
                 </Field>
               </Section>
 
+              {forOther && (
+                <Section title={minor ? 'Parent or guardian' : 'About you'}>
+                  <p role="status" className="text-ink-700 sm:col-span-2">
+                    {minor ? 'Anyone under 18 needs a parent or guardian to fill in and agree to this form.' : 'Please tell us who is filling in this form.'}
+                  </p>
+                  <Field label={minor ? "Parent or guardian's first name" : 'Your first name'} id={f('byfirst')}>
+                    <input id={f('byfirst')} name="byFirstName" required maxLength={60} autoComplete="given-name" className="field" />
+                  </Field>
+                  <Field label={minor ? "Parent or guardian's last name" : 'Your last name'} id={f('bylast')}>
+                    <input id={f('bylast')} name="byLastName" required maxLength={60} autoComplete="family-name" className="field" />
+                  </Field>
+                  <Field label="Relationship to them" id={f('relationship')}>
+                    <input id={f('relationship')} name="relationship" required maxLength={60} placeholder={minor ? 'e.g. Mother, father, guardian' : 'e.g. Partner, carer'} className="field" />
+                  </Field>
+                </Section>
+              )}
+
               <Section title="Contact">
                 <Field label="Email" id={f('email')}>
                   <input id={f('email')} name="email" type="email" required autoComplete="email" inputMode="email" className="field" />
@@ -138,17 +229,6 @@ export default function RegistrationPage() {
                 <Field label="Emergency contact number" id={f('emergency')}>
                   <input id={f('emergency')} name="emergencyContact" type="tel" required inputMode="tel" className="field" />
                 </Field>
-                <fieldset>
-                  <legend className="field-label">Registering for</legend>
-                  <div className="flex gap-6 pt-2">
-                    {[['self', 'Myself'], ['someone-else', 'Someone else']].map(([v, l]) => (
-                      <label key={v} className="flex items-center gap-2.5 text-ink-900">
-                        <input type="radio" name="regType" value={v} defaultChecked={v === 'self'} className="h-5 w-5 accent-forest-600" />
-                        {l}
-                      </label>
-                    ))}
-                  </div>
-                </fieldset>
               </Section>
 
               <Section title="Your practice & health">
@@ -211,6 +291,7 @@ export default function RegistrationPage() {
                   ))}
                 </div>
                 <div className="mt-5 space-y-4">
+<<<<<<< HEAD
                   <label className="flex items-start gap-3 text-ink-900">
                     <input type="checkbox" required className="mt-1 h-5 w-5 shrink-0 accent-forest-600" />
                     <span>
@@ -231,6 +312,22 @@ export default function RegistrationPage() {
                       {REGISTRATION_FORM.photoConsent} <span className="text-ink-700/80">(optional)</span>
                     </span>
                   </label>
+=======
+                  <ConsentBox required onAnswer={answer('waiver')}>
+                    <LinkedText text={CONSENT_TEXT.waiver} linkText="terms & conditions" to="/terms" />
+                  </ConsentBox>
+                  <ConsentBox required onAnswer={answer('health')}>
+                    <LinkedText text={CONSENT_TEXT.health} linkText="privacy policy" to="/privacy" />
+                  </ConsentBox>
+                  {minor && (
+                    <ConsentBox required onAnswer={answer('guardian')}>
+                      {CONSENT_TEXT.guardian}
+                    </ConsentBox>
+                  )}
+                  <ConsentBox onAnswer={answer('photo')}>
+                    {CONSENT_TEXT.photo} <span className="text-ink-700/60">(optional)</span>
+                  </ConsentBox>
+>>>>>>> parent of 8a62f2b (Hold the new registration form and privacy wording until the service stores them)
                 </div>
               </fieldset>
 

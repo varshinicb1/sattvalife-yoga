@@ -29,3 +29,7 @@
 /timetable-for-wordpress-sample-* /classes 301
 /about /teachers 301
 /about/ /teachers 301
+/corporate /services/corporate-wellness 301
+/corporate/ /services/corporate-wellness 301
+/experiences /services/special-occasions 301
+/experiences/ /services/special-occasions 301

@@ -4,11 +4,11 @@ import { ArrowRight, Check } from 'lucide-react'
 import PageHero from '@/components/PageHero'
 import { Reveal, SectionHeading } from '@/components/motion-primitives'
 import { ContactForm, EnquirySection } from '@/sections/Contact'
+import { OtherServices } from '@/sections/Services'
 import {
   CELEBRATION_INTERESTS,
   CELEBRATION_MENU,
   CELEBRATION_OCCASIONS,
-  EVENT_OFFERINGS,
 } from '@/data/content'
 
 /** Event-specific fields. Names starting with x_ are appended to the enquiry message. */
@@ -71,7 +71,7 @@ export default function ExperiencesPage() {
   return (
     <>
       <PageHero
-        eyebrow="Wellness experiences & celebrations"
+        eyebrow="Bespoke special occasion experiences"
         title={
           <>
             Celebrate with <em className="font-normal text-forest-600">something calmer</em>
@@ -79,7 +79,7 @@ export default function ExperiencesPage() {
         }
         intro="Baby showers, birthdays, pre-wedding celebrations, wellness days and gatherings, hosted as a wellness experience your guests will remember. We come to you, across Leicestershire, London and UK wide, and curate the day around your group."
       >
-        <Link to="/experiences#enquire" className="btn-outline btn-lg">
+        <Link to="/services/special-occasions#enquire" className="btn-outline btn-lg">
           Enquire about your event
           <ArrowRight className="h-4 w-4" />
         </Link>
@@ -132,56 +132,9 @@ export default function ExperiencesPage() {
         </div>
       </section>
 
-      {/* Not a celebration */}
-      <section className="section-y">
-        <div className="container-page">
-          <SectionHeading title="Also available" intro="Not every booking is a celebration. These are the other ways people bring us in." />
-          <div className="section-body grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {EVENT_OFFERINGS.map((o, i) => (
-              <Reveal key={o.title} delay={i * 0.08}>
-                <article className="group flex h-full flex-col overflow-hidden rounded-3xl border border-forest-900/[0.07] bg-white/85 shadow-soft">
-                  {o.image && (
-                    <div className="overflow-hidden">
-                      <img src={o.image} alt="" loading="lazy" className="aspect-[16/10] w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]" />
-                    </div>
-                  )}
-                  <div className="flex flex-1 flex-col card-pad">
-                    <h3 className="text-2xl sm:text-3xl">{o.title}</h3>
-                    <p className="mt-2 flex-1 text-base leading-relaxed text-ink-700/80">{o.text}</p>
-                  </div>
-                </article>
-              </Reveal>
-            ))}
-            <Reveal delay={0.16}>
-              <article className="group flex h-full flex-col overflow-hidden rounded-3xl bg-forest-800 text-cream-50">
-                <div className="overflow-hidden">
-                  <img
-                    src="/images/opt/office-session-2-800.webp"
-                    alt="A Sattvalife workplace session with an office team"
-                    loading="lazy"
-                    className="aspect-[16/10] w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-                  />
-                </div>
-                <div className="flex flex-1 flex-col card-pad">
-                  <h3 className="text-2xl !text-cream-50 sm:text-3xl">Sattvalife@Work</h3>
-                  <p className="mt-2 flex-1 text-base leading-relaxed text-cream-100/85">
-                    Wellbeing mornings, seated desk yoga and regular on-site sessions for teams. That has a page of its own.
-                  </p>
-                <Link to="/corporate" className="btn-ghost-light mt-4 self-start">
-                  See sessions for teams
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-                </div>
-              </article>
-            </Reveal>
-          </div>
-        </div>
-      </section>
-
       {/* Enquiry */}
       <EnquirySection
         id="enquire"
-        className="border-t border-forest-900/[0.07] bg-cream-100/60"
         title="Tell us about your event"
         text="Every celebration is quoted individually, because they are all different. Share a few details and we will come back with ideas, availability and a price. No obligation."
         aside={
@@ -204,6 +157,7 @@ export default function ExperiencesPage() {
           />
         }
       />
+      <OtherServices current="special-occasions" />
     </>
   )
 }

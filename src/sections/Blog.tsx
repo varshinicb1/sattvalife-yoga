@@ -2,6 +2,7 @@ import { Link } from 'react-router'
 import { ArrowRight } from 'lucide-react'
 import { Reveal } from '@/components/motion-primitives'
 import type { BlogPost } from '@/data/content'
+import { useCmsContent } from '@/hooks/useCmsContent'
 import { readingMinutes } from '@/lib/posts'
 
 /** Journal index: first post featured large, the rest in a two-column list. */
@@ -51,5 +52,29 @@ export function JournalList({ posts }: { posts: BlogPost[] }) {
         </div>
       )}
     </div>
+  )
+}
+
+/** Home: the three newest articles, including any the studio adds in the admin app. */
+export function JournalTeaser() {
+  const { blogPosts } = useCmsContent()
+  return (
+    <ul className="section-body grid gap-5 md:grid-cols-3">
+      {blogPosts.slice(0, 3).map((post, i) => (
+        <li key={post.slug}>
+          <Reveal delay={i * 0.06}>
+            <Link to={`/blog/${post.slug}`} className="group grid grid-cols-[7rem_1fr] items-center gap-4 md:block">
+              <div className="overflow-hidden rounded-2xl bg-cream-200 md:rounded-3xl">
+                <img src={post.image} alt="" loading="lazy" className="block aspect-square w-full object-cover object-[50%_30%] transition-transform duration-700 group-hover:scale-[1.03] md:aspect-[16/10]" />
+              </div>
+              <div className="md:mt-3">
+                <h3 className="text-xl leading-snug group-hover:text-ink-600 sm:text-2xl">{post.title}</h3>
+                <p className="mt-1 text-sm text-ink-700/75">{readingMinutes(post)} min read</p>
+              </div>
+            </Link>
+          </Reveal>
+        </li>
+      ))}
+    </ul>
   )
 }

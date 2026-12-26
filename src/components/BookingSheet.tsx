@@ -240,7 +240,7 @@ export default function BookingSheet({ request }: { request: BookingRequest }) {
                 Secure checkout by Stripe. Card, Apple Pay or Google Pay.
               </p>
               {course.id === 'corporate' && (
-                <Link to="/corporate#enquire" onClick={closeBooking} className="btn-outline mt-3 w-full">
+                <Link to="/services/corporate-wellness#enquire" onClick={closeBooking} className="btn-outline mt-3 w-full">
                   Talk to us first
                 </Link>
               )}

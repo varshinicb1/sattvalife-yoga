@@ -11,7 +11,7 @@ export default function CookiesPage() {
       path="/cookies"
       title="Cookies on this site"
       intro="The short version: we do not use advertising or tracking cookies, and nothing non-essential is stored without your say so."
-      updated="Last updated: September 2026"
+      updated="Last updated: December 2026"
     >
       <section>
         <h2>What we store</h2>
@@ -31,6 +31,13 @@ export default function CookiesPage() {
         <h2>Payments</h2>
         <p>
           Bookings are taken on Stripe’s own secure checkout pages. Stripe sets its own cookies there to process the payment and prevent fraud. We never see or store your card details. Stripe’s privacy notice explains what it collects.
+        </p>
+      </section>
+
+      <section>
+        <h2>The map</h2>
+        <p>
+          The map on our contact page comes from Google. It only loads if you press Show the map, and Google may then set its own cookies.
         </p>
       </section>
 

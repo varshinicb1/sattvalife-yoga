@@ -3,6 +3,7 @@ import { ArrowRight, Mail, MapPin } from 'lucide-react'
 import PageHero from '@/components/PageHero'
 import { Reveal, SectionHeading } from '@/components/motion-primitives'
 import { ContactForm, EnquirySection } from '@/sections/Contact'
+import AreaMap from '@/components/AreaMap'
 import { BrandIcon } from '@/components/BrandIcon'
 import { TIMETABLE } from '@/data/content'
 import { useCmsContent, whatsappHref } from '@/hooks/useCmsContent'
@@ -129,7 +130,9 @@ export default function ContactPage() {
       <section className="section-y bg-cream-100/60">
         <div className="container-page grid gap-5">
           <SectionHeading title="Where we teach" intro="Evening classes in Oadby and Thurnby, on the edge of Leicester. We send you the full address once your place is booked." />
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid gap-4 lg:grid-cols-[1fr_1.4fr]">
+            <AreaMap />
+            <div className="grid gap-4 sm:grid-cols-2 lg:order-first lg:grid-cols-1">
             {venues.map((v, i) => (
               <Reveal key={v.id} delay={i * 0.08}>
                 <article className="h-full rounded-3xl border border-forest-900/[0.08] bg-white/85 card-pad shadow-soft">
@@ -144,6 +147,7 @@ export default function ContactPage() {
                 </article>
               </Reveal>
             ))}
+            </div>
           </div>
         </div>
       </section>

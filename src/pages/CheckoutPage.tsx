@@ -60,7 +60,7 @@ export default function CheckoutPage() {
                 onClick={() => openBooking({ courseId: 'dropIn', venueId: tue.id })}
                 className="btn-primary btn-lg self-start lg:self-auto"
               >
-                Book a class
+                Book a Session
                 <ArrowRight className="h-4 w-4" />
               </button>
             </div>

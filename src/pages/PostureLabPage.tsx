@@ -4,7 +4,8 @@ import type { Keypoint } from '@tensorflow-models/pose-detection'
 
 import PageHero from '@/components/PageHero'
 import { CameraView } from '@/components/posture-lab/camera-view'
-import { ASANA_LIBRARY, analyzePosture, type PostureAnalysisResult } from '@/components/posture-lab/pose-analysis'
+import { ASANA_LIBRARY, analyzePosture, HOLD_SCORE, type PostureAnalysisResult } from '@/components/posture-lab/pose-analysis'
+import { VoiceCoach } from '@/components/posture-lab/voice-coach'
 import { drawSkeleton } from '@/components/posture-lab/skeleton-renderer'
 import type { WorkerRequest, WorkerResponse } from '@/components/posture-lab/pose-worker-protocol'
 import {
@@ -32,6 +33,8 @@ const FRAME_WIDTH = 480
 // after it has answered the last one, so slow phones simply run slower.
 const MIN_FRAME_INTERVAL_MS = 80
 const MODEL_LOAD_TIMEOUT_MS = 60_000
+/** Seconds a pose is held before it counts. */
+const targetHold = 15
 
 function loadPoseWorker(): Promise<{ worker: Worker; backend: string }> {
   return new Promise((resolve, reject) => {
@@ -77,6 +80,7 @@ async function grabFrame(video: HTMLVideoElement): Promise<{ bitmap: ImageBitmap
   return { bitmap: await createImageBitmap(video), scale: 1 }
 }
 
+/** The working Posture Lab. PostureLabGate decides who gets to see it. */
 export default function PostureLabPage() {
   const videoRef = useRef<HTMLVideoElement | null>(null)
   const canvasRef = useRef<HTMLCanvasElement | null>(null)
@@ -99,13 +103,11 @@ export default function PostureLabPage() {
   const [uiAnalysis, setUiAnalysis] = useState<PostureAnalysisResult | null>(null)
 
   const [holdTimer, setHoldTimer] = useState(0)
-  const targetHold = 15
   const [posesCompleted, setPosesCompleted] = useState<string[]>([])
   const [voiceGuidance, setVoiceGuidance] = useState(false)
 
-  const speakCueRef = useRef<(cue: string) => void>(() => {})
-  const lastSpokenRef = useRef<string>('')
-  const lastSpokenTimeRef = useRef<number>(0)
+  const [coach] = useState(() => new VoiceCoach())
+  const missedRef = useRef(0)
   const selectedAsanaIdRef = useRef(selectedAsanaId)
 
   // Switching pose resets the hold timer. Done in the event handler rather
@@ -114,50 +116,42 @@ export default function PostureLabPage() {
     selectedAsanaIdRef.current = id
     setSelectedAsanaId(id)
     setHoldTimer(0)
-  }, [])
+    coach.reset()
+  }, [coach])
 
-  // Voice Cue Assistant with strict 5s debounce
-  const speakCue = useCallback((cue: string) => {
-    if (!voiceGuidance || typeof window === 'undefined' || !window.speechSynthesis) return
-    const now = Date.now()
-    if (now - lastSpokenTimeRef.current > 5000 && cue !== lastSpokenRef.current) {
-      try {
-        window.speechSynthesis.cancel()
-        const utterance = new SpeechSynthesisUtterance(cue)
-        utterance.rate = 1.0
-        utterance.pitch = 1.05
-        window.speechSynthesis.speak(utterance)
-        lastSpokenRef.current = cue
-        lastSpokenTimeRef.current = now
-      } catch {
-        // Ignore speech synthesis failures
-      }
-    }
-  }, [voiceGuidance])
+  // Must run inside the tap itself: iPhones block speech that starts any later.
+  const toggleVoice = () => {
+    if (voiceGuidance) coach.turnOff()
+    else coach.turnOn()
+    setVoiceGuidance(!voiceGuidance)
+  }
 
-  useEffect(() => {
-    speakCueRef.current = speakCue
-  }, [speakCue])
-
-  // Stable 1-second interval for hold timer (Zero React churn)
+  // One-second tick for the hold timer. Two seconds out of the pose starts it again.
   useEffect(() => {
     if (!cameraActive) return
+    let held = 0
     const interval = setInterval(() => {
       const current = analysisRef.current
-      if (current && current.score >= 0.8 && current.inFrame) {
-        setHoldTimer(prev => {
-          const next = prev + 1
-          if (next === targetHold) {
-            const poseName = current.detectedPose || 'the pose'
-            speakCue(`Well done! You held ${poseName} for ${targetHold} seconds.`)
-            setPosesCompleted(completed => completed.includes(poseName) ? completed : [...completed, poseName])
-          }
-          return next
-        })
+      if (!current || !current.inFrame || current.score < HOLD_SCORE) {
+        missedRef.current += 1
+        if (missedRef.current >= 2) {
+          held = 0
+          setHoldTimer(0)
+        }
+        return
+      }
+      missedRef.current = 0
+      held += 1
+      setHoldTimer(held)
+      if (held === targetHold) {
+        const poseName = current.detectedPose
+        coach.announce(`Well done! You held ${poseName} for ${targetHold} seconds.`)
+        setPosesCompleted(completed => completed.includes(poseName) ? completed : [...completed, poseName])
       }
     }, 1000)
     return () => clearInterval(interval)
-  }, [cameraActive, targetHold, speakCue])
+    // A new pose starts a new hold
+  }, [cameraActive, selectedAsanaId, coach])
 
   // Start Camera & Pose Detector
   const startSession = async () => {
@@ -254,6 +248,10 @@ export default function PostureLabPage() {
         const ctx = canvas.getContext('2d')
         if (ctx) ctx.clearRect(0, 0, canvas.width, canvas.height)
       }
+      // Nobody in the picture: do not leave the last score standing, or the timer running
+      const nobody = analyzePosture([])
+      analysisRef.current = nobody
+      setUiAnalysis(nobody)
       return
     }
 
@@ -268,9 +266,7 @@ export default function PostureLabPage() {
     if (now - lastStateUpdateTimeRef.current >= 300) {
       setUiAnalysis(result)
       lastStateUpdateTimeRef.current = now
-      if (result.cues && result.cues.length > 0) {
-        speakCueRef.current(result.cues[0])
-      }
+      coach.tip(result.cues[0])
     }
   }
 
@@ -325,6 +321,7 @@ export default function PostureLabPage() {
       const ctx = canvasRef.current.getContext('2d')
       if (ctx) ctx.clearRect(0, 0, canvasRef.current.width, canvasRef.current.height)
     }
+    coach.stop()
     setCameraActive(false)
     setUiAnalysis(null)
     analysisRef.current = null
@@ -340,8 +337,9 @@ export default function PostureLabPage() {
       if (animFrameRef.current) cancelAnimationFrame(animFrameRef.current)
       if (streamRef.current) streamRef.current.getTracks().forEach(t => t.stop())
       if (workerRef.current) workerRef.current.terminate()
+      coach.stop()
     }
-  }, [])
+  }, [coach])
 
   const selectedAsana = ASANA_LIBRARY.find(a => a.id === selectedAsanaId) || ASANA_LIBRARY[0]
   const scorePercent = uiAnalysis ? Math.round(uiAnalysis.score * 100) : 0
@@ -349,7 +347,7 @@ export default function PostureLabPage() {
   return (
     <div className="bg-cream-50 text-ink-900 min-h-screen">
       <PageHero
-        eyebrow="Free practice aid · runs on your device"
+        eyebrow="Practice aid · runs on your device"
         title="Posture Lab"
         intro="Pick a pose, then stand where the camera can see you. You will get simple tips as you hold it. A helpful companion to class, not a replacement for a teacher or medical advice."
       />
@@ -389,19 +387,24 @@ export default function PostureLabPage() {
 
             <button
               type="button"
-              onClick={() => setVoiceGuidance(!voiceGuidance)}
+              onClick={toggleVoice}
+              aria-pressed={voiceGuidance}
+              disabled={!VoiceCoach.supported}
               className={`flex items-center gap-1.5 rounded-2xl border px-3.5 py-2 text-xs font-semibold transition-all ${
                 voiceGuidance
                   ? 'border-amber-600/40 bg-amber-500/10 text-amber-800 ring-1 ring-amber-600/20'
                   : 'border-forest-900/10 bg-cream-100/50 text-forest-900/70 hover:bg-cream-100'
               }`}
-              title={voiceGuidance ? 'Turn spoken tips off' : 'Turn spoken tips on'}
             >
               {voiceGuidance ? <Volume2 className="h-4 w-4 text-amber-600" /> : <VolumeX className="h-4 w-4 opacity-60" />}
-              <span className="hidden sm:inline">Spoken tips</span>
+              <span>{!VoiceCoach.supported ? 'No voice in this browser' : voiceGuidance ? 'Spoken tips on' : 'Spoken tips off'}</span>
             </button>
           </div>
         </div>
+
+        {voiceGuidance && (
+          <p className="-mt-2 mb-4 text-sm text-forest-900/75">Can’t hear anything? Turn the volume up and take your phone off silent.</p>
+        )}
 
         {/* Main Workstation Layout */}
         <div className="grid items-start gap-5 lg:grid-cols-12 lg:gap-x-8">
@@ -564,7 +567,7 @@ export default function PostureLabPage() {
                 <span className="text-xs text-forest-900/75 mt-1">We work out which one</span>
               </button>
 
-              {ASANA_LIBRARY.slice(0, 7).map(p => {
+              {ASANA_LIBRARY.map(p => {
                 const isSelected = p.id === selectedAsanaId
                 return (
                   <button
@@ -599,6 +602,9 @@ export default function PostureLabPage() {
                 <h3 className="font-serif text-2xl text-forest-950 mt-1 font-bold">{selectedAsana.name}</h3>
                 <p className="text-xs text-forest-900/75 italic">{selectedAsana.sanskritName} • {selectedAsana.difficulty}</p>
                 <p className="mt-3 text-xs sm:text-sm text-forest-900/80 leading-relaxed">{selectedAsana.description}</p>
+                <p className="mt-2 text-sm font-semibold text-forest-900/85">
+                  {selectedAsana.sideOn ? 'Turn side-on to the camera for this one.' : 'Face the camera for this one.'}
+                </p>
               </div>
 
               {/* Key Alignment Rules */}
@@ -634,13 +640,10 @@ export default function PostureLabPage() {
               </div>
               <h3 className="font-serif text-xl text-cream-50 mt-2 font-bold">Practise it in class</h3>
               <p className="mt-2 text-xs leading-relaxed text-cream-100/70">
-                The Posture Lab is a free practice aid. For hands-on corrections and a sequence built around your body, join the Tuesday class in Oadby or book a private session.
+                The Posture Lab is a practice aid. For hands-on corrections and a sequence built around your body, join a class or ask about private sessions.
               </p>
-              <Link
-                to="/checkout"
-                className="btn-primary mt-4"
-              >
-                Book a class <ArrowRight className="h-3.5 w-3.5" />
+              <Link to="/services/individual-wellness" className="btn-ghost-light mt-4">
+                See private sessions <ArrowRight className="h-3.5 w-3.5" />
               </Link>
             </div>
 

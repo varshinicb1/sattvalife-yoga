@@ -93,20 +93,18 @@ export function GoogleG({ className = 'h-5 w-5' }: { className?: string }) {
   )
 }
 
-/** Sacred Gold Shiva Trishul mark (Master Brand Asset). */
+/** The original gold lotus from the Sattvalife logo, cropped from public/images/lotus.png. */
 export function LotusMark({ className = 'h-6 w-auto' }: { className?: string }) {
   return (
     <img
-      src="/images/opt/trishul-mark-64.webp"
-      srcSet="/images/opt/trishul-mark-64.webp 52w, /images/opt/trishul-mark-128.webp 105w"
-      sizes="48px"
-      width={52}
-      height={64}
-      alt="Sattvalife Gold Trishul"
+      src="/images/opt/lotus-mark-96.webp"
+      srcSet="/images/opt/lotus-mark-96.webp 96w, /images/opt/lotus-mark-192.webp 192w"
+      sizes="80px"
+      width={96}
+      height={52}
+      alt=""
       aria-hidden="true"
       className={`${className} object-contain`}
     />
   )
 }
-
-export const TrishulMark = LotusMark

@@ -62,7 +62,7 @@ function ClassRow({ entry, index }: { entry: ClassEntry; index: number }) {
           <div className="mt-3 grid gap-2.5 sm:flex sm:flex-wrap">
             {running ? (
               <button type="button" onClick={() => openBooking({ courseId: 'dropIn', venueId: venue.id })} className="btn-primary">
-                Book a class
+                Book a Session
               </button>
             ) : (
               <a href={whatsappHref(settings.whatsappNumber, `Hi! Please let me know when the ${venue.day} class in ${venue.area} starts.`)} target="_blank" rel="noreferrer" className="btn-outline">
@@ -115,7 +115,7 @@ export default function ClassesPage() {
   return (
     <>
       <PageHero
-        eyebrow="Classes & Timetable"
+        eyebrow="Book a Session"
         title={
           <>
             Yoga that fits <em className="font-normal text-forest-600">your</em> week
@@ -168,9 +168,9 @@ export default function ClassesPage() {
               <Link to="/registration" className="link-underline font-semibold">
                 short registration and health form
               </Link>{' '}
-              before your first class. Private and small-group sessions are also available,{' '}
-              <Link to="/experiences" className="link-underline font-semibold">
-                tell us what you have in mind
+              before your first class. For private, couples and group sessions,{' '}
+              <Link to="/services" className="link-underline font-semibold">
+                see all our services
               </Link>
               .
             </p>
@@ -220,9 +220,6 @@ export default function ClassesPage() {
             <Check className="mr-2 inline h-5 w-5 text-amber-600" strokeWidth={2.2} />
             Mats and props provided. Just bring water and clothes you can move in.
           </p>
-          <button type="button" onClick={() => openBooking({ courseId: 'dropIn' })} className="btn-primary btn-lg">
-            Book a class
-          </button>
         </div>
       </section>
     </>

@@ -15,7 +15,7 @@ test('Tuesday can be booked, Wednesday is announced without dates or payment, Th
   const tue = row('Restorative & Vinyasa Yoga')
   await expect(tue).toContainText('Tuesdays, 6:30pm to 7:30pm')
   await expect(tue).toContainText('Venue confirmed after payment')
-  await expect(tue.getByRole('button', { name: 'Book a class' })).toBeVisible()
+  await expect(tue.getByRole('button', { name: 'Book a Session' })).toBeVisible()
 
   const wed = row('Wednesday Evening Yoga')
   await expect(wed).toContainText('Wednesdays, 7pm to 8pm')
@@ -25,7 +25,7 @@ test('Tuesday can be booked, Wednesday is announced without dates or payment, Th
   await expect(wed.getByRole('link', { name: 'Ask about Wednesdays' })).toHaveAttribute('href', /wa\.me/)
   await expect(page.getByText('Thursday')).toHaveCount(0)
 
-  await tue.getByRole('button', { name: 'Book a class' }).click()
+  await tue.getByRole('button', { name: 'Book a Session' }).click()
   await expect(page.locator('input[name="session"][value^="tue-"]')).toHaveCount(3)
   await expect(page.locator('input[name="session"][value^="wed-"]')).toHaveCount(0)
 })

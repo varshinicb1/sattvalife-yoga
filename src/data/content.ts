@@ -33,6 +33,15 @@ export const SOCIALS: { id: 'instagram' | 'facebook' | 'tiktok' | 'youtube'; lab
   { id: 'youtube', label: 'YouTube', url: null },
 ]
 
+/** The map on the Contact page: Oadby and Thurnby together, never the hall. */
+export const MAP = {
+  heading: 'Oadby & Thurnby, Leicester',
+  label: 'Map of Oadby and Thurnby, on the edge of Leicester',
+  lat: 52.614,
+  lng: -1.068,
+  zoom: 12,
+}
+
 export const RATING = {
   value: 5.0,
   total: 62,
@@ -120,7 +129,7 @@ export const COURSES: Course[] = [
   },
   {
     id: 'corporate',
-    name: 'Sattvalife@Work',
+    name: 'Corporate Wellness',
     price: 250,
     unit: 'per session',
     blurb: 'Yoga at your workplace. Wellbeing sessions your team will actually look forward to.',
@@ -258,76 +267,218 @@ export const ONLINE = {
 }
 
 /**
- * "Find your practice" — the six services the client's brief names.
- *
- * Only Yoga and Sattvalife@Work have a published price and a schedule, so
- * only those two carry a booking route. The other four are things Sattvalife
- * genuinely offers (they already appear in the celebrations menu and as private
- * sessions) but has not priced as standing classes, so they route to the
- * enquiry form. Nothing here states a price we cannot stand behind.
+ * What Sattvalife stands for: the first thing the Home page tells a visitor.
+ * Asked for in the client's final checklist (26 December 2026). Built from her
+ * own words elsewhere on this page; the client still has to approve the wording.
  */
-export interface Practice {
-  id: string
-  name: string
-  text: string
-  to: string
-  cta: string
-  /** Every practice slot is 4/5, so the row cannot drift. */
-  photo: PhotoKey
+export const STORY = {
+  hero: {
+    title: 'Mind-body mastery & purposeful living',
+    text: 'Sattvalife brings yoga, breath and stillness into everyday life, for people, couples, families and teams. You don’t have to fit yoga. We help yoga fit into your life.',
+    cta: 'Discover Sattvalife',
+  },
+  title: 'What Sattva means',
+  text: [
+    'Sattva is a Sanskrit word. In yoga philosophy it names one of the three qualities found in everything around us: the one that is clear, balanced and at peace.',
+    'Sattvalife is a way of living closer to that quality. A steadier body, a quieter mind, and days lived with a little more purpose.',
+  ],
+  parts: [
+    {
+      title: 'Our story',
+      text: 'Amisha came to yoga as a teenager, asking what life was for, and created Sattvalife to share what it gave back. Nish found yoga in the hustle of city life, and teaches it here too.',
+    },
+    {
+      title: 'Our purpose',
+      text: 'To help people discover their inner strength and live, act and breathe with awareness, whatever their age, shape or experience.',
+    },
+    {
+      title: 'Our philosophy',
+      text: 'Practice should meet you where you are. We learn about each person first, then shape the session around their needs, their abilities and their time.',
+    },
+  ],
 }
 
-export const PRACTICES: Practice[] = [
+/** What we teach, whichever service it is part of. Listed on the Our Services page. */
+export const PRACTICES: { name: string; text: string }[] = [
+  { name: 'Yoga', text: 'Restorative and Vinyasa yoga, with every pose adapted to you.' },
+  { name: 'Pilates', text: 'Core strength, posture and controlled movement.' },
+  { name: 'Breathwork & meditation', text: 'Breathing practices, mindfulness and candle meditation.' },
+  { name: 'Sound baths', text: 'Deep rest with singing bowls, on its own or to close a session.' },
+]
+
+/**
+ * Our Services: the six the client named on 26 December 2026, in that order.
+ * The menu, the Home page cards, the Our Services page and each service's own
+ * page (/services/<slug>) are all drawn from this list. Corporate Wellness and
+ * Special Occasions have fuller pages of their own, so they carry no `page`.
+ * No prices here: only the weekly classes and the corporate session have one.
+ */
+export interface ServicePage {
+  title: string
+  intro: string
+  sections: { title: string; text: string; items?: string[]; link?: { label: string; to: string } }[]
+  /** Short reassurances shown beside the enquiry form. */
+  notes: string[]
+  enquiry: { title: string; text: string; placeholder: string }
+}
+
+export interface Service {
+  slug: string
+  name: string
+  summary: string
+  photo: PhotoKey
+  page?: ServicePage
+}
+
+export const SERVICES: Service[] = [
   {
-    id: 'yoga',
-    name: 'Yoga',
-    text: 'Restorative & Vinyasa yoga, Tuesdays at 6:30pm in Oadby, with Wednesdays in Thurnby coming next. Small group, every ability welcome.',
-    to: '/classes',
-    cta: 'See the timetable',
-    photo: 'practiceYoga',
+    slug: 'individual-wellness',
+    name: 'Individual Wellness',
+    summary: 'Private one-to-one sessions, shaped entirely around you.',
+    photo: 'serviceIndividual',
+    page: {
+      title: 'Time that is entirely yours',
+      intro: 'Private one-to-one sessions with Amisha or Nish, planned around your body, your goals and your week.',
+      sections: [
+        {
+          title: 'Your first session',
+          text: 'We begin with a conversation: what you would like from your practice, any injuries or conditions, and how much time you really have.',
+        },
+        {
+          title: 'What we can work on',
+          text: 'Choose one, or let us combine them for you.',
+          items: ['Restorative or Vinyasa yoga', 'Pilates for core strength and posture', 'Breathwork and meditation', 'A short routine to practise at home'],
+        },
+        {
+          title: 'Where we meet',
+          text: 'At your home, in your garden, or at a venue of your choice. We agree the place and time with you.',
+        },
+      ],
+      notes: ['Complete beginners are welcome', 'Every pose is adapted to you', 'Quoted individually, with no obligation'],
+      enquiry: {
+        title: 'Tell us about you',
+        text: 'Share what you are hoping for and when you are usually free. We will suggest a first session and send you a price.',
+        placeholder: 'What would you like to work on, any injuries or conditions, and the days that suit you.',
+      },
+    },
   },
   {
-    id: 'pilates',
-    name: 'Pilates',
-    text: 'Core strength, posture and controlled movement, for groups or one to one.',
-    to: '/contact#enquiry',
-    cta: 'Enquire',
-    photo: 'practicePilates',
+    slug: 'couples-wellness',
+    name: 'Couples Wellness',
+    summary: 'Unhurried time to move, breathe and unwind together.',
+    photo: 'serviceCouples',
+    page: {
+      title: 'Slow down, together',
+      intro: 'A private session for two. Move, breathe and rest side by side, with a teacher who looks after you both.',
+      sections: [
+        {
+          title: 'Move side by side',
+          text: 'Gentle yoga at a pace that suits you both, even if one of you is new to it. Each pose is offered in a version that works for each of you.',
+        },
+        {
+          title: 'Breathe and unwind',
+          text: 'Close with something slower.',
+          items: ['Breathwork for two', 'Candle meditation', 'Sound bath with singing bowls'],
+        },
+        {
+          title: 'Make it an occasion',
+          text: 'An anniversary, a birthday, or simply an evening without phones. Tell us and we will shape the session around it.',
+        },
+      ],
+      notes: ['No experience needed, for either of you', 'At home or a venue of your choice', 'Quoted individually, with no obligation'],
+      enquiry: {
+        title: 'Plan your session',
+        text: 'Tell us a little about you both and the kind of time you would like. We will come back with ideas and a price.',
+        placeholder: 'Your experience with yoga, anything we should adapt for, and a few dates that suit you.',
+      },
+    },
   },
   {
-    id: 'breathwork',
-    name: 'Breathwork & Meditation',
-    text: 'Breathwork, mindfulness and candle meditation. Ignites focus, releases tension, elevates.',
-    to: '/contact#enquiry',
-    cta: 'Enquire',
-    photo: 'practiceBreathwork',
+    slug: 'group-wellness',
+    name: 'Group Wellness',
+    summary: 'Weekly classes, private groups and workshops for your community.',
+    photo: 'serviceGroup',
+    page: {
+      title: 'Better in good company',
+      intro: 'Join a weekly class, bring your own group together, or invite us to your community. Groups stay small, so everyone is looked after.',
+      sections: [
+        {
+          title: 'Weekly classes',
+          text: 'Small evening classes on the edge of Leicester for every ability, with mats and props provided.',
+          link: { label: 'See days and times', to: '/classes' },
+        },
+        {
+          title: 'Private groups',
+          text: 'Friends, family or neighbours, planned around your schedule, needs and abilities. At home, in a garden or a venue of your choice.',
+        },
+        {
+          title: 'Pop-up classes & workshops',
+          text: 'For community groups, schools, charities and venues across Leicestershire. Tell us about your space and audience and we will shape the session.',
+        },
+      ],
+      notes: ['Mixed abilities are welcome in one group', 'We come to you', 'Private groups and workshops are quoted individually'],
+      enquiry: {
+        title: 'Bring your group together',
+        text: 'Tell us who is coming and where you would like to meet. We will suggest a session and send you a price.',
+        placeholder: 'Who the group is, roughly how many people, where, and when.',
+      },
+    },
   },
   {
-    id: 'soundbath',
-    name: 'Sound Baths',
-    text: 'Deep rest with singing bowls, on its own or as part of a celebration or wellbeing day.',
-    to: '/contact#enquiry',
-    cta: 'Enquire',
-    photo: 'practiceSound',
+    slug: 'womens-wellness',
+    name: 'Women’s Wellness',
+    summary: 'Space for women to grow strong, rest well and feel at ease.',
+    photo: 'serviceWomen',
+    page: {
+      title: 'A space to come back to yourself',
+      intro: 'Sessions for women, one to one or in a small group, that make room for strength, rest and good conversation.',
+      sections: [
+        {
+          title: 'Strength & posture',
+          text: 'Yoga and Pilates for the back, belly and breath, at a level that feels right today.',
+        },
+        {
+          title: 'Rest & breath',
+          text: 'Slower sessions for busy weeks.',
+          items: ['Restorative yoga', 'Breathwork and meditation', 'Sound bath with singing bowls'],
+        },
+        {
+          title: 'Women’s circles & gatherings',
+          text: 'Bring friends, colleagues or family together for a private session, or celebrate a mum-to-be with a calm baby shower.',
+          link: { label: 'See special occasions', to: '/services/special-occasions' },
+        },
+      ],
+      notes: [
+        'One to one, or a private group of women',
+        'Tell us if you are pregnant or have recently had a baby, and check with your midwife or doctor first',
+        'Quoted individually, with no obligation',
+      ],
+      enquiry: {
+        title: 'Start a conversation',
+        text: 'Tell us what you need more of at the moment. We will come back with ideas and a price.',
+        placeholder: 'What you are looking for, on your own or with others, and anything we should adapt for.',
+      },
+    },
   },
   {
-    id: 'private',
-    name: 'Private Sessions',
-    text: 'Private 1-2-1 or a small group, in your space or ours, shaped entirely around you.',
-    to: '/contact#enquiry',
-    cta: 'Enquire',
-    photo: 'practicePrivate',
+    slug: 'corporate-wellness',
+    name: 'Corporate Wellness',
+    summary: 'Yoga, desk stretches and wellbeing mornings for busy teams.',
+    photo: 'serviceCorporate',
   },
   {
-    id: 'corporate',
-    name: 'Sattvalife@Work',
-    text: 'Classes and workshops curated to your organisation’s needs, in Leicestershire, London and UK wide.',
-    to: '/corporate',
-    cta: 'Request a proposal',
-    photo: 'practiceCorporate',
+    slug: 'special-occasions',
+    name: 'Bespoke Special Occasion Experiences',
+    summary: 'Baby showers, birthdays and pre-wedding days, hosted with calm.',
+    photo: 'serviceOccasions',
   },
 ]
 
+export const servicePath = (slug: string) => `/services/${slug}`
+
 export interface Instructor {
+  /** Also the address of the profile: /teachers#<id>. */
+  id: string
   name: string
   role: string
   image: string
@@ -338,6 +489,7 @@ export interface Instructor {
 
 export const INSTRUCTORS: Instructor[] = [
   {
+    id: 'amisha',
     name: 'Amisha Soni',
     role: 'Founder, Yoga & Fitness Instructor',
     image: '/images/opt/amisha-800.webp',
@@ -346,6 +498,7 @@ export const INSTRUCTORS: Instructor[] = [
     bio: 'As a teenager I was already pondering upon the meaning of life. My curiosity towards life and a constant push from my father led me to learn yoga for my personal development. Little did I know that I would take it up as a full-time profession immediately after completing my degree. Yoga changed my life by helping me fall in love with my imperfect self, discover my inner strength and truly appreciate everything in and around me. With a strong desire to share this knowledge and to help people discover their inner strength, I created Sattvalife yoga where people can trek on a journey of self discovery like never before. Come and join me in this journey!',
   },
   {
+    id: 'nish',
     name: 'Nish Soni',
     role: 'Yoga Instructor',
     image: '/images/opt/nish-800.webp',
@@ -356,7 +509,7 @@ export const INSTRUCTORS: Instructor[] = [
 ]
 
 export const CORPORATE = {
-  title: 'Sattvalife@Work',
+  title: 'Corporate Wellness',
   tagline: 'Get traditional with yoga. It works at the workplace too.',
   body: 'At Sattvalife we take great pride in helping companies embrace a fitness culture amongst their employees with the help of regular yoga sessions within the company premises. Our yoga instructors are very popular with companies who want regular yoga sessions for their employees. We recently started conducting sessions for the employees of UK-based company NEXT in Leicester. Our sessions amp up with hybrid stretches and relaxation techniques that help desk-bound employees banish aches and pains, and understand chair ergonomics and fitness tips for daily office routines.',
   offersTitle: 'What we offer',
@@ -425,12 +578,6 @@ export const REVIEWS: Review[] = [
   { author: 'Harnoor Diyal', rating: 5, text: 'Awesome' },
 ]
 
-/** Quoted in the Home page's workplace band, so the Home review carousel leaves it out. */
-export const CORPORATE_REVIEW = REVIEWS.find((r) => r.author === 'Sally Cook')
-
-/** @deprecated kept for backwards compatibility; use REVIEWS */
-export const FALLBACK_REVIEWS = REVIEWS
-
 export interface BlogPost {
   slug: string
   title: string
@@ -475,12 +622,6 @@ export const FAQS: { q: string; a: string }[] = [
   },
 ]
 
-export interface EventOffering {
-  title: string
-  text: string
-  image?: string
-}
-
 /** Occasions we are asked to host. Supplied by the studio. */
 export const CELEBRATION_OCCASIONS = [
   { title: 'Baby showers', text: 'A gentle, joyful way to gather before the baby arrives, with everything adapted for mums-to-be.' },
@@ -510,20 +651,6 @@ export const CELEBRATION_MENU: { group: string; note: string; items: string[] }[
 
 /** Everything on the events enquiry form, so the studio can reply with a quote. */
 export const CELEBRATION_INTERESTS = CELEBRATION_MENU.flatMap((g) => g.items)
-
-/** Private and pop-up work that is not a celebration. */
-export const EVENT_OFFERINGS: EventOffering[] = [
-  {
-    title: 'Private & small-group classes',
-    text: 'One-to-one or with friends and family, planned around your schedule, needs and abilities. At home, in a garden or a venue of your choice.',
-    image: '/images/opt/garden-3-500.webp',
-  },
-  {
-    title: 'Pop-up classes & workshops',
-    text: 'Community groups, schools, charities and venues across Leicestershire. Tell us about your space and audience and we will shape the session.',
-    image: '/images/opt/garden-2-500.webp',
-  },
-]
 
 export const REGISTRATION_FORM = {
   fields: [

@@ -122,7 +122,7 @@ export default function NewsletterPopup() {
       role="dialog"
       aria-labelledby={`${id}-title`}
       data-print-hide
-      className="fixed bottom-[calc(5.75rem+env(safe-area-inset-bottom))] left-4 right-4 z-banner w-auto rounded-3xl border border-forest-900/10 bg-cream-50 p-4 shadow-lift sm:p-5 sm:left-6 sm:right-auto sm:w-[23rem] lg:bottom-[calc(1.5rem+env(safe-area-inset-bottom))]"
+      className="fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] left-4 right-4 z-banner w-auto rounded-3xl border border-forest-900/10 bg-cream-50 p-4 shadow-lift sm:p-5 sm:left-6 sm:right-auto sm:w-[23rem] lg:bottom-[calc(1.5rem+env(safe-area-inset-bottom))]"
     >
       <button
         ref={closeRef}

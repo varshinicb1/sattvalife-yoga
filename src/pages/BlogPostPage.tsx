@@ -91,9 +91,9 @@ export default function BlogPostPage() {
 
         <aside className="mx-auto mt-8 max-w-[700px] rounded-3xl bg-forest-800 p-6 text-center sm:p-8">
           <h2 className="text-3xl !text-cream-50 sm:text-4xl">Practise it with us</h2>
-          <p className="mx-auto mt-2 max-w-md text-cream-100/80">Small classes in Oadby with guidance tailored to your body.</p>
-          <Link to="/classes" className="btn-primary btn-lg mt-5">
-            Book a class
+          <p className="mx-auto mt-2 max-w-md text-cream-100/80">On your own, with friends or in a small class, with guidance tailored to your body.</p>
+          <Link to="/services" className="btn-ghost-light btn-lg mt-5">
+            Explore our services
           </Link>
         </aside>
 

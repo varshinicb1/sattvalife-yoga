@@ -61,7 +61,8 @@ src/
   lib/api.ts         form submissions to the CMS Worker
 public/              static files, images, sitemap.xml, rss.xml, sw.js (service worker)
 e2e/                 Playwright smoke tests (booking + Stripe flow)
-docs/STRIPE.md       how payments work, what is verified, owner's Stripe to-do list
+docs/STRIPE.md       how payments work, what is verified, go-live steps
+docs/MAIL-DNS.md     drafted mail record change and its undo (not applied)
 firebase.json        hosting config, 301 redirects from old WordPress URLs, headers
 ```
 

@@ -8,6 +8,7 @@ import {
   type BlogPost,
 } from '@/data/content'
 import { STRIPE_CONFIG } from '@/config'
+import { choosePaymentLink } from '@/lib/booking'
 
 export const CMS_API_BASE = 'https://sattvalife-cms.cbvarshini1.workers.dev'
 
@@ -191,9 +192,9 @@ async function load() {
     // The admin template is a greeting *to* students ("Hi {name}!") so it is not used as the visitor's prefilled message.
     if (nonEmpty(s.contactEmail) && s.contactEmail.includes('@')) next.settings.contactEmail = s.contactEmail
     if (nonEmpty(s.stripePublishableKey)) next.stripe.publishableKey = s.stripePublishableKey
-    if (isHttpUrl(s.stripePaymentLinkDropIn)) next.stripe.paymentLinks.dropIn = s.stripePaymentLinkDropIn
-    if (isHttpUrl(s.stripePaymentLinkMonthly)) next.stripe.paymentLinks.monthly = s.stripePaymentLinkMonthly
-    if (isHttpUrl(s.stripePaymentLinkCorporate)) next.stripe.paymentLinks.corporate = s.stripePaymentLinkCorporate
+    if (isHttpUrl(s.stripePaymentLinkDropIn)) next.stripe.paymentLinks.dropIn = choosePaymentLink(s.stripePaymentLinkDropIn, STRIPE_CONFIG.paymentLinks.dropIn)
+    if (isHttpUrl(s.stripePaymentLinkMonthly)) next.stripe.paymentLinks.monthly = choosePaymentLink(s.stripePaymentLinkMonthly, STRIPE_CONFIG.paymentLinks.monthly)
+    if (isHttpUrl(s.stripePaymentLinkCorporate)) next.stripe.paymentLinks.corporate = choosePaymentLink(s.stripePaymentLinkCorporate, STRIPE_CONFIG.paymentLinks.corporate)
     if (nonEmpty(s.stripeCurrency)) next.stripe.currency = s.stripeCurrency
   }
 

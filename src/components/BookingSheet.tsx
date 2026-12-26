@@ -6,7 +6,7 @@ import { COURSES, TIMETABLE, type Venue } from '@/data/content'
 import { useCmsContent, whatsappHref } from '@/hooks/useCmsContent'
 import { closeBooking, type BookingRequest } from '@/lib/bookingStore'
 import { paymentLinkFor } from '@/lib/booking'
-import { formatTime, nextSessions, relativeDay, sessionId } from '@/lib/schedule'
+import { formatRange, formatSessionDate, formatTime, nextSessions, relativeDay, sessionId } from '@/lib/schedule'
 import { useScrollLock } from '@/lib/useScrollLock'
 
 interface SessionOption {
@@ -37,6 +37,8 @@ export default function BookingSheet({ request }: { request: BookingRequest }) {
 
   const needsSession = course.id !== 'corporate'
   const reference = needsSession ? (course.id === 'monthly' ? `monthly-from-${selected}` : `dropin-${selected}`) : 'corporate-session'
+  const session = needsSession ? sessions.find((s) => s.id === selected) : undefined
+  const sessionLabel = session ? `${formatSessionDate(session.date)}, ${formatRange(session.venue)}` : null
   const link = paymentLinkFor(stripe.paymentLinks, course.id, { reference })
 
   useScrollLock(true)
@@ -181,6 +183,14 @@ export default function BookingSheet({ request }: { request: BookingRequest }) {
 
         {/* Footer */}
         <div className="border-t border-forest-900/[0.07] bg-white/70 px-6 pb-[calc(1.25rem+env(safe-area-inset-bottom))] pt-5 sm:px-8 sm:pb-6">
+          {session && (
+            <p className="mb-4 text-[0.95rem] leading-snug text-ink-700/85" data-testid="booking-summary">
+              {course.id === 'monthly' ? 'Starting' : 'Your class'}: <span className="font-semibold text-ink-900">{sessionLabel}</span>
+              <span className="block text-sm">
+                {session.venue.hall}, {session.venue.area}
+              </span>
+            </p>
+          )}
           {link ? (
             <>
               <button type="button" onClick={pay} disabled={redirecting} className="btn-primary btn-lg w-full">
@@ -204,7 +214,7 @@ export default function BookingSheet({ request }: { request: BookingRequest }) {
           ) : (
             <>
               <p className="text-[0.95rem] text-ink-700/85">Online booking is paused at the moment. Message us and we will reserve your place.</p>
-              <a href={whatsappHref(settings.whatsappNumber, `Hi! I'd like to book: ${course.name}.`)} target="_blank" rel="noreferrer" className="btn-primary btn-lg mt-4 w-full">
+              <a href={whatsappHref(settings.whatsappNumber, `Hi! I'd like to book: ${course.name}${sessionLabel ? ` (${course.id === 'monthly' ? 'starting ' : ''}${sessionLabel})` : ''}.`)} target="_blank" rel="noreferrer" className="btn-primary btn-lg mt-4 w-full">
                 Book on WhatsApp
               </a>
             </>

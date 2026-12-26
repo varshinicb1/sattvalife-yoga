@@ -30,6 +30,12 @@ npm run build
 CLOUDFLARE_API_TOKEN=... CLOUDFLARE_ACCOUNT_ID=... npx wrangler@4 pages deploy dist --project-name sattvalife-yoga --branch master
 ```
 
+Both workflows run the booking-flow tests before deploying, and "Run workflow" goes live only from `master`. The Cloudflare one also checks that the domain serves the build it just made.
+
+**Undo a release:** Cloudflare dashboard → Workers & Pages → `sattvalife-yoga` → Deployments → the previous one → Rollback. Then revert the pull request, or the next merge brings the change back.
+
+**Deploying by hand:** only from an up-to-date `master` that contains `public/_redirects` and `public/_headers`. A build without them drops the old WordPress redirects and the security headers from the domain.
+
 ## How the domain is set up (Cloudflare, done 2026-12-01)
 
 The domain is registered at GoDaddy with nameservers on Cloudflare (`aria` / `reese.ns.cloudflare.com`). All DNS is edited in the Cloudflare dashboard, not at GoDaddy.
@@ -38,7 +44,7 @@ The domain is registered at GoDaddy with nameservers on Cloudflare (`aria` / `re
 - `www` → apex: a zone Redirect Rule ("www to apex") sends a 301 to `https://sattvalife.yoga` + path, keeping the query string.
 - "Always Use HTTPS" is on for the zone.
 - `cpanel`, `ftp` and `webmail` used to be CNAMEs to the apex; they now point at `mail.sattvalife.yoga` so they keep reaching the old Bluehost server (162.214.81.12).
-- Mail records (MX, SPF, DKIM, DMARC, `mail`, `autodiscover`, SRV) were not changed. Do not change them or the nameservers without the owner.
+- Mail records (MX, SPF, DKIM, DMARC, `mail`, `autodiscover`, SRV) were not changed. Do not change them or the nameservers without the owner. A drafted fix for mail apps is in [docs/MAIL-DNS.md](docs/MAIL-DNS.md).
 
 Rollback to the old WordPress site: in Cloudflare DNS, change the `sattvalife.yoga` record back to `A 162.214.81.12` (proxied). Keep the Bluehost plan until the new site has been live for a couple of weeks.
 

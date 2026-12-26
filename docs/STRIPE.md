@@ -1,6 +1,6 @@
 # Stripe payments
 
-How booking and payment work on the site, what was verified, and what only the Stripe account owner can change. Last verified: 2026-11-29.
+How booking and payment work on the site, what was verified, and what only the Stripe account owner can change. Test payments last made: 2026-11-29. Go-live steps last reviewed: 2026-12-26.
 
 ## How it works
 
@@ -11,7 +11,9 @@ There is no payment server. The site uses **Stripe Payment Links** (Stripe-hoste
    - `dropin-tue-2026-12-01` (drop-in for that Tuesday class)
    - `monthly-from-tue-2026-12-01` (Monthly Flow starting that week)
    - `corporate-session`
-3. The customer pays on Stripe. Stripe emails the receipt (live mode only) and, if the link is set up to, redirects to `https://<site>/?checkout=success`, where `src/components/CheckoutNotice.tsx` shows "Payment received. See you on the mat!".
+
+   The same reference goes in `utm_content`, which Stripe copies onto the redirect after payment.
+3. The customer pays on Stripe. Stripe emails the receipt (live mode only) and, if the link is set up to, redirects to `https://<site>/?checkout=success`, where `src/components/CheckoutNotice.tsx` shows "Payment received. See you on the mat!" and the class date.
 
 Which links are used:
 
@@ -32,24 +34,47 @@ Which links are used:
 - The CMS Worker currently serves the same three **test** links (and allows any origin via CORS).
 - Automated: `npm run test:e2e` (`e2e/checkout.spec.ts`) checks all of the above on phone and desktop with Stripe stubbed. It runs in CI before every deploy.
 
-## Not done yet: needs the Stripe account owner
+## Going live: steps in the client's own Stripe account
 
-These are settings in the Stripe dashboard. They can't be changed from this repo, and nothing here has a secret key.
+Drafted 2026-12-26, not sent to the client. Nothing in any Stripe account has been changed. The live links must come from the account that should receive the money, so the client does this part while signed in to their own account. Never share the login or a secret key (`sk_...`).
 
-1. **Redirect back to the site after payment.** Today all three links stop on Stripe's own "Thanks for your payment" page, so customers are never sent back and never see the registration-form reminder. For each Payment Link: Payment Links → the link → Edit → **After payment** → *Don't show confirmation page* → redirect to
-   `https://sattvalife-yoga.web.app/?checkout=success`
-   (switch to `https://sattvalife.yoga/?checkout=success` only after the domain is connected to Firebase; until then that domain still serves the old WordPress site).
-2. **Business name typo.** Checkout shows the account name as **"SattvaLife.ypga"**. Fix in Settings → Business → Public details (public business name and statement descriptor), so it doesn't appear on customers' card statements.
-3. **Go live.** In live mode, create the same three Payment Links (Drop-in £10 one-off, Monthly Flow £35/month recurring, Sattvalife@Work £250 one-off), set the redirect from step 1 on each, then paste the `https://buy.stripe.com/...` links into the admin app (Settings → Stripe). No redeploy needed. Optionally also replace the defaults in `src/config.ts` in a PR. Until this is done **real cards are declined**: the site takes test payments only.
-4. **Get told about bookings.** Settings → Personal details → Communication preferences: turn on emails for *Successful payments* (and failed subscription payments). The class date is in the payment's *Client reference ID*.
-5. **Optional: currency.** Stripe's Adaptive Pricing shows non-UK visitors a converted price (for example US$13.59 with a 4% conversion fee). UK cards see £. Turn it off under Settings → Payments → Adaptive Pricing if you want everyone charged in GBP.
-6. **Receipts.** Settings → Customer emails → turn on *Successful payments* so customers get the receipt the confirmation banner promises.
+1. **Activate the account.** Finish Stripe's business and identity checks and add the bank account for payouts. Turn on two-step sign-in.
+2. **Fix the business name.** [Settings → Public details](https://dashboard.stripe.com/settings/public): the name customers see is "SattvaLife.ypga". Change it to the correct trading name, for example "Sattvalife Yoga". Check the statement descriptor (5 to 22 characters, what appears on card statements), support email and website there too.
+3. **Create three Payment Links in live mode** ([Payment Links → New](https://dashboard.stripe.com/payment-links/create)). Test links cannot be switched to live.
+
+   | Plan | Price | Type |
+   | --- | --- | --- |
+   | Drop-in class | £10.00 | One-off |
+   | Monthly Flow | £35.00 per month | Recurring |
+   | Sattvalife@Work | £250.00 | One-off |
+
+   On the two class plans, put this in the product description: "Your class date is the one you chose on sattvalife.yoga. It is shown again after you pay."
+4. **Set the return page on each link:** After payment → Don't show confirmation page → redirect to `https://sattvalife.yoga/?checkout=success`. The site then confirms the payment and names the class date.
+5. **Turn on emails.** Customer receipts for successful payments, and [Communication preferences](https://dashboard.stripe.com/settings/communication-preferences) → successful payments, so the client hears about each booking.
+6. **Optional:** turn off Adaptive Pricing if everyone should be charged in pounds.
+7. **Send the three links** (`https://buy.stripe.com/...`, with no `test_` in them) to the site owner. Links are safe to share.
+
+## Going live: steps on our side
+
+1. Paste the three links into the admin app (Settings → Stripe). This works without a release.
+2. Put the same links in `src/config.ts` in a pull request, so payments still work if the CMS is down.
+3. On https://sattvalife.yoga, make one real £10 drop-in payment. Check the business name, the amount, the return to the site with the class date, and the *Client reference ID* on the payment. Then refund it.
+4. Undo, if needed: clear the links in the admin app and revert the `config.ts` pull request. The site goes back to WhatsApp booking.
+
+## Test links on the public site
+
+sattvalife.yoga never opens a test-mode link, because Stripe declines real cards there. Until live links are in place the booking sheet offers WhatsApp booking, with the class date in the message. Previews, `sattvalife-yoga.web.app` and localhost still open test links. The rule is `PUBLIC_HOSTS` in `src/config.ts`.
+
+A test link left in the admin app never replaces a live link in `config.ts` (`choosePaymentLink` in `src/lib/booking.ts`).
+
+## Class date on Stripe's page
+
+Stripe's hosted page cannot show a date chosen on our site: a Payment Link accepts a reference in its URL, but [no parameter puts text on the page](https://docs.stripe.com/payment-links/customize#customize-checkout-with-url-parameters). So the site shows the full date next to the payment button and again after payment, and Stripe records it on the payment. Showing it on Stripe's page itself needs a server that creates a Checkout Session per booking; the CMS Worker would be the place.
 
 ## Testing it yourself
 
 - In test mode use card `4242 4242 4242 4242`, any future expiry, any CVC, any name and postcode. Payments show under Stripe → toggle *Test mode* → Payments.
-- After step 1, a test payment should land back on the site with the green "Payment received" banner.
-- After going live, make one real £10 drop-in payment and refund it from the dashboard.
+- Once a link's return page is set, a test payment should land back on the site with the green "Payment received" banner.
 
 ## If you later need a backend
 

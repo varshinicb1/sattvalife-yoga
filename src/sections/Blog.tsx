@@ -21,7 +21,7 @@ export function JournalList({ posts }: { posts: BlogPost[] }) {
           </div>
           <div>
             <p className="text-sm text-ink-700/70">
-              {featured.tags.join(', ')} · {readingMinutes(featured)} min read
+              {[featured.tags.join(', '), `${readingMinutes(featured)} min read`].filter(Boolean).join(' · ')}
             </p>
             <h2 className="mt-1.5 text-4xl leading-tight group-hover:text-ink-600 sm:text-5xl">{featured.title}</h2>
             <p className="mt-3 max-w-[55ch] text-lg leading-relaxed text-ink-700/80">{featured.excerpt}</p>

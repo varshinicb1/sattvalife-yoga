@@ -1,14 +1,15 @@
 import { useSyncExternalStore } from 'react'
 import {
-  BRAND as DEFAULT_BRAND,
-  WELCOME as DEFAULT_WELCOME,
-  VINYASA as DEFAULT_VINYASA,
-  BLOG_POSTS as DEFAULT_BLOG_POSTS,
+  BRAND,
+  WELCOME,
+  VINYASA,
+  BLOG_POSTS,
   CONTACT,
   type BlogPost,
 } from '@/data/content'
 import { STRIPE_CONFIG } from '@/config'
 import { choosePaymentLink } from '@/lib/booking'
+import { isEdited, saveEdits, syncSearchMarkup, type SiteEdits } from '@/lib/siteEdits'
 
 export const CMS_API_BASE = 'https://sattvalife-cms.cbvarshini1.workers.dev'
 
@@ -56,13 +57,14 @@ export interface CmsContentState {
   loading: boolean
 }
 
-const defaultState: CmsContentState = {
-  brand: { ...DEFAULT_BRAND },
-  welcome: { ...DEFAULT_WELCOME },
+/** Read when called, so it includes the changes siteEdits has already applied. */
+const defaults = (): CmsContentState => ({
+  brand: { ...BRAND },
+  welcome: { ...WELCOME },
   aboutVinyasa: {
-    title: DEFAULT_VINYASA.title,
-    body: DEFAULT_VINYASA.body,
-    pillars: DEFAULT_VINYASA.pillars,
+    title: VINYASA.title,
+    body: VINYASA.body,
+    pillars: VINYASA.pillars,
   },
   images: {
     poseImage: '/images/opt/garden-1-500.webp',
@@ -70,7 +72,7 @@ const defaultState: CmsContentState = {
     heroBgImage: '/images/opt/lotus-mark-900.webp',
     logoImage: '/images/logo.png',
   },
-  blogPosts: DEFAULT_BLOG_POSTS,
+  blogPosts: BLOG_POSTS,
   settings: {
     primaryColor: '#4B5338',
     accentColor: '#A9834C',
@@ -90,10 +92,10 @@ const defaultState: CmsContentState = {
     currency: 'GBP',
   },
   loading: true,
-}
+})
 
 type RawPost = {
-  slug?: string; id?: string; title?: string; excerpt?: string
+  hidden?: boolean; slug?: string; id?: string; title?: string; excerpt?: string
   date?: string; createdAt?: string; author?: string; image?: string
   tags?: string[] | string; content?: string[] | string
 }
@@ -120,7 +122,7 @@ function mapPost(p: RawPost): BlogPost {
     slug: p.slug || p.id || slugify(p.title || 'untitled'),
     title: p.title || 'Untitled',
     excerpt: p.excerpt || (contentLines[0] ? contentLines[0].slice(0, 140).trimEnd() + '…' : ''),
-    date: p.createdAt ? p.createdAt.split('T')[0] : p.date || new Date().toISOString().split('T')[0],
+    date: p.date || (p.createdAt || new Date().toISOString()).split('T')[0],
     author: p.author || 'Amisha Soni',
     image: p.image || '/images/opt/garden-2-500.webp',
     tags,
@@ -132,7 +134,7 @@ function mapPost(p: RawPost): BlogPost {
  * Module-level store: the CMS is fetched once per page load and shared by every
  * component that calls useCmsContent(), instead of each component re-fetching.
  */
-let state: CmsContentState = defaultState
+let state: CmsContentState = defaults()
 let started = false
 const listeners = new Set<() => void>()
 
@@ -148,22 +150,19 @@ async function getJson(path: string): Promise<unknown> {
 }
 
 async function load() {
-  const [contentRes, blogRes, settingsRes] = await Promise.allSettled([
+  const [siteRes, contentRes, blogRes, settingsRes] = await Promise.allSettled([
+    getJson('/api/site'),
     getJson('/api/content'),
     getJson('/api/blog'),
     getJson('/api/settings'),
   ])
 
-  const next: CmsContentState = {
-    ...defaultState,
-    brand: { ...defaultState.brand },
-    welcome: { ...defaultState.welcome },
-    aboutVinyasa: { ...defaultState.aboutVinyasa },
-    images: { ...defaultState.images },
-    settings: { ...defaultState.settings },
-    stripe: { ...defaultState.stripe, paymentLinks: { ...defaultState.stripe.paymentLinks } },
-    loading: false,
+  if (siteRes.status === 'fulfilled' && siteRes.value && typeof siteRes.value === 'object') {
+    saveEdits(siteRes.value as SiteEdits)
+    syncSearchMarkup()
   }
+
+  const next: CmsContentState = { ...defaults(), loading: false }
 
   if (contentRes.status === 'fulfilled' && contentRes.value && typeof contentRes.value === 'object') {
     const c = contentRes.value as Record<string, unknown>
@@ -178,8 +177,10 @@ async function load() {
   }
 
   if (blogRes.status === 'fulfilled' && Array.isArray(blogRes.value) && blogRes.value.length > 0) {
-    const mapped = (blogRes.value as RawPost[]).map(mapPost)
-    next.blogPosts = [...mapped, ...DEFAULT_BLOG_POSTS.filter((dp) => !mapped.some((mp) => mp.slug === dp.slug))]
+    const raw = blogRes.value as RawPost[]
+    // A post that ships with the site and was hidden arrives as { slug, hidden: true }.
+    next.blogPosts = [...raw.filter((p) => !p.hidden).map(mapPost), ...BLOG_POSTS.filter((dp) => !raw.some((p) => p.slug === dp.slug))]
+      .sort((a, b) => b.date.localeCompare(a.date))
   }
 
   if (settingsRes.status === 'fulfilled' && settingsRes.value && typeof settingsRes.value === 'object') {
@@ -188,9 +189,11 @@ async function load() {
     if (nonEmpty(s.accentColor)) next.settings.accentColor = s.accentColor
     if (nonEmpty(s.fontHeading)) next.settings.fontHeading = s.fontHeading
     if (nonEmpty(s.fontBody)) next.settings.fontBody = s.fontBody
-    if (nonEmpty(s.whatsappNumber) && s.whatsappNumber.replace(/\D/g, '').length >= 10) next.settings.whatsappNumber = s.whatsappNumber
+    // Contact details saved on the admin page's Text page win over the older settings.
+    const contactEdited = isEdited('CONTACT')
+    if (!contactEdited && nonEmpty(s.whatsappNumber) && s.whatsappNumber.replace(/\D/g, '').length >= 10) next.settings.whatsappNumber = s.whatsappNumber
     // The admin template is a greeting *to* students ("Hi {name}!") so it is not used as the visitor's prefilled message.
-    if (nonEmpty(s.contactEmail) && s.contactEmail.includes('@')) next.settings.contactEmail = s.contactEmail
+    if (!contactEdited && nonEmpty(s.contactEmail) && s.contactEmail.includes('@')) next.settings.contactEmail = s.contactEmail
     if (nonEmpty(s.stripePublishableKey)) next.stripe.publishableKey = s.stripePublishableKey
     if (isHttpUrl(s.stripePaymentLinkDropIn)) next.stripe.paymentLinks.dropIn = choosePaymentLink(s.stripePaymentLinkDropIn, STRIPE_CONFIG.paymentLinks.dropIn)
     if (isHttpUrl(s.stripePaymentLinkMonthly)) next.stripe.paymentLinks.monthly = choosePaymentLink(s.stripePaymentLinkMonthly, STRIPE_CONFIG.paymentLinks.monthly)

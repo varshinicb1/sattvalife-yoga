@@ -18,6 +18,9 @@ export default function CookiesPage() {
         <p>
           When you choose whether to accept optional analytics, we save that choice in your browser’s local storage so we do not ask again. It stays on your device, and we cannot read it from our side.
         </p>
+        <p>
+          We may also keep a copy of this site’s latest text and timetable there, so pages open with up-to-date details. It holds nothing about you.
+        </p>
       </section>
 
       <section>

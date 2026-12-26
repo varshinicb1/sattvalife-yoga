@@ -1,5 +1,6 @@
 import { lazy, Suspense, type ReactNode } from 'react'
 import { Routes, Route, Navigate } from 'react-router'
+import { useCmsContent } from '@/hooks/useCmsContent'
 import Layout from '@/sections/Layout'
 import HomePage from '@/pages/HomePage'
 
@@ -26,6 +27,8 @@ const NotFoundPage = lazy(() => import('@/pages/NotFoundPage'))
 const page = (el: ReactNode) => <Suspense fallback={<div className="min-h-[100dvh]" aria-busy="true" />}>{el}</Suspense>
 
 export default function App() {
+  // Saved changes are laid over content.ts in place, so every page has to render again once they arrive.
+  useCmsContent()
   return (
     <Routes>
       <Route element={<Layout />}>

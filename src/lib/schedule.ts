@@ -36,6 +36,14 @@ export function venueNote(v: Venue): string {
   return isRunning(v) ? VENUE_AFTER_PAYMENT : 'Start date and venue to be confirmed'
 }
 
+/** "Tuesdays in Oadby and Thursdays in Wigston. Wednesdays in Thurnby are coming next." */
+export function weekInWords(venues: Venue[]): string {
+  const list = (running: boolean) =>
+    new Intl.ListFormat('en-GB').format(venues.filter((v) => isRunning(v) === running).map((v) => `${v.day}s in ${v.area}`))
+  const [now, next] = [list(true), list(false)]
+  return [now && `${now}.`, next && `${next} ${now ? 'are coming next' : 'are coming soon'}.`].filter(Boolean).join(' ')
+}
+
 function atTime(date: Date, hhmm: string): Date {
   const [h, m] = hhmm.split(':').map(Number)
   const d = new Date(date)

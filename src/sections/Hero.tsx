@@ -30,7 +30,7 @@ export default function Hero() {
           <div className="relative aspect-video w-full overflow-hidden sm:aspect-[2/1] lg:order-2 lg:aspect-[4/5] lg:max-h-[34rem] lg:rounded-[999px_999px_1.5rem_1.5rem] lg:shadow-lift">
             <Photo slot="heroPortrait" priority className="!aspect-auto h-full w-full" />
             <Footage slot="heroPortrait" paused={paused} />
-            <FootageToggle paused={paused} onToggle={() => setPaused((p) => !p)} className="bottom-3 right-3 lg:bottom-4 lg:right-4" />
+            <FootageToggle slot="heroPortrait" paused={paused} onToggle={() => setPaused((p) => !p)} className="bottom-3 right-3 lg:bottom-4 lg:right-4" />
           </div>
 
           <m.div {...enter} className="px-5 pb-6 pt-4 sm:px-10 sm:pb-9 sm:pt-7 lg:p-0">

@@ -5,7 +5,6 @@ import { Reveal } from '@/components/motion-primitives'
 import { Footage, FootageToggle } from '@/components/Footage'
 import Photo from '@/components/Photo'
 import { SERVICES, servicePath, type Service } from '@/data/content'
-import { PHOTOS } from '@/data/photos'
 
 /** The six services as picture cards: one swipe row on phones, a grid from sm. */
 export function ServiceCards({ as = 'h3' }: { as?: 'h2' | 'h3' }) {
@@ -22,7 +21,6 @@ export function ServiceCards({ as = 'h3' }: { as?: 'h2' | 'h3' }) {
 
 function ServiceCard({ service: s, as: Tag }: { service: Service; as: 'h2' | 'h3' }) {
   const [paused, setPaused] = useState(false)
-  const moving = Boolean(PHOTOS[s.photo].footage)
   return (
     <li className="relative w-[72vw] max-w-[18rem] shrink-0 snap-start sm:w-auto sm:max-w-none">
       <Link
@@ -31,7 +29,7 @@ function ServiceCard({ service: s, as: Tag }: { service: Service; as: 'h2' | 'h3
       >
         <div className="relative overflow-hidden">
           <Photo slot={s.photo} className="!aspect-[4/3] w-full transition-transform duration-700 group-hover:scale-[1.04]" imgClassName="object-[50%_30%]" />
-          {moving && <Footage slot={s.photo} paused={paused} />}
+          <Footage slot={s.photo} paused={paused} />
         </div>
         <div className="flex flex-1 flex-col card-pad">
           <Tag className="text-[1.45rem] leading-tight sm:text-[1.6rem]">{s.name}</Tag>
@@ -43,7 +41,7 @@ function ServiceCard({ service: s, as: Tag }: { service: Service; as: 'h2' | 'h3
         </div>
       </Link>
       {/* Beside the link, not inside it: a button within a link cannot be reached cleanly by keyboard. */}
-      {moving && <FootageToggle paused={paused} onToggle={() => setPaused((v) => !v)} className="right-3 top-3" />}
+      <FootageToggle slot={s.photo} paused={paused} onToggle={() => setPaused((v) => !v)} className="right-3 top-3" />
     </li>
   )
 }

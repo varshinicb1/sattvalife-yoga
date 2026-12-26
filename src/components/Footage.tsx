@@ -53,9 +53,9 @@ export function Footage({ slot, paused, className = '' }: { slot: PhotoKey; paus
 }
 
 /** Anything that moves for more than five seconds needs a way to stop it. */
-export function FootageToggle({ paused, onToggle, className = '' }: { paused: boolean; onToggle: () => void; className?: string }) {
+export function FootageToggle({ slot, paused, onToggle, className = '' }: { slot: PhotoKey; paused: boolean; onToggle: () => void; className?: string }) {
   const motionOk = useMotionOk()
-  if (!motionOk) return null
+  if (!motionOk || !PHOTOS[slot].footage) return null
   const Icon = paused ? Play : Pause
   return (
     <button

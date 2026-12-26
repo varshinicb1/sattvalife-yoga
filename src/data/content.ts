@@ -650,7 +650,7 @@ export const CELEBRATION_MENU: { group: string; note: string; items: string[] }[
 ]
 
 /** Everything on the events enquiry form, so the studio can reply with a quote. */
-export const CELEBRATION_INTERESTS = CELEBRATION_MENU.flatMap((g) => g.items)
+export const celebrationInterests = () => CELEBRATION_MENU.flatMap((g) => g.items)
 
 export const REGISTRATION_FORM = {
   fields: [

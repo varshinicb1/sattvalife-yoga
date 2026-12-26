@@ -14,7 +14,7 @@ export default function PolicyPage({ path, title, intro, updated, children }: { 
       <PageHero compact title={title} intro={intro}>
         <p className="-mt-2 text-sm text-ink-700/80">{updated}</p>
       </PageHero>
-      <div className="section-pb">
+      <div className="section-y">
         <div className="container-page">
           <div className="policy max-w-[44rem] lg:max-w-none">{children}</div>
           <nav aria-label="Our other policies" className="mt-6 border-t border-forest-900/10 pt-4">

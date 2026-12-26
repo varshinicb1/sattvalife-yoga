@@ -9,22 +9,21 @@ import { BOOK_LINK, NAV_LINKS } from '@/lib/nav'
 import { useCmsContent, whatsappHref } from '@/hooks/useCmsContent'
 import { useScrollLock } from '@/lib/useScrollLock'
 
-export function Logo({ light = false, compact = false }: { light?: boolean; compact?: boolean }) {
+/** Always on olive: the menu bar and the footer. */
+export function Logo({ compact = false }: { compact?: boolean }) {
   return (
     <span className="flex items-center gap-2 sm:gap-3">
       <LotusMark className={`w-auto transition-all duration-300 ${compact ? 'h-5 xs:h-7 sm:h-8' : 'h-5 xs:h-8 sm:h-10'}`} />
       <span className="flex flex-col leading-none">
         <span
-          className={`font-serif font-semibold tracking-[-0.01em] transition-all duration-300 ${
-            compact ? 'text-[1.3rem] xs:text-[1.4rem] sm:text-[1.6rem]' : 'text-[1.3rem] xs:text-[1.75rem] sm:text-[2.1rem]'
-          } ${light ? 'text-cream-50' : 'text-ink-900'}`}
+          className={`font-serif text-cream-50 transition-all duration-300 ${
+            compact ? 'text-[1.4rem] xs:text-[1.55rem] sm:text-[1.8rem]' : 'text-[1.4rem] xs:text-[1.8rem] sm:text-[2.25rem]'
+          }`}
         >
           Sattvalife
         </span>{' '}
         <span
-          className={`mt-1 hidden whitespace-nowrap font-semibold uppercase transition-all duration-300 min-[360px]:block ${
-            compact ? 'text-[0.75rem] tracking-[0.02em] sm:tracking-[0.12em]' : 'text-[0.75rem] tracking-[0.02em] xs:tracking-[0.1em] sm:tracking-[0.22em]'
-          } ${light ? 'text-cream-100/70' : 'text-amber-600'}`}
+          className="mt-1 hidden whitespace-nowrap text-[0.8125rem] italic text-gold-pale min-[360px]:block sm:text-[0.9rem]"
         >
           Yoga &amp; Wellness
         </span>
@@ -33,12 +32,12 @@ export function Logo({ light = false, compact = false }: { light?: boolean; comp
   )
 }
 
-/* Solid ink at rest; the capsule lights up gold on hover and for the current page. */
+/* Pale at rest; the capsule lights up gold on hover and for the current page. */
 const pill = (active: boolean) =>
-  `flex items-center gap-1 whitespace-nowrap rounded-full border px-3 py-2 text-[0.95rem] font-medium transition-colors duration-200 xl:px-4 ${
+  `flex items-center gap-1 whitespace-nowrap rounded-full border px-3 py-2 text-[1rem] transition-colors duration-200 xl:px-4 ${
     active
-      ? 'border-amber-400/50 bg-amber-100 font-semibold text-amber-700'
-      : 'border-transparent text-ink-800 hover:border-amber-300/70 hover:bg-amber-50 hover:text-amber-700'
+      ? 'border-gold-pale/70 text-gold-pale'
+      : 'border-transparent text-cream-50 hover:border-amber-300 hover:bg-amber-300 hover:text-ink-950'
   }`
 
 /**
@@ -92,15 +91,15 @@ function ServicesMenu() {
         <ChevronDown className={`h-4 w-4 transition-transform ${open ? 'rotate-180' : ''}`} aria-hidden="true" />
       </button>
       <div id="services-menu" className={`absolute left-1/2 top-full -translate-x-1/2 pt-2 ${open ? '' : 'hidden'}`}>
-        <ul className="w-[21rem] rounded-3xl border border-forest-900/[0.08] bg-cream-50 p-2 shadow-lift">
+        <ul className="w-[21rem] rounded border border-amber-500/40 bg-cream-50 p-2 shadow-lift">
           {[...SERVICES.map((s) => ({ label: s.name, to: servicePath(s.slug) })), { label: 'See all services', to: '/services' }].map((l) => (
             <li key={l.to} className="last:mt-1 last:border-t last:border-forest-900/[0.08] last:pt-1">
               <NavLink
                 to={l.to}
                 end
                 className={({ isActive }) =>
-                  `block rounded-2xl px-4 py-2.5 text-[0.95rem] font-medium leading-snug transition-colors ${
-                    isActive ? 'bg-amber-100 font-semibold text-amber-700' : 'text-ink-800 hover:bg-amber-50 hover:text-amber-700'
+                  `block rounded-full px-4 py-2.5 text-[1rem] leading-snug transition-colors ${
+                    isActive ? 'bg-amber-100 text-amber-700' : 'text-ink-800 hover:bg-amber-300 hover:text-ink-950'
                   }`
                 }
               >
@@ -151,16 +150,13 @@ export default function Navbar() {
     return () => window.removeEventListener('keydown', onKey)
   }, [open])
 
-  const solid = scrolled || open
+  /* Clear only over the home page's first picture, before scrolling. */
+  const solid = scrolled || open || pathname !== '/'
 
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-nav transition-[background-color,box-shadow,border-color] duration-300 ${
-          solid
-            ? 'border-b border-forest-900/[0.06] bg-cream-50/92 shadow-[0_8px_24px_-18px_rgb(30_34_21/0.25)] backdrop-blur-xl'
-            : 'border-b border-transparent bg-transparent'
-        }`}
+        className={`on-dark fixed inset-x-0 top-0 z-nav transition-colors duration-300 ${solid ? 'bg-forest-800' : 'bg-transparent'}`}
         style={{ paddingTop: 'env(safe-area-inset-top)' }}
       >
         {/* Slimmer ribbon once scrolled */}
@@ -199,7 +195,7 @@ export default function Navbar() {
               aria-expanded={open}
               aria-controls="mobile-menu"
               onClick={() => setOpen((o) => !o)}
-              className="-mr-1.5 flex h-11 w-10 items-center justify-center rounded-full text-ink-900 transition-colors hover:bg-forest-900/5 sm:-mr-2 sm:w-11 min-[1180px]:hidden"
+              className="-mr-1.5 flex h-11 w-10 items-center justify-center rounded-full text-cream-50 transition-colors hover:bg-cream-50/10 sm:-mr-2 sm:w-11 min-[1180px]:hidden"
             >
               {open ? <X className="h-6 w-6" strokeWidth={1.6} /> : <Menu className="h-6 w-6" strokeWidth={1.6} />}
             </button>
@@ -208,9 +204,8 @@ export default function Navbar() {
       </header>
 
       {/*
-        The panel must live OUTSIDE <header>: the header's backdrop blur makes it
-        the containing block for fixed children, which would collapse this overlay
-        to zero height (menu invisible on mobile).
+        The panel lives OUTSIDE <header>, so nothing set on the header (a blur, a
+        transform) can become its containing block and collapse it to nothing.
       */}
       <AnimatePresence>
         {open && (
@@ -220,11 +215,11 @@ export default function Navbar() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: reduce ? 0 : 0.25 }}
-            className="fixed inset-0 z-[39] overflow-y-auto overscroll-contain bg-cream-50 pt-[calc(84px+env(safe-area-inset-top))] min-[1180px]:hidden"
+            className="fixed inset-0 z-[39] overflow-y-auto overscroll-contain bg-forest-700 on-dark pt-[calc(84px+env(safe-area-inset-top))] min-[1180px]:hidden"
             data-lenis-prevent
           >
             <nav aria-label="Mobile" className="container-page flex min-h-full flex-col pb-10 pt-2">
-              <ul className="divide-y divide-forest-900/[0.07] border-y border-forest-900/[0.07]">
+              <ul className="divide-y divide-gold-pale/30 border-y border-gold-pale/30">
                 {NAV_LINKS.map((l, i) => (
                   <m.li
                     key={l.to}
@@ -236,7 +231,7 @@ export default function Navbar() {
                       to={l.to}
                       end={l.to === '/' || l.to === '/services'}
                       className={({ isActive }) =>
-                        `flex items-center justify-between py-3 font-serif text-[1.6rem] leading-tight ${isActive ? 'text-amber-600' : 'text-ink-900'}`
+                        `flex items-center justify-between py-3 font-serif text-[1.9rem] leading-tight ${isActive ? 'text-cream-50 underline decoration-amber-300 decoration-1 underline-offset-8' : 'text-gold-pale'}`
                       }
                     >
                       {l.label}
@@ -247,7 +242,7 @@ export default function Navbar() {
                           <li key={s.slug}>
                             <NavLink
                               to={servicePath(s.slug)}
-                              className={({ isActive }) => `block py-2 text-base leading-snug ${isActive ? 'font-semibold text-amber-700' : 'text-ink-700'}`}
+                              className={({ isActive }) => `block py-2 text-base leading-snug ${isActive ? 'text-gold-pale' : 'text-cream-100'}`}
                             >
                               {s.name}
                             </NavLink>
@@ -263,11 +258,11 @@ export default function Navbar() {
                   {BOOK_LINK.label}
                 </Link>
                 <a href={whatsappHref(settings.whatsappNumber)} target="_blank" rel="noreferrer" className="btn-outline btn-lg w-full">
-                  <BrandIcon name="whatsapp" className="h-5 w-5" colored /> Message us on WhatsApp
+                  <BrandIcon name="whatsapp" className="h-5 w-5" colored onDark /> Message us on WhatsApp
                 </a>
               </div>
               <div className="mt-auto flex flex-wrap items-center justify-between gap-4 pt-10">
-                <a href={`mailto:${settings.contactEmail}`} className="text-sm text-ink-700/80 underline-offset-4 hover:underline">
+                <a href={`mailto:${settings.contactEmail}`} className="text-sm text-cream-100 underline-offset-4 hover:underline">
                   {settings.contactEmail}
                 </a>
               </div>

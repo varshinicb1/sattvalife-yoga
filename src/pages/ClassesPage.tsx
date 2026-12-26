@@ -7,6 +7,7 @@ import { PlanCards, PaymentNote } from '@/sections/Courses'
 import { CLASSES, FAQS, ONLINE, TIMETABLE, type ClassEntry } from '@/data/content'
 import Photo from '@/components/Photo'
 import { PHOTOS } from '@/data/photos'
+import { NextClass } from '@/sections/Timetable'
 import { openBooking } from '@/lib/bookingStore'
 import UpcomingClasses from '@/components/UpcomingClasses'
 import CancelledDates from '@/components/CancelledDates'
@@ -26,19 +27,19 @@ function ClassRow({ entry, index }: { entry: ClassEntry; index: number }) {
   return (
     <Reveal delay={index * 0.06}>
       <article
-        className={`grid overflow-hidden rounded-3xl border border-forest-900/[0.08] bg-white/85 shadow-soft ${
+        className={`grid overflow-hidden panel  ${
           hasPhoto ? 'lg:grid-cols-[0.8fr_1.4fr_1fr]' : 'lg:grid-cols-[1.15fr_1fr]'
         }`}
       >
         {hasPhoto && <Photo slot={slot} className="w-full lg:h-full" />}
         <div className="card-pad flex flex-col">
-          <h2 className="text-3xl sm:text-[2.1rem]">{entry.name}</h2>
+          <h2 className="text-3xl sm:text-4xl">{entry.name}</h2>
           <p className="mt-2 max-w-[56ch] text-base leading-relaxed text-ink-700/85">{entry.blurb}</p>
           <p className="mt-3 inline-flex items-center gap-2 self-start rounded-full bg-cream-100 px-3.5 py-1.5 text-sm font-medium text-ink-700">
             <Users className="h-4 w-4 text-amber-600" strokeWidth={1.8} />
             Small group, personal attention
           </p>
-          <div className="mt-3 rounded-2xl bg-cream-100/80 px-4 py-2.5 text-sm text-ink-700">
+          <div className="mt-3 rounded bg-cream-100 px-4 py-2.5 text-sm text-ink-700">
             {sessions.length > 0 ? (
               <p>
                 Next class <span className="font-semibold text-ink-900">{relativeDay(sessions[0])}</span>
@@ -55,7 +56,7 @@ function ClassRow({ entry, index }: { entry: ClassEntry; index: number }) {
           </div>
           {entry.price !== null && (
             <p className="mt-4 flex items-baseline gap-2.5">
-              <span className="font-serif text-3xl font-semibold text-ink-900">£{entry.price}</span>
+              <span className="font-serif text-4xl leading-none text-ink-900">£{entry.price}</span>
               <span className="text-sm text-ink-700/75">{entry.priceNote}</span>
             </p>
           )}
@@ -118,13 +119,14 @@ export default function ClassesPage() {
         eyebrow="Book a Session"
         title={
           <>
-            Yoga that fits <em className="font-normal text-forest-600">your</em> week
+            Yoga that fits <em>your</em> week
           </>
         }
         intro={`${weekInWords(TIMETABLE.venues)} Small groups and personal attention for every body. See the next date and book in under a minute.`}
+        aside={<NextClass />}
       />
 
-      <section className="section-pb">
+      <section className="section-y">
         <div className="container-page">
           <div role="group" aria-label="Filter classes by location" className="mb-4 flex flex-wrap gap-2">
             {filters.map((f) => (
@@ -163,7 +165,7 @@ export default function ClassesPage() {
           )}
 
           <Reveal className="mt-4">
-            <p className="rounded-3xl border border-forest-900/[0.08] bg-cream-100/70 px-5 py-4 text-base text-ink-700">
+            <p className="border-l-2 border-amber-400 bg-cream-50 px-5 py-4 text-base text-ink-700">
               New to Sattvalife? Please fill in the{' '}
               <Link to="/registration" className="link-underline font-semibold">
                 short registration and health form
@@ -178,7 +180,7 @@ export default function ClassesPage() {
         </div>
       </section>
 
-      <section className="section-y border-t border-forest-900/[0.07] bg-cream-100/50">
+      <section className="section-y bg-cream-50">
         <div className="container-page">
           <SectionHeading align="center" title="Ways to pay" intro="Drop in whenever it suits you, or practise every week with Monthly Flow and cancel any time." />
           <div className="section-body">
@@ -202,7 +204,7 @@ export default function ClassesPage() {
             <div className="grid border-t border-forest-900/[0.08] lg:grid-cols-2 lg:gap-x-12">
               {FAQS.map((f) => (
                 <details key={f.q} className="group border-b border-forest-900/[0.08] py-3.5 [&_summary::-webkit-details-marker]:hidden">
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-6 font-serif text-[1.35rem] leading-snug sm:text-2xl text-ink-900">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-lg leading-snug sm:text-xl text-ink-900">
                     {f.q}
                     <Plus className="h-5 w-5 shrink-0 text-amber-600 transition-transform duration-300 group-open:rotate-45" />
                   </summary>

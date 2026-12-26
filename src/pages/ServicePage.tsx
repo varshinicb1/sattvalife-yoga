@@ -1,7 +1,6 @@
 import { Link, useParams } from 'react-router'
 import { ArrowRight, Check } from 'lucide-react'
 import PageHero from '@/components/PageHero'
-import Photo from '@/components/Photo'
 import { Reveal } from '@/components/motion-primitives'
 import { SERVICES } from '@/data/content'
 import { ContactForm, EnquirySection } from '@/sections/Contact'
@@ -21,7 +20,8 @@ export default function ServicePage() {
         eyebrow={service.name}
         title={title}
         intro={intro}
-        aside={<Photo slot={service.photo} priority className="w-full rounded-3xl shadow-soft" imgClassName="object-[50%_30%]" />}
+        photo={service.photo}
+        crop="object-[50%_30%]"
       >
         <a href="#enquire" className="btn-outline btn-lg">
           Ask about a session
@@ -29,12 +29,12 @@ export default function ServicePage() {
         </a>
       </PageHero>
 
-      <section className="section-pb">
-        <div className="container-page grid gap-4 lg:grid-cols-3">
+      <section className="section-y">
+        <div className="container-page grid gap-6 lg:grid-cols-3 lg:gap-10">
           {sections.map((s, i) => (
             <Reveal key={s.title} delay={i * 0.06}>
-              <article className="flex h-full flex-col rounded-3xl border border-forest-900/[0.08] bg-white/85 card-pad shadow-soft">
-                <h2 className="text-2xl sm:text-[1.7rem]">{s.title}</h2>
+              <article className="flex h-full flex-col ruled">
+                <h2 className="text-3xl">{s.title}</h2>
                 <p className="mt-1.5 text-base leading-relaxed text-ink-700/85">{s.text}</p>
                 {s.items && (
                   <ul className="mt-3 space-y-2">
@@ -60,7 +60,7 @@ export default function ServicePage() {
 
       <EnquirySection
         id="enquire"
-        className="border-t border-forest-900/[0.07] bg-cream-100/60"
+        className="bg-cream-50"
         title={enquiry.title}
         text={enquiry.text}
         aside={

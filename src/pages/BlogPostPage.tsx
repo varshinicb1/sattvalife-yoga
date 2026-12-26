@@ -14,7 +14,7 @@ function Paragraph({ text }: { text: string }) {
       <div className="grid grid-cols-[2.5rem_1fr] gap-x-2">
         <span className="font-serif text-3xl leading-none text-amber-600">{m[1]}</span>
         <div>
-          <h2 className="text-2xl leading-snug sm:text-[1.7rem]">{m[2]}</h2>
+          <h2 className="text-xl leading-snug sm:text-[1.7rem]">{m[2]}</h2>
           <p className="mt-2">{m[3]}</p>
         </div>
       </div>
@@ -25,7 +25,7 @@ function Paragraph({ text }: { text: string }) {
   if (items.length > 1) {
     return (
       <div>
-        {lead && <h2 className="text-2xl leading-snug sm:text-[1.7rem]">{lead.replace(/:$/, '')}</h2>}
+        {lead && <h2 className="text-xl leading-snug sm:text-[1.7rem]">{lead.replace(/:$/, '')}</h2>}
         <ol className="mt-3 space-y-2.5">
           {items.map((item, i) => (
             <li key={item} className="grid grid-cols-[2.5rem_1fr] items-baseline gap-x-2">
@@ -78,7 +78,7 @@ export default function BlogPostPage() {
           </Reveal>
         </div>
         <Reveal delay={0.1} className="mx-auto mt-5 max-w-[700px]">
-          <img src={post.image} alt="" className="aspect-[16/9] w-full rounded-3xl object-cover object-[50%_30%] shadow-soft" />
+          <img src={post.image} alt="" className="aspect-[16/9] w-full rounded object-cover object-[50%_30%]" />
         </Reveal>
       </header>
 
@@ -89,9 +89,9 @@ export default function BlogPostPage() {
           ))}
         </div>
 
-        <aside className="mx-auto mt-8 max-w-[700px] rounded-3xl bg-forest-800 p-6 text-center sm:p-8">
-          <h2 className="text-3xl !text-cream-50 sm:text-4xl">Practise it with us</h2>
-          <p className="mx-auto mt-2 max-w-md text-cream-100/80">On your own, with friends or in a small class, with guidance tailored to your body.</p>
+        <aside className="mx-auto mt-8 max-w-[700px] on-dark rounded bg-forest-600 p-6 text-center sm:p-8">
+          <h2 className="text-4xl sm:text-5xl">Practise it with us</h2>
+          <p className="mx-auto mt-2 max-w-md text-cream-100">On your own, with friends or in a small class, with guidance tailored to your body.</p>
           <Link to="/services" className="btn-ghost-light btn-lg mt-5">
             Explore our services
           </Link>
@@ -106,7 +106,7 @@ export default function BlogPostPage() {
                   <div className="overflow-hidden rounded-3xl bg-cream-200">
                     <img src={r.image} alt="" loading="lazy" className="aspect-[16/10] w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
                   </div>
-                  <h3 className="mt-3 text-2xl leading-snug group-hover:text-ink-600">{r.title}</h3>
+                  <h3 className="mt-3 text-xl leading-snug group-hover:text-ink-600">{r.title}</h3>
                 </Link>
               ))}
             </div>

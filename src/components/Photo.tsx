@@ -1,5 +1,8 @@
 import { PHOTOS, type PhotoKey, type PlateArt } from '@/data/photos'
 
+/** Where the upright crop of a picture is used. */
+export const UPRIGHT = '(max-aspect-ratio: 4/5)'
+
 /**
  * Renders a photo slot. While a slot is waiting on real photography it shows a
  * calm branded frame at the right crop, so the layout never shifts when the
@@ -10,11 +13,14 @@ export default function Photo({
   className = '',
   imgClassName = '',
   priority = false,
+  tall = false,
 }: {
   slot: PhotoKey
   className?: string
   imgClassName?: string
   priority?: boolean
+  /** Fills an upright screen on phones, so take the upright crop if there is one. */
+  tall?: boolean
 }) {
   /*
    * A slot that is not in the registry would otherwise blow up on `.ratio` and
@@ -50,7 +56,7 @@ export default function Photo({
           <PlateIllustration art={photo.art} />
         </span>
         {photo.plateLine && (
-          <p className="relative mt-6 max-w-[15rem] font-serif text-lg italic leading-snug text-cream-100/90 sm:text-xl">
+          <p className="relative mt-6 max-w-[15rem] text-lg italic leading-snug text-cream-100/90 sm:text-xl">
             {photo.plateLine}
           </p>
         )}
@@ -90,10 +96,12 @@ export default function Photo({
       className={`object-cover ${className} ${imgClassName}`}
     />
   )
-  if (!photo.wideSrc) return img
+  const tallSrc = tall ? photo.tallSrc : undefined
+  if (!photo.wideSrc && !tallSrc) return img
   return (
     <picture className="contents">
-      <source srcSet={photo.wideSrc} media="(max-width: 1023px)" />
+      {tallSrc && <source srcSet={tallSrc} media={UPRIGHT} />}
+      {photo.wideSrc && <source srcSet={photo.wideSrc} media="(max-width: 1023px)" />}
       {img}
     </picture>
   )

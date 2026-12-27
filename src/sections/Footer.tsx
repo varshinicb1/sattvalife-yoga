@@ -1,5 +1,6 @@
 import { Link } from 'react-router'
 import { Mail, MapPin } from 'lucide-react'
+import { Fold } from '@/components/Folds'
 import NewsletterForm from '@/components/NewsletterForm'
 import { BrandIcon } from '@/components/BrandIcon'
 import SocialLinks from '@/components/SocialLinks'
@@ -7,7 +8,38 @@ import { Logo } from '@/sections/Navbar'
 import { BOOK_LINK, FOOTER_EXPLORE, LEGAL_LINKS } from '@/lib/nav'
 import { SERVICES, servicePath, TIMETABLE } from '@/data/content'
 import { useCmsContent, whatsappHref } from '@/hooks/useCmsContent'
+import { useWide } from '@/hooks/useWide'
 import { formatRange, venueNote } from '@/lib/schedule'
+
+/** A list of links: closed to one line on phones, where the menu already has them all. */
+function FooterLinks({ title, links }: { title: string; links: { label: string; to: string }[] }) {
+  const wide = useWide(640)
+  const list = (
+    <ul className="grid grid-cols-2 gap-x-6 text-base sm:mt-2.5 sm:block sm:space-y-0.5">
+      {links.map((l) => (
+        <li key={l.to}>
+          <Link to={l.to} className="inline-block py-1 leading-snug text-cream-100 transition-colors hover:text-gold-pale">
+            {l.label}
+          </Link>
+        </li>
+      ))}
+    </ul>
+  )
+  return (
+    <nav aria-label={title} className="col-span-2 sm:col-span-1">
+      {wide ? (
+        <>
+          <h2 className="text-[1.28rem] leading-tight">{title}</h2>
+          {list}
+        </>
+      ) : (
+        <Fold title={title} className="border-b border-cream-50/15">
+          {list}
+        </Fold>
+      )}
+    </nav>
+  )
+}
 
 export default function Footer() {
   const { settings } = useCmsContent()
@@ -35,48 +67,26 @@ export default function Footer() {
           <NewsletterForm />
         </div>
 
-        {/* Four columns; on phones each link list fills its own row, so no column is left half empty */}
-        <div className="grid grid-cols-2 gap-x-6 gap-y-5 py-6 lg:grid-cols-[1.3fr_0.8fr_1.1fr_1.2fr] lg:gap-10 lg:py-8">
+        {/* Four columns; on phones each link list is one line that opens */}
+        <div className="grid grid-cols-2 gap-x-6 gap-y-5 py-6 max-sm:gap-y-0 max-sm:pt-0 lg:grid-cols-[1.3fr_0.8fr_1.1fr_1.2fr] lg:gap-10 lg:py-8">
           {/* 1. Brand */}
-          <div className="col-span-2 sm:col-span-1">
+          <div className="col-span-2 max-sm:hidden sm:col-span-1">
             <Link to="/" aria-label="Sattvalife Yoga & Wellness, home" className="inline-block">
               <Logo />
             </Link>
-            <p className="mt-3 max-w-xs text-base max-sm:hidden leading-relaxed text-cream-100">
+            <p className="mt-3 max-w-xs text-base leading-relaxed text-cream-100">
               Mind-body mastery and purposeful living, from Oadby to anywhere in the world. You don’t have to fit yoga. We help yoga fit into your life.
             </p>
           </div>
 
           {/* 2. Explore */}
-          <nav aria-label="Explore" className="col-span-2 sm:col-span-1">
-            <h2 className="text-[1.28rem] leading-tight">Explore</h2>
-            <ul className="mt-2 grid grid-cols-2 gap-x-6 text-base sm:mt-2.5 sm:block sm:space-y-0.5">
-              {[BOOK_LINK, ...FOOTER_EXPLORE].map((l) => (
-                <li key={l.to}>
-                  <Link to={l.to} className="inline-block py-1 leading-snug text-cream-100 transition-colors hover:text-gold-pale">
-                    {l.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
+          <FooterLinks title="Explore" links={[BOOK_LINK, ...FOOTER_EXPLORE]} />
 
           {/* 3. Services */}
-          <nav aria-label="Our services" className="col-span-2 sm:col-span-1">
-            <h2 className="text-[1.28rem] leading-tight">Our services</h2>
-            <ul className="mt-2 grid grid-cols-2 gap-x-6 text-base sm:mt-2.5 sm:block sm:space-y-0.5">
-              {SERVICES.map((l) => (
-                <li key={l.slug}>
-                  <Link to={servicePath(l.slug)} className="inline-block py-1 leading-snug text-cream-100 transition-colors hover:text-gold-pale">
-                    {l.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
+          <FooterLinks title="Our services" links={SERVICES.map((l) => ({ label: l.name, to: servicePath(l.slug) }))} />
 
           {/* 4. Socials + where we teach */}
-          <div className="col-span-2 sm:col-span-1">
+          <div className="col-span-2 max-sm:mt-5 sm:col-span-1">
             <h2 className="text-[1.28rem] leading-tight">Contact &amp; follow</h2>
             <ul className="mt-2.5 space-y-0.5 text-base">
               <li>

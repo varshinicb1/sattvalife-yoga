@@ -246,7 +246,7 @@ export const CLASSES: ClassEntry[] = [
 export const UPCOMING = {
   eyebrow: 'Upcoming classes',
   title: 'Looking for another day?',
-  text: 'We teach on Tuesday evenings in Oadby, and a Wednesday evening class in Thurnby is on its way. Leave your email and we will tell you first when a new day, time or venue opens.',
+  text: 'Leave your email and we will tell you first when a new day, time or venue opens.',
   cta: 'Keep me posted',
   note: 'Class news only, a few times a year. Unsubscribe any time.',
   source: 'upcoming-classes',
@@ -260,7 +260,7 @@ export const UPCOMING = {
 export const ONLINE = {
   eyebrow: 'Online wellness',
   title: 'Practise with us from anywhere',
-  text: 'Live online yoga, breathwork and meditation with Amisha and Nish are on their way, so you can join from home, wherever you are in the world. Leave your email and you will be first to hear when the online timetable opens.',
+  text: 'Live online yoga, breathwork and meditation with Amisha and Nish are on their way. Leave your email and you will be first to hear when they open.',
   cta: 'Tell me first',
   note: 'Online class news only. Unsubscribe any time.',
   source: 'online-interest',
@@ -277,21 +277,23 @@ export const STORY = {
     cta: 'Discover Sattvalife',
   },
   title: 'What Sattva means',
-  text: [
-    'Sattva is a Sanskrit word. In yoga philosophy it names one of the three qualities found in everything around us: the one that is clear, balanced and at peace.',
-    'Sattvalife is a way of living closer to that quality. A steadier body, a quieter mind, and days lived with a little more purpose.',
-  ],
+  text: ['Clear, balanced and at peace.'],
+  /** One is shown at a time, so the titles stay to a single word. */
   parts: [
     {
-      title: 'Our story',
+      title: 'Meaning',
+      text: 'Sattva is a Sanskrit word for one of the three qualities found in everything around us. Sattvalife is a way of living closer to it: a steadier body, a quieter mind, and days lived with a little more purpose.',
+    },
+    {
+      title: 'Story',
       text: 'Amisha came to yoga as a teenager, asking what life was for, and created Sattvalife to share what it gave back. Nish found yoga in the hustle of city life, and teaches it here too.',
     },
     {
-      title: 'Our purpose',
+      title: 'Purpose',
       text: 'To help people discover their inner strength and live, act and breathe with awareness, whatever their age, shape or experience.',
     },
     {
-      title: 'Our philosophy',
+      title: 'Philosophy',
       text: 'You don’t have to fit yoga. We help yoga fit into your life. We learn about each person first, then shape the session around their needs, their abilities and their time.',
     },
   ],
@@ -301,7 +303,7 @@ export const STORY = {
 export const ROOMS = {
   sound: {
     title: 'Listen until it fades',
-    text: 'Ring a bowl and follow the sound all the way to silence. We bring singing bowls to sound baths, on their own or to close a session.',
+    text: 'Ring a bowl and follow the sound to silence.',
     cta: 'Ring the bowl',
   },
 }
@@ -346,7 +348,7 @@ export const SERVICES: Service[] = [
     photo: 'serviceIndividual',
     page: {
       title: 'Time that is entirely yours',
-      intro: 'Private one-to-one sessions with Amisha or Nish, planned around your body, your goals and your week.',
+      intro: 'One-to-one with Amisha or Nish, planned around you.',
       sections: [
         {
           title: 'Your first session',
@@ -365,7 +367,7 @@ export const SERVICES: Service[] = [
       notes: ['Complete beginners are welcome', 'Every pose is adapted to you', 'Quoted individually, with no obligation'],
       enquiry: {
         title: 'Tell us about you',
-        text: 'Share what you are hoping for and when you are usually free. We will suggest a first session and send you a price.',
+        text: 'We will suggest a first session and send you a price.',
         placeholder: 'What would you like to work on, any injuries or conditions, and the days that suit you.',
       },
     },
@@ -377,7 +379,7 @@ export const SERVICES: Service[] = [
     photo: 'serviceCouples',
     page: {
       title: 'Slow down, together',
-      intro: 'A private session for two. Move, breathe and rest side by side, with a teacher who looks after you both.',
+      intro: 'A private session for two, with a teacher who looks after you both.',
       sections: [
         {
           title: 'Move side by side',
@@ -396,7 +398,7 @@ export const SERVICES: Service[] = [
       notes: ['No experience needed, for either of you', 'At home or a venue of your choice', 'Quoted individually, with no obligation'],
       enquiry: {
         title: 'Plan your session',
-        text: 'Tell us a little about you both and the kind of time you would like. We will come back with ideas and a price.',
+        text: 'Tell us about you both, and we will come back with ideas and a price.',
         placeholder: 'Your experience with yoga, anything we should adapt for, and a few dates that suit you.',
       },
     },
@@ -408,7 +410,7 @@ export const SERVICES: Service[] = [
     photo: 'serviceGroup',
     page: {
       title: 'Better in good company',
-      intro: 'Join a weekly class, bring your own group together, or invite us to your community. Groups stay small, so everyone is looked after.',
+      intro: 'Join a small weekly class, or bring your own group together.',
       sections: [
         {
           title: 'Weekly classes',
@@ -427,7 +429,7 @@ export const SERVICES: Service[] = [
       notes: ['Mixed abilities are welcome in one group', 'We come to you', 'Private groups and workshops are quoted individually'],
       enquiry: {
         title: 'Bring your group together',
-        text: 'Tell us who is coming and where you would like to meet. We will suggest a session and send you a price.',
+        text: 'Tell us who is coming, and we will suggest a session and a price.',
         placeholder: 'Who the group is, roughly how many people, where, and when.',
       },
     },
@@ -439,7 +441,7 @@ export const SERVICES: Service[] = [
     photo: 'serviceWomen',
     page: {
       title: 'A space to come back to yourself',
-      intro: 'Sessions for women, one to one or in a small group, that make room for strength, rest and good conversation.',
+      intro: 'Sessions for women, with room for strength, rest and good conversation.',
       sections: [
         {
           title: 'Strength & posture',
@@ -463,7 +465,7 @@ export const SERVICES: Service[] = [
       ],
       enquiry: {
         title: 'Start a conversation',
-        text: 'Tell us what you need more of at the moment. We will come back with ideas and a price.',
+        text: 'Tell us what you need more of at the moment.',
         placeholder: 'What you are looking for, on your own or with others, and anything we should adapt for.',
       },
     },

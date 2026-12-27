@@ -14,8 +14,8 @@ import { SectionHeading } from '@/components/motion-primitives'
 /**
  * Brand first, booking last (client, 26 December 2026): what Sattva means, who is
  * behind it, what they offer, what people say, then this week's classes with the
- * page's one booking button. An olive room to look at stands between the cream
- * sections to read.
+ * page's one booking button. Each screen keeps to one thing, with few words; the
+ * rest waits behind a tap (owner, 27 December 2026: "Focus every screen like that").
  */
 export default function HomePage() {
   return (
@@ -35,10 +35,10 @@ export default function HomePage() {
 
       <section className="section-y" aria-label="From the journal">
         <div className="container-page">
-          <div className="flex flex-col justify-between gap-3 md:flex-row md:items-end">
-            <SectionHeading title="From the journal" intro="Simple practices you can use at home and at your desk." />
+          <div className="flex items-end justify-between gap-3">
+            <SectionHeading title="From the journal" />
             <Link to="/blog" className="group inline-flex shrink-0 items-center gap-2 font-semibold text-ink-700">
-              <span className="link-underline">Read the journal</span>
+              <span className="link-underline">Read all</span>
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </Link>
           </div>

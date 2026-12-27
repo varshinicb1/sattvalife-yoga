@@ -29,7 +29,7 @@ export default function CheckoutPage() {
       <PageHero
         compact
         title="Save your mat"
-        intro="Pick a drop-in or Monthly Flow, pay securely through Stripe, and we will see you in class."
+        intro="Pick a class or a plan, and pay securely by card."
       />
 
       <section className="section-y">
@@ -63,12 +63,12 @@ export default function CheckoutPage() {
           </Reveal>
 
           <Reveal className="mt-4">
-            <p className="glass-light rounded px-5 py-4 text-base text-ink-700">
-              First time with us? Please fill in the{' '}
+            <p className="text-base text-ink-700">
+              First time?{' '}
               <Link to="/registration" className="link-underline font-semibold">
-                short registration and health form
+                Fill in the health form
               </Link>{' '}
-              before class, so we know how to look after you.
+              before class.
             </p>
           </Reveal>
         </div>
@@ -76,7 +76,7 @@ export default function CheckoutPage() {
 
       <section className="section-y">
         <div className="container-page">
-          <SectionHeading align="center" title="Ways to pay" intro="Drop in whenever it suits you, or practise every week with Monthly Flow and cancel any time." />
+          <SectionHeading title="Ways to pay" intro="Drop in, or practise every week. Cancel any time." />
           <div className="section-body">
             <PlanCards />
           </div>

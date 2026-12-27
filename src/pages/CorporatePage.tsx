@@ -1,12 +1,14 @@
 import { useId } from 'react'
 import { Link } from 'react-router'
-import { Check } from 'lucide-react'
+import Folds from '@/components/Folds'
+import TickList from '@/components/TickList'
 import PageHero from '@/components/PageHero'
 import { Reveal } from '@/components/motion-primitives'
 import Paragraphs from '@/components/Paragraphs'
 import { ContactForm, EnquirySection } from '@/sections/Contact'
 import { OtherServices } from '@/sections/Services'
 import { CORPORATE, COURSES, REVIEWS } from '@/data/content'
+import { useWide } from '@/hooks/useWide'
 import { openBooking } from '@/lib/bookingStore'
 
 function TeamSizeField() {
@@ -35,6 +37,7 @@ export default function CorporatePage() {
   const plan = COURSES.find((c) => c.id === 'corporate')!
   const quotes = REVIEWS.filter((r) => r.author === 'Sally Cook' || r.author === 'Jiten Anand')
   const [photoA, photoB] = CORPORATE.images
+  const wide = useWide()
 
   return (
     <>
@@ -54,14 +57,9 @@ export default function CorporatePage() {
           />
         }
       >
-        <div className="flex flex-col gap-3 sm:flex-row">
-          <Link to="/services/corporate-wellness#enquire" className="btn-outline btn-lg">
-            Request a proposal
-          </Link>
-          <button type="button" onClick={() => openBooking({ courseId: 'corporate' })} className="btn-primary btn-lg">
-            Book at £{plan.price} a session
-          </button>
-        </div>
+        <Link to="/services/corporate-wellness#enquire" className="btn-outline btn-lg">
+          Request a proposal
+        </Link>
       </PageHero>
 
       <section className="section-y">
@@ -75,32 +73,43 @@ export default function CorporatePage() {
               height={photoA.h}
               alt={photoA.alt}
               loading="lazy"
-              className="mb-5 aspect-[16/9] w-full rounded object-cover object-[50%_60%]"
+              className="aspect-[4/3] w-full rounded object-cover object-[50%_60%] lg:aspect-[16/9]"
             />
-            <h2 className="text-4xl leading-[1.12] sm:text-5xl">Healthier, happier teams</h2>
-            <Paragraphs text={CORPORATE.body} className="mt-3 max-w-[62ch] sm:mt-4 text-base leading-relaxed sm:text-lg sm:leading-relaxed text-ink-700" />
+            <h2 className="mt-4 text-4xl leading-[1.12] sm:text-5xl">Healthier, happier teams</h2>
+            <p className="mt-1.5 text-lg text-ink-700">
+              <span className="font-semibold text-ink-900">£{plan.price}</span> {plan.unit}, at your workplace or online.
+            </p>
+            <button type="button" onClick={() => openBooking({ courseId: 'corporate' })} className="btn-primary btn-lg mt-4 w-full sm:w-auto">
+              Book at £{plan.price} a session
+            </button>
           </Reveal>
-          <Reveal delay={0.1}>
-            <h2 className="text-4xl leading-[1.12] sm:text-5xl">{CORPORATE.offersTitle}</h2>
-            <p className="mt-3 text-base leading-relaxed sm:text-lg sm:leading-relaxed text-ink-700 sm:mt-4">{CORPORATE.offersIntro}</p>
-            <ul className="mt-4 divide-y divide-forest-900/[0.08] border-y border-forest-900/[0.08]">
-              {CORPORATE.offers.map((o) => (
-                <li key={o} className="flex gap-3 py-2.5 text-base text-ink-900 sm:text-lg lg:py-3.5">
-                  <Check className="mt-2 h-4 w-4 shrink-0 text-forest-600" strokeWidth={2.2} />
-                  {o}
-                </li>
-              ))}
-            </ul>
-          </Reveal>
+          <div className="lg:self-center">
+            <Folds
+              columns="lg:grid-cols-1"
+              items={[
+                {
+                  title: CORPORATE.offersTitle,
+                  content: (
+                    <>
+                      <p className="text-base leading-relaxed text-ink-700">{CORPORATE.offersIntro}</p>
+                      <TickList items={CORPORATE.offers} className="mt-3" />
+                    </>
+                  ),
+                },
+                { title: 'How we work with teams', content: <Paragraphs text={CORPORATE.body} className="text-base leading-relaxed text-ink-700" /> },
+              ]}
+            />
+          </div>
         </div>
       </section>
 
       <section className="on-dark section-y olive">
         <div className="container-page grid gap-7 md:grid-cols-2 md:gap-12">
           {quotes.map((q, i) => (
-            <Reveal key={q.author} delay={i * 0.1}>
+            // One voice at a time on phones; the other is on the Reviews page too
+            <Reveal key={q.author} delay={i * 0.1} className={i > 0 ? 'max-md:hidden' : ''}>
               <figure>
-                <blockquote className="font-display text-xl leading-snug text-gold-pale sm:text-2xl">“{q.text}”</blockquote>
+                <blockquote className="font-display text-2xl leading-snug text-gold-pale">“{q.text}”</blockquote>
                 <figcaption className="mt-3 text-cream-100">
                   <span className="font-semibold text-cream-50">{q.author}</span>, {q.context?.toLowerCase()}
                 </figcaption>
@@ -113,17 +122,8 @@ export default function CorporatePage() {
       <EnquirySection
         id="enquire"
         title="Plan a session for your team"
-        text="Tell us about your team, your space and what you would like to achieve. We will reply with ideas, dates and a quote."
-        aside={
-          <ul className="space-y-1.5 text-base text-ink-700">
-            {plan.features.map((f) => (
-              <li key={f} className="flex gap-3">
-                <Check className="mt-1.5 h-4 w-4 shrink-0 text-forest-600" strokeWidth={2.2} />
-                {f}
-              </li>
-            ))}
-          </ul>
-        }
+        text="We will reply with ideas, dates and a quote."
+        aside={wide && <TickList items={plan.features} />}
         form={
           <ContactForm
             type="corporate"

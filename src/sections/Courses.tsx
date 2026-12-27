@@ -1,6 +1,8 @@
 import { Check } from 'lucide-react'
+import { Fold } from '@/components/Folds'
 import { Reveal } from '@/components/motion-primitives'
 import { COURSES, type Course } from '@/data/content'
+import { useWide } from '@/hooks/useWide'
 import { openBooking } from '@/lib/bookingStore'
 
 const CTA: Record<Course['id'], string> = {
@@ -11,11 +13,22 @@ const CTA: Record<Course['id'], string> = {
 
 /** The three plans. Monthly Flow is the featured (dark, raised) card. */
 export function PlanCards() {
+  const wide = useWide()
   // 3 columns only from lg: at tablet width they squeeze to ~230px and the copy cramps
   return (
     <div className="grid items-stretch gap-5 pt-3 lg:grid-cols-3">
       {COURSES.map((c, i) => {
         const featured = !!c.popular
+        const features = (
+          <ul className={`flex-1 space-y-2 lg:mt-4 lg:border-t lg:pt-4 ${featured ? 'border-cream-50/15' : 'border-forest-900/[0.08]'}`}>
+            {c.features.map((f) => (
+              <li key={f} className="flex gap-3 text-base">
+                <Check className={`mt-0.5 h-4 w-4 shrink-0 ${featured ? 'text-amber-300' : 'text-forest-600'}`} strokeWidth={2.2} />
+                <span className={featured ? 'text-cream-100' : 'text-ink-700'}>{f}</span>
+              </li>
+            ))}
+          </ul>
+        )
         return (
           <Reveal key={c.id} delay={i * 0.08} className={`h-full ${featured ? 'lg:-mt-2' : 'lg:mt-2'}`}>
             <article
@@ -34,14 +47,7 @@ export function PlanCards() {
                 <span className={featured ? 'text-cream-100' : 'text-ink-700'}>{c.unit}</span>
               </p>
               <p className={`mt-3 leading-relaxed ${featured ? 'text-cream-100' : 'text-ink-700'}`}>{c.blurb}</p>
-              <ul className={`mt-4 flex-1 space-y-2 border-t pt-4 ${featured ? 'border-cream-50/15' : 'border-forest-900/[0.08]'}`}>
-                {c.features.map((f) => (
-                  <li key={f} className="flex gap-3 text-base">
-                    <Check className={`mt-0.5 h-4 w-4 shrink-0 ${featured ? 'text-amber-300' : 'text-forest-600'}`} strokeWidth={2.2} />
-                    <span className={featured ? 'text-cream-100' : 'text-ink-700'}>{f}</span>
-                  </li>
-                ))}
-              </ul>
+              {wide && features}
               <button
                 type="button"
                 onClick={() => openBooking({ courseId: c.id })}
@@ -49,6 +55,11 @@ export function PlanCards() {
               >
                 {CTA[c.id]}
               </button>
+              {!wide && (
+                <Fold as="p" title="What’s included" className="-mb-3 mt-1 [&_p]:text-lg">
+                  {features}
+                </Fold>
+              )}
             </article>
           </Reveal>
         )

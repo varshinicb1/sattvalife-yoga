@@ -21,7 +21,7 @@ function Section({ title, children }: { title: string; children: React.ReactNode
   return (
     <fieldset className="border-t border-forest-900/[0.08] pt-5 first:border-t-0 first:pt-0">
       <legend className="float-left mb-3 w-full font-display text-2xl text-ink-900">{title}</legend>
-      <div className="clear-left grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{children}</div>
+      <div className="clear-left grid grid-cols-2 gap-4 max-sm:[&>*:not(.half)]:col-span-2 lg:grid-cols-4">{children}</div>
     </fieldset>
   )
 }
@@ -95,7 +95,7 @@ export default function RegistrationPage() {
       <PageHero
         compact
         title="Registration & health form"
-        intro="Please complete this once before your first class. It helps us understand your body and keep you safe. It takes about three minutes."
+        intro="Once, before your first class. It takes about three minutes."
       />
 
       <section className="section-y">
@@ -103,12 +103,16 @@ export default function RegistrationPage() {
           <Reveal>
             <form onSubmit={handleSubmit} className="space-y-6 panel card-pad">
               <Section title="About you">
-                <Field label="First name" id={f('first')}>
-                  <input id={f('first')} name="firstName" required autoComplete="given-name" className="field" />
-                </Field>
-                <Field label="Last name" id={f('last')}>
-                  <input id={f('last')} name="lastName" required autoComplete="family-name" className="field" />
-                </Field>
+                <div className="half">
+                  <Field label="First name" id={f('first')}>
+                    <input id={f('first')} name="firstName" required autoComplete="given-name" className="field" />
+                  </Field>
+                </div>
+                <div className="half">
+                  <Field label="Last name" id={f('last')}>
+                    <input id={f('last')} name="lastName" required autoComplete="family-name" className="field" />
+                  </Field>
+                </div>
                 <Field label="Date of birth" id={f('dob')} optional>
                   <input id={f('dob')} name="dob" type="date" autoComplete="bday" className="field" />
                 </Field>
@@ -120,12 +124,16 @@ export default function RegistrationPage() {
                     <input id={f('address')} name="address" autoComplete="street-address" className="field" />
                   </Field>
                 </div>
-                <Field label="Town or city" id={f('city')} optional>
-                  <input id={f('city')} name="city" autoComplete="address-level2" className="field" />
-                </Field>
-                <Field label="Postcode" id={f('postcode')} optional>
-                  <input id={f('postcode')} name="postCode" autoComplete="postal-code" className="field uppercase" />
-                </Field>
+                <div className="half">
+                  <Field label="Town or city" id={f('city')} optional>
+                    <input id={f('city')} name="city" autoComplete="address-level2" className="field" />
+                  </Field>
+                </div>
+                <div className="half">
+                  <Field label="Postcode" id={f('postcode')} optional>
+                    <input id={f('postcode')} name="postCode" autoComplete="postal-code" className="field uppercase" />
+                  </Field>
+                </div>
               </Section>
 
               <Section title="Contact">

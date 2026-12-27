@@ -1,5 +1,7 @@
 import { useId, useState, type ReactNode } from 'react'
-import { CheckCircle2, Mail } from 'lucide-react'
+import { Link } from 'react-router'
+import { ArrowRight, CheckCircle2, Mail } from 'lucide-react'
+import { Fold } from '@/components/Folds'
 import { Reveal } from '@/components/motion-primitives'
 import { BrandIcon } from '@/components/BrandIcon'
 import { useCmsContent, whatsappHref } from '@/hooks/useCmsContent'
@@ -13,6 +15,7 @@ export function ContactForm({
   submitLabel = 'Send message',
   sentText = 'Your message is with us. Amisha or Nish will reply as soon as they can, usually within a day or two.',
   brief = false,
+  plain = false,
   extraFields,
 }: {
   type?: 'contact' | 'corporate' | 'event' | 'feedback'
@@ -22,6 +25,8 @@ export function ContactForm({
   sentText?: string
   /** Only name and email, without last name and phone. */
   brief?: boolean
+  /** Without a card of its own, for use inside one. */
+  plain?: boolean
   extraFields?: React.ReactNode
 }) {
   const id = useId()
@@ -75,14 +80,15 @@ export function ContactForm({
   }
 
   return (
-    <form onSubmit={onSubmit} className="panel card-pad">
-      <div className={`grid gap-4 sm:grid-cols-2 ${brief ? '' : 'lg:grid-cols-4'}`}>
-        <div>
+    <form onSubmit={onSubmit} className={plain ? '' : 'panel card-pad'}>
+      <div className={`grid grid-cols-2 gap-x-3 gap-y-4 sm:gap-x-4 [&>*]:max-sm:col-span-2 ${brief || plain ? '' : 'lg:grid-cols-4'}`}>
+        {/* First and last name share a line on phones */}
+        <div className={brief ? '' : 'max-sm:!col-span-1'}>
           <label htmlFor={`${id}-first`} className="field-label">First name</label>
           <input id={`${id}-first`} name="firstName" required autoComplete="given-name" className="field" />
         </div>
         {!brief && (
-          <div>
+          <div className="max-sm:!col-span-1">
             <label htmlFor={`${id}-last`} className="field-label">Last name</label>
             <input id={`${id}-last`} name="lastName" autoComplete="family-name" className="field" />
           </div>
@@ -156,27 +162,45 @@ export function EnquirySection({
   )
 }
 
-/** Home & timetable: a warm close with every way to reach us. */
+/** Home: a warm close. WhatsApp first; email and the form are a tap away. */
 export function ContactSection() {
   const { settings } = useCmsContent()
   return (
-    <EnquirySection
-      id="get-in-touch"
-            title="We would love to hear from you"
-      text="Not sure which class suits you, or have an injury to mention? Ask us anything. We reply personally."
-      aside={
-        <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-1 lg:justify-self-end">
-          <a href={whatsappHref(settings.whatsappNumber)} target="_blank" rel="noreferrer" className="btn-outline justify-start">
-            <BrandIcon name="whatsapp" className="h-5 w-5" colored />
-            WhatsApp {settings.whatsappNumber}
-          </a>
-          <a href={`mailto:${settings.contactEmail}`} className="btn-outline justify-start">
-            <Mail className="h-5 w-5" strokeWidth={1.6} />
-            {settings.contactEmail}
-          </a>
+    <section id="get-in-touch" className="section-y scroll-mt-16">
+      <div className="container-page grid gap-x-12 gap-y-4 lg:grid-cols-2 lg:items-start">
+        <Reveal>
+          <h2 className="text-4xl leading-[1.1] sm:text-5xl lg:text-6xl">We would love to hear from you</h2>
+          <p className="lead mt-2">Ask us anything. We reply personally.</p>
+        </Reveal>
+        <div className="panel rule-metal-rows divide-y px-4 sm:px-5">
+          <ContactRow href={whatsappHref(settings.whatsappNumber)} icon={<BrandIcon name="whatsapp" className="h-6 w-6" colored />} title="WhatsApp" note={settings.whatsappNumber} external />
+          <ContactRow href={`mailto:${settings.contactEmail}`} icon={<Mail className="h-6 w-6 text-amber-600" strokeWidth={1.6} />} title="Email" note={settings.contactEmail} />
+          <Fold title="Write to us here" as="h3">
+            <ContactForm plain />
+          </Fold>
         </div>
-      }
-      form={<ContactForm />}
-    />
+      </div>
+    </section>
+  )
+}
+
+/** One way to reach us: an icon, a name and the number or address, the whole line a link. */
+export function ContactRow({ href, to, icon, title, note, external = false }: { href?: string; to?: string; icon: ReactNode; title: string; note: string; external?: boolean }) {
+  const shell = 'group flex items-center gap-4 py-3.5'
+  const inner = (
+    <>
+      {icon}
+      <span className="min-w-0 flex-1">
+        <span className="block font-display text-xl leading-snug text-ink-900 sm:text-2xl">{title}</span>
+        <span className="block break-words text-base text-ink-700">{note}</span>
+      </span>
+      <ArrowRight className="h-5 w-5 shrink-0 text-amber-600 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+    </>
+  )
+  if (to) return <Link to={to} className={shell}>{inner}</Link>
+  return (
+    <a href={href} {...(external ? { target: '_blank', rel: 'noreferrer' } : {})} className={shell}>
+      {inner}
+    </a>
   )
 }

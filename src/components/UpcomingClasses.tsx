@@ -12,10 +12,13 @@ import { HONEYPOT, submitForm } from '@/lib/api'
 export default function UpcomingClasses({
   className = '',
   copy = UPCOMING,
+  plain = false,
 }: {
   className?: string
   /** Swap the wording and sign-up source, e.g. for online-class interest. */
   copy?: typeof UPCOMING
+  /** Inside a fold, which already has the card and the title. */
+  plain?: boolean
 }) {
   const id = useId()
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle')
@@ -40,15 +43,19 @@ export default function UpcomingClasses({
   }
 
   return (
-    <div className={`panel card-pad ${className}`}>
+    <div className={plain ? className : `panel card-pad ${className}`}>
       <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:gap-10">
         <div className="lg:flex-1">
-          <p className="eyebrow flex items-center gap-2">
-            <BellRing className="h-4 w-4" strokeWidth={1.9} aria-hidden="true" />
-            {copy.eyebrow}
-          </p>
-          <h2 className="mt-2 text-3xl leading-tight sm:text-4xl">{copy.title}</h2>
-          <p className="mt-2 max-w-[52ch] text-base leading-relaxed text-ink-700">{copy.text}</p>
+          {!plain && (
+            <>
+              <p className="eyebrow flex items-center gap-2">
+                <BellRing className="h-4 w-4" strokeWidth={1.9} aria-hidden="true" />
+                {copy.eyebrow}
+              </p>
+              <h2 className="mb-2 mt-2 text-3xl leading-tight sm:text-4xl">{copy.title}</h2>
+            </>
+          )}
+          <p className="max-w-[52ch] text-base leading-relaxed text-ink-700">{copy.text}</p>
         </div>
 
         <div className="lg:w-[28rem] xl:w-[34rem] lg:shrink-0">

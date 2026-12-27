@@ -5,6 +5,7 @@ import PageHero from '@/components/PageHero'
 import { Reveal, SectionHeading } from '@/components/motion-primitives'
 import { PlanCards, PaymentNote } from '@/sections/Courses'
 import { CLASSES, FAQS, ONLINE, TIMETABLE, UPCOMING, type ClassEntry } from '@/data/content'
+import { pounds } from '@/lib/booking'
 import { Fold } from '@/components/Folds'
 import { useWide } from '@/hooks/useWide'
 import Photo from '@/components/Photo'
@@ -30,7 +31,7 @@ function ClassRow({ entry, index }: { entry: ClassEntry; index: number }) {
 
   const details = (
     <>
-      <p className="max-w-[56ch] text-base leading-relaxed text-ink-700">{entry.blurb}</p>
+      <p className="max-w-[56ch] text-base leading-relaxed text-ink-700">{entry.blurb}{!running && ' We are confirming the start date, venue and price now. Ask us and we will tell you as soon as it opens.'}</p>
       <dl className="mt-4 grid grid-cols-[6rem_1fr] gap-x-4 gap-y-2.5 text-base sm:grid-cols-[6.5rem_1fr] sm:gap-x-6 [&>dd]:text-ink-900 [&>dt]:text-ink-700">
         <dt>Next dates</dt>
         <dd className="font-semibold">
@@ -38,12 +39,16 @@ function ClassRow({ entry, index }: { entry: ClassEntry; index: number }) {
             ? sessions.map((d) => formatSessionDate(d, { day: 'numeric', month: 'short' })).join(', ')
             : running ? 'New dates are coming soon' : 'Start date to be confirmed'}
         </dd>
-        <dt>Level</dt>
-        <dd className="font-semibold">{entry.audience}</dd>
+        {(entry.audience || !running) && (
+          <>
+            <dt>Level</dt>
+            <dd className="font-semibold">{entry.audience || 'To be confirmed'}</dd>
+          </>
+        )}
         <dt>Duration</dt>
         <dd className="font-semibold">{formatDuration(venue)}</dd>
         <dt>Availability</dt>
-        <dd>{entry.availability}</dd>
+        <dd>{running ? entry.availability : 'Booking opens once the start date is set.'}</dd>
       </dl>
       {sessions.length > 0 && (
         <button type="button" onClick={() => downloadIcs(venue, sessions[0])} className="btn-outline mt-4">
@@ -69,7 +74,7 @@ function ClassRow({ entry, index }: { entry: ClassEntry; index: number }) {
           <CancelledDates dates={cancelled} />
           {entry.price !== null && (
             <p className="mt-3 flex items-baseline gap-2.5">
-              <span className="font-display text-4xl leading-none text-ink-900">£{entry.price}</span>
+              <span className="font-display text-4xl leading-none text-ink-900">{pounds(entry.price)}</span>
               <span className="text-base text-ink-700">{entry.priceNote}</span>
             </p>
           )}

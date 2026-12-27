@@ -1,6 +1,9 @@
 import { CHECKOUT_REFERENCE_PARAM, PUBLIC_HOSTS } from '@/config'
 import type { Course } from '@/data/content'
 
+/** 10 is shown as £10, 12.5 as £12.50. */
+export const pounds = (price: number) => `£${Number.isInteger(price) ? price : price.toFixed(2)}`
+
 const isStripeLink = (url: string) => /^https:\/\/(buy|checkout)\.stripe\.com\//.test(url)
 
 export const isTestModeLink = (url: string) => /^https:\/\/(buy|checkout)\.stripe\.com\/([^?#]*\/)?(test_|cs_test_)/.test(url)

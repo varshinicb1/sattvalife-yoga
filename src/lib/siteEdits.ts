@@ -64,9 +64,9 @@ export function applyEdits(edits: SiteEdits) {
   if (isEdited('COURSES')) {
     const original = BUILT_IN.COURSES as Course[]
     COURSES.forEach((c, i) => { c.price ??= original[i].price })
-    // A class is paid for with the drop-in link, so it always shows the drop-in price.
+    // A class without its own price is paid for with the drop-in link, so it shows the drop-in price.
     const dropIn = COURSES.find((c) => c.id === 'dropIn')?.price
-    if (dropIn) for (const c of CLASSES) if (c.price !== null) c.price = dropIn
+    if (dropIn) for (const c of CLASSES) if (c.price !== null && !c.ownPrice) c.price = dropIn
   }
 
   for (const id of slots as PhotoKey[]) {

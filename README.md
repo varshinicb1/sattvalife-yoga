@@ -62,7 +62,7 @@ src/
 public/              static files, images, sitemap.xml, rss.xml, sw.js (service worker)
 e2e/                 Playwright smoke tests (booking + Stripe flow)
 docs/STRIPE.md       how payments work, what is verified, go-live steps
-docs/MAIL-DNS.md     drafted mail record change and its undo (not applied)
+docs/MAIL-DNS.md     mail record change of 2026-12-26 and its undo
 firebase.json        hosting config, 301 redirects from old WordPress URLs, headers
 ```
 

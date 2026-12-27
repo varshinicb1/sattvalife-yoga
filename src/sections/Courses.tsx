@@ -2,6 +2,7 @@ import { Check } from 'lucide-react'
 import { Fold } from '@/components/Folds'
 import { Reveal } from '@/components/motion-primitives'
 import { COURSES, type Course } from '@/data/content'
+import { pounds } from '@/lib/booking'
 import { useWide } from '@/hooks/useWide'
 import { openBooking } from '@/lib/bookingStore'
 
@@ -43,7 +44,7 @@ export function PlanCards() {
               )}
               <h3 className="text-2xl">{c.name}</h3>
               <p className="mt-3 flex items-baseline gap-2">
-                <span className={`font-display text-6xl leading-none ${featured ? 'text-metal' : 'text-ink-900'}`}>£{c.price}</span>
+                <span className={`font-display text-6xl leading-none ${featured ? 'text-metal' : 'text-ink-900'}`}>{pounds(c.price)}</span>
                 <span className={featured ? 'text-cream-100' : 'text-ink-700'}>{c.unit}</span>
               </p>
               <p className={`mt-3 leading-relaxed ${featured ? 'text-cream-100' : 'text-ink-700'}`}>{c.blurb}</p>

@@ -2,11 +2,11 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { m, useReducedMotion } from 'framer-motion'
 import { Link } from 'react-router'
 import { ArrowRight, Check, Lock, X } from 'lucide-react'
-import { COURSES, TIMETABLE, type Venue } from '@/data/content'
+import { CLASSES, COURSES, TIMETABLE, type Venue } from '@/data/content'
 import { holdPlace, useClassDates } from '@/lib/classDates'
 import { useCmsContent, whatsappHref } from '@/hooks/useCmsContent'
 import { closeBooking, type BookingRequest } from '@/lib/bookingStore'
-import { paymentLinkFor } from '@/lib/booking'
+import { paymentLinkFor, pounds } from '@/lib/booking'
 import { formatRange, formatSessionDate, formatTime, nextSessions, relativeDay, sessionId, venueNote } from '@/lib/schedule'
 import { useScrollLock } from '@/lib/useScrollLock'
 
@@ -43,7 +43,11 @@ export default function BookingSheet({ request }: { request: BookingRequest }) {
   const reference = needsSession ? (course.id === 'monthly' ? `monthly-from-${selected}` : `dropin-${selected}`) : 'corporate-session'
   const session = needsSession ? sessions.find((s) => s.id === selected) : undefined
   const sessionLabel = session ? `${formatSessionDate(session.date)}, ${formatRange(session.venue)}` : null
-  const link = needsSession && !session ? null : paymentLinkFor(stripe.paymentLinks, course.id, { reference })
+  // A class can have its own price, which needs its own payment link. Monthly Flow covers every class.
+  const own = course.id === 'dropIn' && session ? CLASSES.find((c) => c.venueId === session.venue.id && c.ownPrice) : undefined
+  const price = own?.price ?? course.price
+  const links = own ? { ...stripe.paymentLinks, dropIn: own.paymentLink } : stripe.paymentLinks
+  const link = needsSession && !session ? null : paymentLinkFor(links, course.id, { reference })
 
   useScrollLock(true)
 
@@ -87,7 +91,7 @@ export default function BookingSheet({ request }: { request: BookingRequest }) {
       // Only a drop-in for a class with a limit needs a place kept while paying
       const limited = course.id === 'dropIn' && session && typeof dates.get(session.id)?.placesLeft === 'number'
       const hold = limited ? await holdPlace(session.id) : null
-      window.location.assign((hold && paymentLinkFor(stripe.paymentLinks, course.id, { reference: `${reference}-h${hold}` })) || link)
+      window.location.assign((hold && paymentLinkFor(links, course.id, { reference: `${reference}-h${hold}` })) || link)
     } catch (err) {
       setError((err as Error).message)
       setRedirecting(false)
@@ -123,7 +127,7 @@ export default function BookingSheet({ request }: { request: BookingRequest }) {
               {course.name}
             </h2>
             <p className="mt-1 text-ink-700">
-              <span className="font-semibold text-ink-900">£{course.price}</span> {course.unit}
+              <span className="font-semibold text-ink-900">{pounds(price)}</span> {course.unit}
             </p>
           </div>
           <button ref={closeRef} type="button" onClick={closeBooking} aria-label="Close booking" className="-mr-2 -mt-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-ink-700 hover:bg-forest-900/5">
@@ -230,7 +234,7 @@ export default function BookingSheet({ request }: { request: BookingRequest }) {
               <button type="button" onClick={pay} disabled={redirecting} className="btn-primary btn-lg w-full">
                 {redirecting ? 'Opening secure checkout…' : (
                   <>
-                    Continue to payment, £{course.price}
+                    Continue to payment, {pounds(price)}
                     <ArrowRight className="h-4 w-4" />
                   </>
                 )}

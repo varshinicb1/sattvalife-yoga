@@ -10,8 +10,8 @@ export default function BlogPage() {
         eyebrow="Journal"
         title="Yoga tips & wellbeing insights"
         intro="Simple practices for home and your desk."
-        photo="roomCandles"
-        crop="object-[40%_60%]"
+        photo="journalTop"
+        crop="object-[50%_60%]"
       >
         <a href="#newsletter" className="btn-outline">
           Get new articles by email

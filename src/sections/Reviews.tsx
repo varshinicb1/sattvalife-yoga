@@ -78,32 +78,14 @@ export function ReviewsShowcase() {
   return (
     <section className="section-y" aria-label="Google reviews">
       <div className="container-page">
-        <Reveal className="flex flex-col gap-2 sm:gap-4 lg:flex-row lg:items-end lg:justify-between">
-          <div>
-            <h2 className="text-4xl leading-[1.12] sm:text-5xl lg:text-6xl">Loved in Leicester</h2>
-            <a href={RATING.googleUrl} target="_blank" rel="noreferrer" className="group mt-3 flex w-fit flex-wrap items-center gap-x-2.5 gap-y-1 text-base text-ink-700">
-              <GoogleG className="h-5 w-5" />
-              <span className="font-semibold text-ink-900">{RATING.value.toFixed(1)}</span>
-              <Stars className="h-4 w-4" label={`Rated ${RATING.value} out of 5`} />
-              <span className="link-underline group-hover:text-amber-700">{RATING.total} Google reviews</span>
-            </a>
-          </div>
-          <div className="flex items-center gap-3 max-sm:flex-row-reverse max-sm:justify-between">
-            <button type="button" onClick={() => go(-1)} aria-label="Previous review" className={`${round} max-sm:hidden`}>
-              <ArrowLeft className="h-5 w-5" />
-            </button>
-            <button type="button" onClick={() => go(1)} aria-label="Next review" className={`${round} max-sm:hidden`}>
-              <ArrowRight className="h-5 w-5" />
-            </button>
-            {!reduce && (
-              <button type="button" onClick={() => setPaused((p) => !p)} aria-label={paused ? 'Play the reviews' : 'Pause the reviews'} className={round}>
-                {paused ? <Play className="h-5 w-5" /> : <Pause className="h-5 w-5" />}
-              </button>
-            )}
-            <Link to="/reviews" className="link-underline font-semibold text-ink-700 max-sm:mr-auto sm:ml-2">
-              Read them all
-            </Link>
-          </div>
+        <Reveal>
+          <h2 className="text-4xl leading-[1.12] sm:text-5xl lg:text-6xl">Loved in Leicester</h2>
+          <a href={RATING.googleUrl} target="_blank" rel="noreferrer" className="group mt-2 flex w-fit flex-wrap items-center gap-x-2.5 gap-y-1 text-base text-ink-700">
+            <GoogleG className="h-5 w-5" />
+            <span className="font-semibold text-ink-900">{RATING.value.toFixed(1)}</span>
+            <Stars className="h-4 w-4" label={`Rated ${RATING.value} out of 5`} />
+            <span className="link-underline group-hover:text-amber-700">{RATING.total} Google reviews</span>
+          </a>
         </Reveal>
 
         <ul
@@ -117,11 +99,29 @@ export function ReviewsShowcase() {
           className="section-body -mx-4 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto px-4 pb-4 scrollbar-none xs:-mx-5 xs:scroll-px-5 xs:px-5 sm:mx-0 sm:scroll-px-0 sm:px-0"
         >
           {shown.map((r) => (
-            <li key={r.author} className="w-[84vw] max-w-[26rem] shrink-0 snap-start sm:w-[26rem]">
+            <li key={r.author} className="w-full shrink-0 snap-start sm:w-[30rem]">
               <ReviewCard review={r} short />
             </li>
           ))}
         </ul>
+        <div className="flex items-center justify-between gap-3">
+          <Link to="/reviews" className="link-underline font-semibold text-ink-700">
+            Read them all
+          </Link>
+          <div className="flex gap-3">
+            <button type="button" onClick={() => go(-1)} aria-label="Previous review" className={`${round} max-sm:hidden`}>
+              <ArrowLeft className="h-5 w-5" />
+            </button>
+            <button type="button" onClick={() => go(1)} aria-label="Next review" className={`${round} max-sm:hidden`}>
+              <ArrowRight className="h-5 w-5" />
+            </button>
+            {!reduce && (
+              <button type="button" onClick={() => setPaused((p) => !p)} aria-label={paused ? 'Play the reviews' : 'Pause the reviews'} className={round}>
+                {paused ? <Play className="h-5 w-5" /> : <Pause className="h-5 w-5" />}
+              </button>
+            )}
+          </div>
+        </div>
       </div>
     </section>
   )
@@ -132,7 +132,7 @@ function ReviewCard({ review, short = false }: { review: Review; short?: boolean
   return (
     <figure className="flex h-full flex-col panel card-pad">
       <Stars className="h-4 w-4" label={`${review.rating} out of 5 stars`} n={review.rating} />
-      <blockquote className="mt-3 flex-1 text-base leading-relaxed sm:text-lg sm:leading-relaxed text-ink-900">
+      <blockquote className={`mt-3 flex-1 text-ink-900 ${short ? 'text-xl font-semibold leading-snug sm:text-2xl sm:leading-snug' : 'text-base leading-relaxed sm:text-lg sm:leading-relaxed'}`}>
         <p className={short ? 'line-clamp-6' : ''}>“{review.text}”</p>
       </blockquote>
       <figcaption className="mt-4 flex items-center justify-between gap-3 rule-metal border-t pt-3">

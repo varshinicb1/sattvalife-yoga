@@ -1,153 +1,27 @@
-import { Link } from 'react-router'
-import { ArrowRight, Mail, MapPin } from 'lucide-react'
+import { ClipboardList, Mail } from 'lucide-react'
 import PageHero from '@/components/PageHero'
-import { Reveal, SectionHeading } from '@/components/motion-primitives'
-import { ContactForm, EnquirySection } from '@/sections/Contact'
+import { SectionHeading } from '@/components/motion-primitives'
+import { ContactForm, ContactRow, EnquirySection } from '@/sections/Contact'
 import AreaMap from '@/components/AreaMap'
 import { BrandIcon } from '@/components/BrandIcon'
 import { TIMETABLE } from '@/data/content'
 import { useCmsContent, whatsappHref } from '@/hooks/useCmsContent'
 import { formatRange, venueNote } from '@/lib/schedule'
 
-/**
- * Two routes, then the direct channels, then the form. The two cards are built
- * from the same skeleton — heading, one short line, one button — so the row
- * stays level and neither side needs filler to match the other's height.
- */
-function RouteCard({
-  title,
-  text,
-  action,
-  delay = 0,
-}: {
-  title: string
-  text: string
-  action: { label: string; to?: string; href?: string }
-  delay?: number
-}) {
-  const inner = (
-    <>
-      <h2 className="text-3xl leading-tight sm:text-4xl">{title}</h2>
-      <p className="mt-1.5 flex-1 text-base leading-relaxed text-ink-700">{text}</p>
-      <span className="btn-outline mt-4 self-start">
-        {action.label}
-        <ArrowRight className="h-4 w-4" />
-      </span>
-    </>
-  )
-  const shell = 'flex h-full flex-col panel card-pad transition-colors hover:border-amber-400/50'
-
-  return (
-    <Reveal delay={delay} className="h-full">
-      {action.to ? (
-        <Link to={action.to} className={shell}>
-          {inner}
-        </Link>
-      ) : (
-        <a href={action.href} className={shell}>
-          {inner}
-        </a>
-      )}
-    </Reveal>
-  )
-}
-
+/** The ways to reach us as one list, then the form, then where we teach. */
 export default function ContactPage() {
   const { settings } = useCmsContent()
-  const venues = TIMETABLE.venues
 
   return (
     <>
-      <PageHero
-        compact
-        title="How can we help?"
-        intro="Ask us anything, or register as a new student before your first class."
-      />
+      <PageHero compact title="How can we help?" intro="Ask us anything. Amisha or Nish will reply personally." />
 
-      <section className="section-y">
-        <div className="container-page grid gap-4 lg:grid-cols-2">
-          <RouteCard
-            title="General enquiry"
-            text="Classes, celebrations, yoga at your workplace or working together. We reply personally, usually within a day or two."
-            action={{ label: 'Send us a message', href: '#enquiry' }}
-          />
-          <RouteCard
-            title="Register for classes"
-            text="New to Sattvalife? A short health and consent form so we can adapt every pose to you. Takes about three minutes."
-            action={{ label: 'Register now', to: '/registration' }}
-            delay={0.08}
-          />
-        </div>
-      </section>
-
-      {/* Direct channels, as a slim band rather than a tall section of mostly air */}
-      <section aria-label="Ways to reach us" className="band-y">
-        <ul className="container-page grid gap-5 md:grid-cols-2">
-          {[
-            {
-              key: 'whatsapp',
-              heading: 'Message us',
-              body: (
-                <a
-                  href={whatsappHref(settings.whatsappNumber)}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="mt-1 flex items-center gap-2.5 text-base font-semibold text-ink-900 hover:text-amber-700"
-                >
-                  <BrandIcon name="whatsapp" className="h-5 w-5" colored />
-                  {settings.whatsappNumber}
-                </a>
-              ),
-              note: 'Usually the quickest way to reach Amisha.',
-            },
-            {
-              key: 'email',
-              heading: 'Email us',
-              body: (
-                <a
-                  href={`mailto:${settings.contactEmail}`}
-                  className="mt-1 flex items-center gap-2.5 break-all text-base font-semibold text-ink-900 hover:text-amber-700"
-                >
-                  <Mail className="h-5 w-5 shrink-0 text-amber-600" strokeWidth={1.8} />
-                  {settings.contactEmail}
-                </a>
-              ),
-              note: 'For enquiries, quotes and anything in writing.',
-            },
-          ].map((c, i) => (
-            <li
-              key={c.key}
-              className={i > 0 ? 'md:border-l md:border-forest-900/[0.07] md:pl-8' : ''}
-            >
-              <h2 className="text-xl">{c.heading}</h2>
-              {c.body}
-              <p className="mt-1 text-sm text-ink-700">{c.note}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section className="section-y">
-        <div className="container-page grid gap-5">
-          <SectionHeading title="Where we teach" intro={`Classes in ${new Intl.ListFormat('en-GB').format(TIMETABLE.venues.map((v) => v.area))}, on the edge of Leicester. We send you the full address once your place is booked.`} />
-          <div className="grid gap-4 lg:grid-cols-[1fr_1.4fr]">
-            <AreaMap />
-            <div className="grid gap-4 sm:grid-cols-2 lg:order-first lg:grid-cols-1">
-            {venues.map((v, i) => (
-              <Reveal key={v.id} delay={i * 0.08}>
-                <article className="h-full panel card-pad">
-                  <h3 className="text-2xl">{v.area}</h3>
-                  <p className="mt-1 text-base font-semibold text-ink-900">
-                    {v.day}s, {formatRange(v)}
-                  </p>
-                  <p className="mt-1 flex items-start gap-2 text-base text-ink-700">
-                    <MapPin className="mt-1 h-4 w-4 shrink-0 text-amber-600" strokeWidth={1.8} />
-                    {venueNote(v)}
-                  </p>
-                </article>
-              </Reveal>
-            ))}
-            </div>
+      <section className="section-y" aria-label="Ways to reach us">
+        <div className="container-page">
+          <div className="panel rule-metal-rows divide-y px-4 sm:px-5 lg:grid lg:grid-cols-3 lg:divide-x lg:divide-y-0 lg:px-0 lg:[&>*]:px-6">
+            <ContactRow href={whatsappHref(settings.whatsappNumber)} icon={<BrandIcon name="whatsapp" className="h-6 w-6" colored />} title="WhatsApp" note={settings.whatsappNumber} external />
+            <ContactRow href={`mailto:${settings.contactEmail}`} icon={<Mail className="h-6 w-6 text-amber-600" strokeWidth={1.6} />} title="Email" note={settings.contactEmail} />
+            <ContactRow to="/registration" icon={<ClipboardList className="h-6 w-6 text-amber-600" strokeWidth={1.6} />} title="Register for classes" note="A health form, about three minutes" />
           </div>
         </div>
       </section>
@@ -155,9 +29,29 @@ export default function ContactPage() {
       <EnquirySection
         id="enquiry"
         title="Send us a message"
-        text="Tell us what you are looking for. If you have an injury or condition, mention it here and we will let you know how we would adapt the class."
+        text="Mention any injury or condition, and we will tell you how we would adapt the class."
         form={<ContactForm />}
       />
+
+      <section className="section-y">
+        <div className="container-page">
+          <SectionHeading title="Where we teach" intro="We send you the full address once your place is booked." />
+          <div className="section-body grid gap-4 lg:grid-cols-[1fr_1.4fr]">
+            <ul className="panel rule-metal-rows divide-y px-4 sm:px-5 lg:self-center">
+              {TIMETABLE.venues.map((v) => (
+                <li key={v.id} className="py-3.5">
+                  <h3 className="text-2xl">{v.area}</h3>
+                  <p className="mt-0.5 text-base font-semibold text-ink-900">
+                    {v.day}s, {formatRange(v)}
+                  </p>
+                  <p className="text-base text-ink-700">{venueNote(v)}</p>
+                </li>
+              ))}
+            </ul>
+            <AreaMap />
+          </div>
+        </div>
+      </section>
     </>
   )
 }

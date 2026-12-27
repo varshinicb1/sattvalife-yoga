@@ -5,57 +5,59 @@ import { Reveal, SectionHeading } from '@/components/motion-primitives'
 import { Footage, FootageToggle } from '@/components/Footage'
 import Photo from '@/components/Photo'
 import { SERVICES, servicePath, type Service } from '@/data/content'
+import { useWide } from '@/hooks/useWide'
+
+const HEADING = { title: 'Our services', intro: 'On your own, together, at work or for a special day.' }
 
 /**
- * Home: the six services set like a menu, name beside a line about it. On wide
- * screens one picture stands beside the list and changes with the service you
- * point at or tab to; phones get a small picture in each row.
+ * Home: the six services. Phones get six pictures to choose from; on wide screens
+ * they are set like a menu, and one picture changes with the service you point at.
  */
 export function ServiceMenu() {
   const [active, setActive] = useState(0)
+  const wide = useWide()
+  if (!wide) {
+    return (
+      <div className="container-page">
+        <SectionHeading {...HEADING} />
+        <div className="section-body">
+          <ServiceCards />
+        </div>
+      </div>
+    )
+  }
   return (
-    <div className="container-page grid lg:grid-cols-[1.35fr_1fr] lg:gap-5">
+    <div className="container-page grid grid-cols-[1.2fr_1fr] gap-5">
       <div>
-        <SectionHeading title="Our services" intro="On your own, as a couple, with friends, at work or for a day worth remembering." />
-        <ul className="section-body panel rule-metal-rows divide-y px-4 sm:px-5">
+        <SectionHeading {...HEADING} />
+        <ul className="section-body panel rule-metal-rows divide-y px-5">
           {SERVICES.map((s, i) => (
             <li key={s.slug}>
-              <Link
-                to={servicePath(s.slug)}
-                onPointerEnter={() => setActive(i)}
-                onFocus={() => setActive(i)}
-                className="group grid grid-cols-[5rem_1fr] items-center gap-4 py-3.5 sm:grid-cols-[7rem_1fr] lg:grid-cols-[1fr_1.05fr_1.5rem] lg:gap-6 lg:py-3.5"
-              >
-                <Photo slot={s.photo} className="!aspect-square w-full rounded-xl lg:hidden" imgClassName="object-[50%_30%]" />
-                <div className="lg:contents">
-                  <h3 className="text-xl leading-tight transition-colors group-hover:text-cream-50 sm:text-2xl">{s.name}</h3>
-                  <p className="mt-1 text-base leading-snug text-cream-100 lg:mt-0">{s.summary}</p>
-                </div>
-                <ArrowRight className="hidden h-5 w-5 text-gold-pale transition-transform group-hover:translate-x-1 lg:block" aria-hidden="true" />
+              <Link to={servicePath(s.slug)} onPointerEnter={() => setActive(i)} onFocus={() => setActive(i)} className="group flex items-center justify-between gap-6 py-4">
+                <h3 className="text-2xl leading-tight transition-colors group-hover:text-cream-50">{s.name}</h3>
+                <ArrowRight className="h-5 w-5 shrink-0 text-gold-pale transition-transform group-hover:translate-x-1" aria-hidden="true" />
               </Link>
             </li>
           ))}
         </ul>
       </div>
-      <div aria-hidden="true" className="relative hidden min-h-[26rem] overflow-hidden rounded lg:block">
+      <div className="relative min-h-[26rem] overflow-hidden rounded">
         {SERVICES.map((s, i) => (
-          <Photo
-            key={s.slug}
-            slot={s.photo}
-            className={`absolute inset-0 h-full w-full transition-opacity duration-700 ${i === active ? 'opacity-100' : 'opacity-0'}`}
-            imgClassName="object-[50%_30%]"
-          />
+          <div key={s.slug} aria-hidden={i !== active} className={`absolute inset-0 transition-opacity duration-700 ${i === active ? 'opacity-100' : 'opacity-0'}`}>
+            <Photo slot={s.photo} className="h-full w-full" imgClassName="object-[50%_30%]" />
+            <p className="picture-card-words text-xl font-semibold leading-snug text-cream-50">{s.summary}</p>
+          </div>
         ))}
       </div>
     </div>
   )
 }
 
-/** The six services as picture cards: a list on phones, a grid from sm. */
+/** The six services as pictures with their names: two in a row on phones, three from lg. */
 export function ServiceCards({ as = 'h3' }: { as?: 'h2' | 'h3' }) {
   return (
     <Reveal>
-      <ul className="max-sm:panel max-sm:divide-y max-sm:px-4 max-sm:rule-metal-rows sm:grid sm:grid-cols-2 sm:gap-4 lg:grid-cols-3 lg:gap-5">
+      <ul className="grid grid-cols-2 gap-2.5 sm:gap-4 lg:grid-cols-3 lg:gap-5">
         {SERVICES.map((s) => (
           <ServiceCard key={s.slug} service={s} as={as} />
         ))}
@@ -66,27 +68,19 @@ export function ServiceCards({ as = 'h3' }: { as?: 'h2' | 'h3' }) {
 
 function ServiceCard({ service: s, as: Tag }: { service: Service; as: 'h2' | 'h3' }) {
   const [paused, setPaused] = useState(false)
+  const wide = useWide()
   return (
     <li className="relative">
-      <Link
-        to={servicePath(s.slug)}
-        className="group flex h-full transition-colors duration-300 max-sm:items-center max-sm:gap-4 max-sm:py-3.5 sm:panel sm:flex-col sm:overflow-hidden sm:hover:border-amber-500"
-      >
-        <div className="relative overflow-hidden max-sm:w-20 max-sm:shrink-0 max-sm:rounded-xl">
-          <Photo slot={s.photo} className="!aspect-square sm:!aspect-[4/3] w-full transition-transform duration-700 group-hover:scale-[1.04]" imgClassName="object-[50%_30%]" />
-          <Footage slot={s.photo} paused={paused} />
-        </div>
-        <div className="flex flex-1 flex-col sm:card-pad">
-          <Tag className="text-xl leading-tight sm:text-3xl">{s.name}</Tag>
-          <p className="mt-1 text-base leading-snug text-ink-700 sm:mt-1.5 sm:flex-1 sm:leading-relaxed">{s.summary}</p>
-          <span className="mt-3 hidden items-center gap-2 text-[0.95rem] sm:inline-flex font-semibold text-ink-800">
-            <span className="link-underline">Find out more</span>
-            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-          </span>
-        </div>
+      <Link to={servicePath(s.slug)} className="picture-card group aspect-square sm:aspect-[4/3]">
+        <Photo slot={s.photo} className="h-full w-full transition-transform duration-700 group-hover:scale-[1.04]" imgClassName="object-[50%_30%]" />
+        {wide && <Footage slot={s.photo} paused={paused} />}
+        <span className="picture-card-words">
+          <Tag className="text-lg leading-tight !text-cream-50 sm:text-3xl">{s.name}</Tag>
+          <span className="mt-1.5 hidden text-base leading-snug text-cream-100 sm:block">{s.summary}</span>
+        </span>
       </Link>
       {/* Beside the link, not inside it: a button within a link cannot be reached cleanly by keyboard. */}
-      <FootageToggle slot={s.photo} paused={paused} onToggle={() => setPaused((v) => !v)} className="right-3 top-3 max-sm:hidden" />
+      {wide && <FootageToggle slot={s.photo} paused={paused} onToggle={() => setPaused((v) => !v)} className="right-3 top-3" />}
     </li>
   )
 }

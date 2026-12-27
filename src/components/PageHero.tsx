@@ -1,12 +1,12 @@
 import type { ReactNode } from 'react'
 import Photo from '@/components/Photo'
 import { Reveal } from '@/components/motion-primitives'
-import { PHOTOS, type PhotoKey } from '@/data/photos'
+import type { PhotoKey } from '@/data/photos'
 
 /**
- * Top of every inner page: clears the fixed nav, sets the H1 and a short lead on
- * olive. `photo` runs to the right edge of the screen, or below the words on phones;
- * `aside` puts something else there instead.
+ * Top of every inner page, in the manner of the home page's first screen: a headline,
+ * one short line and at most one button, and `photo` does the rest. `aside` puts
+ * something else there instead.
  * `compact` is the plain, short version for pages people open to get something
  * done (book, contact, register) or to look something up (the policies).
  */
@@ -61,25 +61,23 @@ export default function PageHero({
         />
       )}
       <div
-        className={`container-page grid gap-5 py-5 sm:py-7 ${
-          hasPicture ? 'lg:min-h-[21rem] lg:grid-cols-[1fr_0.8fr] lg:items-center lg:gap-14' : aside ? 'lg:grid-cols-[1.1fr_0.9fr] lg:items-end lg:gap-16' : ''
+        className={`container-page py-5 sm:py-7 ${
+          hasPicture
+            ? 'flex min-h-[min(calc(88svh-60px),36rem)] flex-col lg:min-h-[27rem] lg:justify-center'
+            : `grid gap-5 ${aside ? 'lg:grid-cols-[1.1fr_0.9fr] lg:items-end lg:gap-16' : ''}`
         }`}
       >
-        <Reveal className="max-w-3xl">
+        <Reveal className={hasPicture ? 'flex flex-1 flex-col lg:max-w-[46%] lg:flex-none' : 'max-w-3xl'}>
           {eyebrow && <p className="eyebrow">{eyebrow}</p>}
-          <h1 className={`${eyebrow ? 'mt-1.5' : ''} pb-1 text-[2.32rem] leading-[1.1] sm:text-6xl lg:text-7xl`}>{title}</h1>
-          {intro && <p className="lead mt-3 max-w-[54ch] sm:mt-4">{intro}</p>}
-          {children && <div className="mt-5">{children}</div>}
+          <h1 className={`${eyebrow ? 'mt-1' : ''} pb-1 text-[min(10.4vw,3.25rem)] leading-[1.06] sm:text-6xl lg:text-7xl`}>{title}</h1>
+          {intro && <p className="lead mt-2 max-w-[40ch] font-medium sm:mt-4">{intro}</p>}
+          {children && <div className={hasPicture ? 'hero-action mt-auto flex pt-5 max-sm:justify-center lg:mt-0' : 'mt-5'}>{children}</div>}
         </Reveal>
         {aside && <Reveal delay={0.1}>{aside}</Reveal>}
       </div>
       {hasPicture && (
-        /* The rooms share the band's olive, so their wall can melt into it */
-        <div
-          className={`relative -z-10 aspect-[2/1] sm:aspect-[5/2] lg:absolute lg:bottom-0 lg:right-0 lg:top-0 lg:aspect-auto lg:w-[43%] ${
-            photo && PHOTOS[photo].scene ? 'lg:[mask-image:linear-gradient(90deg,transparent,#000_45%)]' : ''
-          }`}
-        >
+        /* It melts into the band's olive: under the words on phones, beside them on wide screens */
+        <div className="hero-picture absolute inset-x-0 bottom-0 -z-10 h-[63%] lg:inset-y-0 lg:left-auto lg:h-auto lg:w-[56%] lg:[mask-image:linear-gradient(90deg,transparent,#000_45%)]">
           {picture ?? (photo && <Photo slot={photo} priority className="h-full w-full" imgClassName={crop} />)}
         </div>
       )}

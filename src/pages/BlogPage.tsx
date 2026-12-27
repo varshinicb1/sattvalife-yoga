@@ -9,7 +9,7 @@ export default function BlogPage() {
       <PageHero
         eyebrow="Journal"
         title="Yoga tips & wellbeing insights"
-        intro="Simple practices you can use at home and at your desk, from the Sattvalife teachers."
+        intro="Simple practices for home and your desk."
         photo="roomCandles"
         crop="object-[40%_60%]"
       >

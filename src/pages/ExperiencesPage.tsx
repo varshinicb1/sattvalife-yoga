@@ -1,8 +1,10 @@
 import { useId } from 'react'
 import { Link } from 'react-router'
-import { ArrowRight, Check } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
+import Folds from '@/components/Folds'
+import TickList from '@/components/TickList'
 import PageHero from '@/components/PageHero'
-import { Reveal, SectionHeading } from '@/components/motion-primitives'
+import { SectionHeading } from '@/components/motion-primitives'
 import { ContactForm, EnquirySection } from '@/sections/Contact'
 import { OtherServices } from '@/sections/Services'
 import {
@@ -73,7 +75,7 @@ export default function ExperiencesPage() {
       <PageHero
         eyebrow="Bespoke special occasion experiences"
         title="Celebrate with something calmer"
-        intro="Baby showers, birthdays, pre-wedding celebrations, wellness days and gatherings, hosted as a wellness experience your guests will remember. We come to you, across Leicestershire, London and UK wide, and curate the day around your group."
+        intro="A wellness experience your guests will remember, curated around your group."
         photo="roomTable"
         crop="object-[60%_70%]"
       >
@@ -83,50 +85,29 @@ export default function ExperiencesPage() {
         </Link>
       </PageHero>
 
-      {/* Occasions */}
       <section className="section-y">
-        <div className="container-page grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4 lg:gap-5">
-          {CELEBRATION_OCCASIONS.map((o, i) => (
-            <Reveal key={o.title} delay={i * 0.06}>
-              <article className="panel card-pad h-full">
-                <h2 className="text-3xl">{o.title}</h2>
-                <p className="mt-1.5 text-base leading-relaxed text-ink-700">{o.text}</p>
-              </article>
-            </Reveal>
-          ))}
+        <div className="container-page">
+          <Folds openFirst columns="lg:grid-cols-4" items={CELEBRATION_OCCASIONS.map((o) => ({ title: o.title, content: <p className="text-base leading-relaxed text-ink-700">{o.text}</p> }))} />
         </div>
       </section>
 
-      {/* What we bring */}
       <section className="section-y">
         <div className="container-page">
-          <SectionHeading
-            title="Build your session"
-            intro="Mix movement, stillness and something to share. Every event is put together with you, so nothing here is a fixed package."
-          />
-          <div className="section-body grid gap-3 sm:gap-4 lg:grid-cols-3 lg:gap-5">
-            {CELEBRATION_MENU.map((group, i) => (
-              <Reveal key={group.group} delay={i * 0.08}>
-                <article className="panel card-pad h-full">
-                  <h3 className="text-2xl">{group.group}</h3>
-                  <p className="mt-1 text-base text-ink-700">{group.note}</p>
-                  <ul className="mt-3 space-y-2">
-                    {group.items.map((item) => (
-                      <li key={item} className="flex gap-3 text-base text-ink-900">
-                        <Check className="mt-1 h-4 w-4 shrink-0 text-amber-600" strokeWidth={2.2} />
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-                </article>
-              </Reveal>
-            ))}
+          <SectionHeading title="Build your session" intro="Mix movement, stillness and something to share." />
+          <div className="section-body">
+            <Folds
+              as="h3"
+              items={CELEBRATION_MENU.map((group) => ({
+                title: group.group,
+                content: (
+                  <>
+                    <p className="text-base text-ink-700">{group.note}</p>
+                    <TickList items={group.items} className="mt-3" />
+                  </>
+                ),
+              }))}
+            />
           </div>
-          <Reveal className="mt-5">
-            <p className="text-base text-ink-700">
-              Tell us the occasion and roughly how long you have, and we will suggest a shape for the session, then send a quote.
-            </p>
-          </Reveal>
         </div>
       </section>
 
@@ -134,16 +115,11 @@ export default function ExperiencesPage() {
       <EnquirySection
         id="enquire"
         title="Tell us about your event"
-        text="Every celebration is quoted individually, because they are all different. Share a few details and we will come back with ideas, availability and a price. No obligation."
+        text="We will come back with ideas, availability and a price. No obligation."
         aside={
-          <ul className="space-y-1.5 text-base text-ink-700">
-            {['We come to you, at home or a venue of your choice', 'Adapted for every guest, including complete beginners', 'We confirm what we bring and what the venue needs'].map((t) => (
-              <li key={t} className="flex gap-3">
-                <Check className="mt-1.5 h-4 w-4 shrink-0 text-forest-600" strokeWidth={2.2} />
-                {t}
-              </li>
-            ))}
-          </ul>
+          <TickList
+            items={['We come to you, at home or a venue of your choice, across Leicestershire, London and UK wide', 'We confirm what we bring and what the venue needs', 'Adapted for every guest, including complete beginners', 'Put together with you: nothing here is a fixed package']}
+          />
         }
         form={
           <ContactForm

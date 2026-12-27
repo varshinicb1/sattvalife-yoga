@@ -196,6 +196,35 @@
     @apply outline outline-2 outline-offset-2 outline-amber-600;
   }
 
+  /* A photograph that is a link, with a few words on its shaded foot */
+  .picture-card {
+    @apply relative isolate block overflow-hidden rounded bg-forest-800;
+  }
+  .picture-card-words {
+    @apply absolute inset-x-0 bottom-0 p-3.5 pt-16 sm:p-6 sm:pt-28;
+    background: linear-gradient(180deg, transparent, rgb(24 27 13 / 0.62) 42%, rgb(24 27 13 / 0.9));
+  }
+
+  /* A capsule of names: one is chosen, its text is shown underneath (Tabs.tsx) */
+  .tab-bar {
+    @apply flex rounded-full border border-forest-900/10 bg-forest-900/[0.07] p-1;
+  }
+  .tab-bar button {
+    @apply min-h-11 flex-1 rounded-full px-2 text-[0.95rem] font-semibold text-ink-700 transition-colors duration-200 sm:px-5 sm:text-base;
+  }
+  .tab-bar button[aria-selected='true'] {
+    @apply bg-white text-ink-900 shadow-[0_1px_4px_rgb(60_44_16/0.22)];
+  }
+  .on-dark .tab-bar {
+    @apply border-white/20 bg-white/[0.12];
+  }
+  .on-dark .tab-bar button {
+    @apply text-cream-50;
+  }
+  .on-dark .tab-bar button[aria-selected='true'] {
+    @apply bg-cream-50 text-ink-900;
+  }
+
   .link-underline {
     @apply underline decoration-amber-400/70 decoration-1 underline-offset-4 transition-colors hover:decoration-amber-600;
   }
@@ -319,6 +348,21 @@
   }
   .on-dark .btn-outline {
     @apply border-white/30 bg-white/[0.14] text-cream-50 shadow-[inset_0_1px_0_rgb(255_255_255/0.35)] hover:text-ink-950;
+  }
+
+  /* Top of a page: on phones the picture fills the lower part of the first screen and melts
+     into the olive above it, where the words are. The button stands on the picture. */
+  @media (max-width: 1023px) {
+    .hero-picture {
+      -webkit-mask-image: linear-gradient(180deg, transparent 2%, #000 30%);
+      mask-image: linear-gradient(180deg, transparent 2%, #000 30%);
+    }
+    .hero-action .btn-outline {
+      @apply border-white/25 shadow-[inset_0_1px_0_rgb(255_255_255/0.28)];
+      background: linear-gradient(160deg, rgb(52 57 33 / 0.78), rgb(30 33 18 / 0.84));
+      -webkit-backdrop-filter: blur(22px) saturate(1.6);
+      backdrop-filter: blur(22px) saturate(1.6);
+    }
   }
 
   /* ───── Rooms: a whole picture, edge to edge, with words on its wall ───── */

@@ -1,8 +1,10 @@
 import { Link, useParams } from 'react-router'
-import { ArrowRight, Check } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
+import Folds from '@/components/Folds'
 import PageHero from '@/components/PageHero'
-import { Reveal } from '@/components/motion-primitives'
+import TickList from '@/components/TickList'
 import { SERVICES } from '@/data/content'
+import { useWide } from '@/hooks/useWide'
 import { ContactForm, EnquirySection } from '@/sections/Contact'
 import { OtherServices } from '@/sections/Services'
 import NotFoundPage from '@/pages/NotFoundPage'
@@ -10,9 +12,27 @@ import NotFoundPage from '@/pages/NotFoundPage'
 /** One page per service, drawn from SERVICES in content.ts. */
 export default function ServicePage() {
   const { slug } = useParams()
+  const wide = useWide()
   const service = SERVICES.find((s) => s.slug === slug)
   if (!service?.page) return <NotFoundPage />
   const { title, intro, sections, notes, enquiry } = service.page
+  const folds = sections.map((s) => ({
+    title: s.title,
+    content: (
+      <>
+        <p className="text-base leading-relaxed text-ink-700">{s.text}</p>
+        {s.items && <TickList items={s.items} className="mt-3" />}
+        {s.link && (
+          <Link to={s.link.to} className="mt-3 inline-flex items-center gap-2 font-semibold text-ink-800">
+            <span className="link-underline">{s.link.label}</span>
+            <ArrowRight className="h-4 w-4" />
+          </Link>
+        )}
+      </>
+    ),
+  }))
+  // On wide screens the notes stand beside the enquiry form instead
+  if (!wide && notes.length > 0) folds.push({ title: 'Good to know', content: <TickList items={notes} /> })
 
   return (
     <>
@@ -30,48 +50,16 @@ export default function ServicePage() {
       </PageHero>
 
       <section className="section-y">
-        <div className="container-page grid gap-3 sm:gap-4 lg:grid-cols-3 lg:gap-5">
-          {sections.map((s, i) => (
-            <Reveal key={s.title} delay={i * 0.06}>
-              <article className="flex h-full flex-col panel card-pad">
-                <h2 className="text-3xl">{s.title}</h2>
-                <p className="mt-1.5 text-base leading-relaxed text-ink-700">{s.text}</p>
-                {s.items && (
-                  <ul className="mt-3 space-y-2">
-                    {s.items.map((item) => (
-                      <li key={item} className="flex gap-3 text-base text-ink-900">
-                        <Check className="mt-1 h-4 w-4 shrink-0 text-amber-600" strokeWidth={2.2} />
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-                )}
-                {s.link && (
-                  <Link to={s.link.to} className="mt-3 inline-flex items-center gap-2 font-semibold text-ink-800">
-                    <span className="link-underline">{s.link.label}</span>
-                    <ArrowRight className="h-4 w-4" />
-                  </Link>
-                )}
-              </article>
-            </Reveal>
-          ))}
+        <div className="container-page">
+          <Folds openFirst items={folds} />
         </div>
       </section>
 
       <EnquirySection
         id="enquire"
-                title={enquiry.title}
+        title={enquiry.title}
         text={enquiry.text}
-        aside={
-          <ul className="space-y-1.5 text-base text-ink-700">
-            {notes.map((n) => (
-              <li key={n} className="flex gap-3">
-                <Check className="mt-1.5 h-4 w-4 shrink-0 text-forest-600" strokeWidth={2.2} />
-                {n}
-              </li>
-            ))}
-          </ul>
-        }
+        aside={wide && <TickList items={notes} />}
         form={
           <ContactForm
             key={service.slug}

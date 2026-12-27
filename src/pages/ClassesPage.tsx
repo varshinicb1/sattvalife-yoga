@@ -1,10 +1,12 @@
 import { useState } from 'react'
 import { Link } from 'react-router'
-import { CalendarPlus, Check, Plus, Users } from 'lucide-react'
+import { CalendarPlus, Plus } from 'lucide-react'
 import PageHero from '@/components/PageHero'
 import { Reveal, SectionHeading } from '@/components/motion-primitives'
 import { PlanCards, PaymentNote } from '@/sections/Courses'
-import { CLASSES, FAQS, ONLINE, TIMETABLE, type ClassEntry } from '@/data/content'
+import { CLASSES, FAQS, ONLINE, TIMETABLE, UPCOMING, type ClassEntry } from '@/data/content'
+import { Fold } from '@/components/Folds'
+import { useWide } from '@/hooks/useWide'
 import Photo from '@/components/Photo'
 import { PHOTOS } from '@/data/photos'
 import { NextClass } from '@/sections/Timetable'
@@ -13,7 +15,7 @@ import UpcomingClasses from '@/components/UpcomingClasses'
 import CancelledDates from '@/components/CancelledDates'
 import { comingClasses, useClassDates } from '@/lib/classDates'
 import { useCmsContent, whatsappHref } from '@/hooks/useCmsContent'
-import { downloadIcs, formatDuration, formatRange, formatSessionDate, isRunning, relativeDay, venueNote, weekInWords } from '@/lib/schedule'
+import { downloadIcs, formatDuration, formatRange, formatSessionDate, isRunning, venueNote, weekInWords } from '@/lib/schedule'
 
 function ClassRow({ entry, index }: { entry: ClassEntry; index: number }) {
   const venue = TIMETABLE.venues.find((v) => v.id === entry.venueId)!
@@ -24,81 +26,71 @@ function ClassRow({ entry, index }: { entry: ClassEntry; index: number }) {
   /* No empty placeholder panel: the photo column only exists once a real photo does. */
   const hasPhoto = Boolean(PHOTOS[slot].src)
 
+  const wide = useWide()
+
+  const details = (
+    <>
+      <p className="max-w-[56ch] text-base leading-relaxed text-ink-700">{entry.blurb}</p>
+      <dl className="mt-4 grid grid-cols-[6rem_1fr] gap-x-4 gap-y-2.5 text-base sm:grid-cols-[6.5rem_1fr] sm:gap-x-6 [&>dd]:text-ink-900 [&>dt]:text-ink-700">
+        <dt>Next dates</dt>
+        <dd className="font-semibold">
+          {sessions.length > 0
+            ? sessions.map((d) => formatSessionDate(d, { day: 'numeric', month: 'short' })).join(', ')
+            : running ? 'New dates are coming soon' : 'Start date to be confirmed'}
+        </dd>
+        <dt>Level</dt>
+        <dd className="font-semibold">{entry.audience}</dd>
+        <dt>Duration</dt>
+        <dd className="font-semibold">{formatDuration(venue)}</dd>
+        <dt>Availability</dt>
+        <dd>{entry.availability}</dd>
+      </dl>
+      {sessions.length > 0 && (
+        <button type="button" onClick={() => downloadIcs(venue, sessions[0])} className="btn-outline mt-4">
+          <CalendarPlus className="h-4 w-4" strokeWidth={1.8} />
+          Add to calendar
+        </button>
+      )}
+    </>
+  )
+
   return (
     <Reveal delay={index * 0.06}>
-      <article
-        className={`grid overflow-hidden panel  ${
-          hasPhoto ? 'lg:grid-cols-[0.8fr_1.4fr_1fr]' : 'lg:grid-cols-[1.15fr_1fr]'
-        }`}
-      >
+      <article className={`panel grid overflow-hidden ${hasPhoto ? 'lg:grid-cols-[0.8fr_1.2fr_1.2fr]' : 'lg:grid-cols-2'}`}>
         {hasPhoto && <Photo slot={slot} className="w-full lg:h-full" />}
-        <div className="card-pad flex flex-col">
+        <div className="card-pad flex flex-col lg:!p-7">
           <h2 className="text-3xl sm:text-4xl">{entry.name}</h2>
-          <p className="mt-2 max-w-[56ch] text-base leading-relaxed text-ink-700">{entry.blurb}</p>
-          <p className="mt-3 hidden items-center gap-2 self-start sm:inline-flex rounded-full bg-forest-900/[0.045] px-3.5 py-1.5 text-sm font-medium text-ink-700">
-            <Users className="h-4 w-4 text-amber-600" strokeWidth={1.8} />
-            Small group, personal attention
+          <p className="mt-2 text-lg font-semibold text-ink-900">
+            {venue.day}s, {formatRange(venue)}
           </p>
-          <div className="mt-3 text-base sm:rounded sm:bg-forest-900/[0.045] sm:px-4 sm:py-2.5 sm:text-sm text-ink-700">
-            {sessions.length > 0 ? (
-              <p>
-                Next class <span className="font-semibold text-ink-900">{relativeDay(sessions[0])}</span>
-                {sessions.length > 1 && (
-                  <span className="block text-ink-700">
-                    Then {sessions.slice(1).map((d) => formatSessionDate(d, { day: 'numeric', month: 'short' })).join(', ')}
-                  </span>
-                )}
-              </p>
-            ) : (
-              <p>{running ? 'New dates are coming soon.' : 'Start date to be confirmed.'}</p>
-            )}
-            <CancelledDates dates={cancelled} />
-          </div>
+          <p className="text-base text-ink-700">
+            {venue.area}. {venueNote(venue)}
+          </p>
+          <CancelledDates dates={cancelled} />
           {entry.price !== null && (
-            <p className="mt-4 flex items-baseline gap-2.5">
+            <p className="mt-3 flex items-baseline gap-2.5">
               <span className="font-display text-4xl leading-none text-ink-900">£{entry.price}</span>
-              <span className="text-sm text-ink-700">{entry.priceNote}</span>
+              <span className="text-base text-ink-700">{entry.priceNote}</span>
             </p>
           )}
-          <div className="mt-3 grid gap-2.5 sm:flex sm:flex-wrap">
+          <div className="mt-4 grid sm:flex">
             {running ? (
-              <button type="button" onClick={() => openBooking({ courseId: 'dropIn', venueId: venue.id })} className="btn-primary">
+              <button type="button" onClick={() => openBooking({ courseId: 'dropIn', venueId: venue.id })} className="btn-primary btn-lg">
                 Book a Session
               </button>
             ) : (
-              <a href={whatsappHref(settings.whatsappNumber, `Hi! Please let me know when the ${venue.day} class in ${venue.area} starts.`)} target="_blank" rel="noreferrer" className="btn-outline">
+              <a href={whatsappHref(settings.whatsappNumber, `Hi! Please let me know when the ${venue.day} class in ${venue.area} starts.`)} target="_blank" rel="noreferrer" className="btn-outline btn-lg">
                 Ask about {venue.day}s
               </a>
             )}
-            {sessions.length > 0 && (
-              <button type="button" onClick={() => downloadIcs(venue, sessions[0])} className="btn-outline">
-                <CalendarPlus className="h-4 w-4" strokeWidth={1.8} />
-                Add to calendar
-              </button>
-            )}
           </div>
+          {!wide && (
+            <Fold as="h3" title="About this class" className="-mb-2 mt-1.5">
+              {details}
+            </Fold>
+          )}
         </div>
-
-        <div className="card-pad border-t border-forest-900/[0.07] lg:flex lg:items-center lg:border-l lg:border-t-0 lg:!px-8">
-          {/* Label beside answer at every width, so the answers line up and no row is half empty. */}
-          <dl className="grid grid-cols-[6rem_1fr] gap-x-4 gap-y-2.5 text-base sm:grid-cols-[6.5rem_1fr] sm:gap-x-6 lg:gap-y-3.5 [&>dt]:text-ink-700 [&>dd]:text-ink-900">
-            <dt>When</dt>
-            <dd className="font-semibold">
-              {venue.day}s, {formatRange(venue)}
-            </dd>
-            <dt>Where</dt>
-            <dd>
-              <span className="font-semibold">{venue.area}</span>
-              <span className="block text-sm text-ink-700">{venueNote(venue)}</span>
-            </dd>
-            <dt>Level</dt>
-            <dd className="font-semibold">{entry.audience}</dd>
-            <dt>Duration</dt>
-            <dd className="font-semibold">{formatDuration(venue)}</dd>
-            <dt>Availability</dt>
-            <dd>{entry.availability}</dd>
-          </dl>
-        </div>
+        {wide && <div className="border-l border-forest-900/[0.07] p-7">{details}</div>}
       </article>
     </Reveal>
   )
@@ -106,6 +98,7 @@ function ClassRow({ entry, index }: { entry: ClassEntry; index: number }) {
 
 export default function ClassesPage() {
   const [filter, setFilter] = useState('All')
+  const wide = useWide()
   const filters = ['All', ...new Set(TIMETABLE.venues.map((v) => v.area)), 'Online']
   const shown = CLASSES.filter((c) => {
     if (filter === 'All') return true
@@ -118,7 +111,7 @@ export default function ClassesPage() {
       <PageHero
         eyebrow="Book a Session"
         title="Yoga that fits your week"
-        intro={`${weekInWords(TIMETABLE.venues)} Small groups and personal attention for every body. See the next date and book in under a minute.`}
+        intro={weekInWords(TIMETABLE.venues)}
         aside={<NextClass />}
       />
 
@@ -146,29 +139,46 @@ export default function ClassesPage() {
             </div>
           )}
 
-          {filter !== 'Online' && (
-            <Reveal className="mt-4">
-              <div id="upcoming" className="scroll-mt-28">
-                <UpcomingClasses />
+          {/* Both ask for an email, so on phones they wait behind their titles */}
+          <div className={shown.length > 0 ? 'mt-4' : ''}>
+            {wide ? (
+              <div className="grid gap-4">
+                {filter !== 'Online' && (
+                  <div id="upcoming" className="scroll-mt-28">
+                    <UpcomingClasses />
+                  </div>
+                )}
+                {(filter === 'All' || filter === 'Online') && (
+                  <div id="online" className="scroll-mt-28">
+                    <UpcomingClasses copy={ONLINE} />
+                  </div>
+                )}
               </div>
-            </Reveal>
-          )}
-
-          {(filter === 'All' || filter === 'Online') && (
-            <div id="online" className={`scroll-mt-28 ${filter === 'Online' ? '' : 'mt-4'}`}>
-              <UpcomingClasses copy={ONLINE} />
-            </div>
-          )}
+            ) : (
+              <div className="panel rule-metal-rows divide-y px-4 sm:px-5">
+                {filter !== 'Online' && (
+                  <Fold id="upcoming" title={UPCOMING.title}>
+                    <UpcomingClasses plain />
+                  </Fold>
+                )}
+                {(filter === 'All' || filter === 'Online') && (
+                  <Fold key={filter} id="online" title={ONLINE.title} open={filter === 'Online'}>
+                    <UpcomingClasses copy={ONLINE} plain />
+                  </Fold>
+                )}
+              </div>
+            )}
+          </div>
 
           <Reveal className="mt-4">
-            <p className="panel card-pad text-base text-ink-700">
-              New to Sattvalife? Please fill in the{' '}
+            <p className="text-base text-ink-700">
+              First time?{' '}
               <Link to="/registration" className="link-underline font-semibold">
-                short registration and health form
-              </Link>{' '}
-              before your first class. For private, couples and group sessions,{' '}
+                Fill in the health form
+              </Link>
+              . Private or group session?{' '}
               <Link to="/services" className="link-underline font-semibold">
-                see all our services
+                See our services
               </Link>
               .
             </p>
@@ -178,7 +188,7 @@ export default function ClassesPage() {
 
       <section className="section-y">
         <div className="container-page">
-          <SectionHeading title="Ways to pay" intro="Drop in whenever it suits you, or practise every week with Monthly Flow and cancel any time." />
+          <SectionHeading title="Ways to pay" intro="Drop in, or practise every week. Cancel any time." />
           <div className="section-body">
             <PlanCards />
           </div>
@@ -188,14 +198,7 @@ export default function ClassesPage() {
 
       <section className="section-y" id="faq">
         <div className="container-page">
-          <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-            <SectionHeading title="Good to know" intro="Anything else? Message us on WhatsApp and we will get back to you." />
-            <Reveal className="shrink-0">
-              <Link to="/contact" className="btn-outline">
-                Contact us
-              </Link>
-            </Reveal>
-          </div>
+          <SectionHeading title="Good to know" />
           <Reveal delay={0.1} className="section-body">
             <div className="grid border-t border-forest-900/[0.08] lg:grid-cols-2 lg:gap-x-12">
               {FAQS.map((f) => (
@@ -212,14 +215,6 @@ export default function ClassesPage() {
         </div>
       </section>
 
-      <section className="band-y">
-        <div className="container-page flex flex-wrap items-center justify-center gap-x-10 gap-y-4 text-center">
-          <p className="max-w-none text-base sm:text-lg text-ink-700">
-            <Check className="mr-2 inline h-5 w-5 text-amber-600" strokeWidth={2.2} />
-            Mats and props provided. Just bring water and clothes you can move in.
-          </p>
-        </div>
-      </section>
     </>
   )
 }

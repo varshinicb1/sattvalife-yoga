@@ -11,7 +11,7 @@ export default function TeachersPage() {
       <PageHero
         eyebrow="About us"
         title="Who we are & what we stand for"
-        intro="Sattvalife was founded to share yoga as it changed our own lives: gently, personally, and with room for every body."
+        intro="Yoga shared as it changed our own lives: gently, personally, with room for every body."
         photo="serviceWomen"
         crop="object-[50%_8%]"
       />

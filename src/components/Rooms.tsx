@@ -6,12 +6,12 @@ import { PHOTOS, type PhotoKey } from '@/data/photos'
 import { ring } from '@/lib/bowl'
 
 /**
- * Rooms: a picture from edge to edge with words on its wall. The words
- * stand on smoked glass, so the veil only settles the top of the picture. A photograph the studio puts in
- * instead has no plain wall, so it gets an even, darker veil.
+ * Rooms: a picture from edge to edge with words on its wall. Like the first
+ * screen: a headline, one line and one button, on a veil that shades the wall only. A photograph
+ * the studio puts in instead has no plain wall, so it gets an even, darker veil.
  */
 const VEILS = {
-  sound: 'bg-[linear-gradient(180deg,rgb(28_30_14/0.45),transparent_60%)]',
+  sound: 'bg-[linear-gradient(180deg,rgb(28_31_16/0.78),rgb(28_31_16/0.5)_38%,transparent_64%)]',
 }
 
 /** The same picture in its other light, laid over the first. Fill a `relative` parent. */
@@ -36,7 +36,7 @@ function Room({ slot, veil, crop, label, picture, children }: {
   children: ReactNode
 }) {
   return (
-    <section aria-label={label} className="room section-y min-h-[30rem] sm:min-h-[32rem] lg:min-h-[36rem]">
+    <section aria-label={label} className="room section-y min-h-[36rem] lg:min-h-[38rem]">
       {picture ?? <Photo slot={slot} className="room-picture" imgClassName={crop} />}
       <div aria-hidden="true" className={`room-veil pointer-events-none ${PHOTOS[slot].scene ? VEILS[veil] : 'bg-forest-900/75'}`} />
       {/* Taps beside the words must reach the picture */}
@@ -97,10 +97,10 @@ export function SoundRoom() {
         )
       }
     >
-      <Reveal className="glass-dark card-pad max-w-lg rounded">
-        <h2 className="text-4xl leading-[1.12] sm:text-5xl lg:text-6xl">{title}</h2>
-        <p className="lead mt-3 max-w-[42ch]">{text}</p>
-        <button type="button" onClick={() => strike(0)} className="btn-ghost-light btn-lg mt-5">
+      <Reveal>
+        <h2 className="max-w-[10ch] text-[min(11.2vw,3.5rem)] leading-[1.05] sm:text-6xl lg:text-7xl">{title}</h2>
+        <p className="mt-3 max-w-[26ch] text-lg font-semibold leading-snug text-gold-pale sm:text-2xl">{text}</p>
+        <button type="button" onClick={() => strike(0)} className="glass-dark btn mt-5 text-cream-50">
           {cta}
         </button>
       </Reveal>

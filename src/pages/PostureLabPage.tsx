@@ -252,6 +252,7 @@ export default function PostureLabPage() {
       const nobody = analyzePosture([])
       analysisRef.current = nobody
       setUiAnalysis(nobody)
+      coach.tip(nobody.cues[0])
       return
     }
 

@@ -253,11 +253,12 @@ function measure(keypoints: Keypoint[]) {
   const angle = (a?: Point, b?: Point, c?: Point) => (a && b && c ? calculateAngle(a, b, c) : undefined)
   const up = (a?: Point, b?: Point) => (a && b ? (b.y - a.y) / torso : undefined)
   const apart = (a?: Point, b?: Point) => (a && b ? Math.abs(a.x - b.x) / torso : undefined)
+  const between = (a?: Point, b?: Point) => (a && b ? Math.hypot(a.x - b.x, a.y - b.y) / torso : undefined)
   /** How far a left-right pair is from level, in degrees. Only meaningful facing the camera. */
   const tilt = (l?: Point, r?: Point) => (l && r ? (Math.atan2(Math.abs(l.y - r.y), Math.abs(l.x - r.x)) * 180) / Math.PI : undefined)
 
   return {
-    shoulder, elbow, wrist, hip, knee, ankle, midShoulder, midHip, up, apart,
+    shoulder, elbow, wrist, hip, knee, ankle, midShoulder, midHip, up, apart, between,
     midAnkle: middle(ankle.l, ankle.r)!,
     kneeAngle: { l: angle(hip.l, knee.l, ankle.l), r: angle(hip.r, knee.r, ankle.r) },
     elbowAngle: { l: angle(shoulder.l, elbow.l, wrist.l), r: angle(shoulder.r, elbow.r, wrist.r) },
@@ -290,6 +291,9 @@ const bent = (b: Body): { front?: number; back?: number } => {
   return { front, back }
 }
 const levelShoulders = (b: Body, weight: number): Check => ({ score: atMost(b.shoulderTilt, 7, 8), weight, cue: 'Level your shoulders and let them relax.', joint: 'shoulders' })
+/** An arm the camera cannot make out is not an arm held wrongly: say so instead of correcting it. */
+const armsCue = (b: Body, cue: string) =>
+  b.elbow.l && b.elbow.r && b.wrist.l && b.wrist.r ? cue : 'Move to where the camera can see both of your arms.'
 /** Both wrists compared with their own shoulders; the lower arm decides. */
 const armsUp = (b: Body) => lowest(seen(b.up(b.wrist.l, b.shoulder.l), b.up(b.wrist.r, b.shoulder.r)))
 
@@ -332,20 +336,28 @@ const CHECKS: Record<string, (b: Body) => Check[]> = {
     return [
       { key: true, weight: 30, score: within(bent(b).front, 80, 120, 20), cue: 'Bend your front knee closer to a right angle, above your ankle.', joint: 'knees' },
       { key: true, weight: 20, score: Math.min(atLeast(bent(b).back, 158, 15), atLeast(b.feetApart, 1.3, 0.4)), cue: 'Step your feet wide and keep your back leg straight.', joint: 'knees' },
-      { key: true, weight: 30, score: bothArms * Math.min(atMost(offLevel, 0.22, 0.25), atLeast(lowest(seen(b.elbowAngle.l, b.elbowAngle.r)), 150, 20)), cue: 'Hold both arms out straight, level with your shoulders.', joint: 'shoulders' },
+      { key: true, weight: 30, score: bothArms * Math.min(atMost(offLevel, 0.22, 0.25), atLeast(lowest(seen(b.elbowAngle.l, b.elbowAngle.r)), 150, 20)), cue: armsCue(b, 'Hold both arms out straight, level with your shoulders.'), joint: 'shoulders' },
       { weight: 20, score: atMost(b.lean, 10, 12), cue: 'Keep your upper body in the middle, not leaning over your front leg.', joint: 'hips' },
     ]
   },
 
-  trikonasana: (b) => [
-    { key: true, weight: 35, score: within(b.lean, 45, 110, 20), cue: 'Reach sideways over your front leg.', joint: 'hips' },
-    { key: true, weight: 20, score: atLeast(b.feetApart, 1.1, 0.4), cue: 'Step your feet wide apart.' },
-    { weight: 20, score: atLeast(lowest(seen(b.kneeAngle.l, b.kneeAngle.r)), 160, 15), cue: 'Straighten both legs, without locking your knees.', joint: 'knees' },
-    { weight: 25, score: atLeast(b.wrist.l && b.wrist.r ? Math.abs(b.up(b.wrist.l, b.wrist.r)!) : undefined, 1.2, 0.5), cue: 'Reach one arm down and the other straight up to the ceiling.', joint: 'shoulders' },
-  ],
+  trikonasana: (b) => {
+    // The lower arm hangs in front of the front leg, and the model then takes the
+    // elbow or wrist for the knee, or loses the ankle behind the hand. A knee found
+    // on the arm says nothing about the leg; a hidden foot is where the hand is.
+    const onArm = (knee?: Point) => [b.elbow.l, b.elbow.r, b.wrist.l, b.wrist.r].some((p) => (b.between(knee, p) ?? 1) < 0.45)
+    const knees = seen(onArm(b.knee.l) ? undefined : b.kneeAngle.l, onArm(b.knee.r) ? undefined : b.kneeAngle.r)
+    const lowerHand = b.wrist.l && b.wrist.r ? (b.wrist.l.y > b.wrist.r.y ? b.wrist.l : b.wrist.r) : undefined
+    return [
+      { key: true, weight: 35, score: within(b.lean, 45, 110, 20), cue: 'Reach sideways over your front leg.', joint: 'hips' },
+      { key: true, weight: 20, score: atLeast(b.feetApart ?? b.apart(b.ankle.l ?? b.ankle.r, lowerHand), 1.1, 0.4), cue: 'Step your feet wide apart.' },
+      { weight: 20, score: knees.length ? atLeast(lowest(knees), 160, 15) : 1, cue: 'Straighten both legs, without locking your knees.', joint: 'knees' },
+      { weight: 25, score: atLeast(b.wrist.l && b.wrist.r ? Math.abs(b.up(b.wrist.l, b.wrist.r)!) : undefined, 1.2, 0.5), cue: armsCue(b, 'Reach one arm down and the other straight up to the ceiling.'), joint: 'shoulders' },
+    ]
+  },
 
   utkatasana: (b) => [
-    { key: true, weight: 45, score: within(mean(seen(b.kneeAngle.l, b.kneeAngle.r)), 80, 140, 18), cue: 'Bend your knees and sink your hips back, as if into a chair.', joint: 'knees' },
+    { key: true, weight: 45, score: Math.min(...[lowest, highest].map((of) => within(of(seen(b.kneeAngle.l, b.kneeAngle.r)), 80, 140, 18))), cue: 'Bend your knees and sink your hips back, as if into a chair.', joint: 'knees' },
     { key: true, weight: 25, score: atLeast(armsUp(b), 0.45, 0.4), cue: 'Raise your arms, shoulder-width apart.' },
     { weight: 15, score: within(b.lean, 5, 50, 15), cue: 'Lift your chest and keep your back long.', joint: 'hips' },
     { key: true, weight: 15, score: atMost(b.feetApart, 0.7, 0.4), cue: 'Bring your feet closer together.' },
@@ -357,7 +369,7 @@ const CHECKS: Record<string, (b: Body) => Check[]> = {
     return [
       { key: true, weight: 35, score: within(highest(seen(b.kneeAngle.l, b.kneeAngle.r)), 75, 135, 18), cue: 'Sink your hips lower, with your knees pointing the same way as your toes.', joint: 'knees' },
       { key: true, weight: 20, score: atLeast(b.feetApart, 1.2, 0.4), cue: 'Step your feet wide apart and turn your toes out.' },
-      { weight: 30, score: elbows.length < 2 ? 0 : Math.min(within(lowest(elbows), 70, 115, 25), within(highest(elbows), 65, 115, 25), atLeast(handsAboveElbows, 0.2, 0.3)), cue: 'Hold your arms up like goalposts, elbows at a right angle.', joint: 'shoulders' },
+      { weight: 30, score: elbows.length < 2 ? 0 : Math.min(within(lowest(elbows), 70, 115, 25), within(highest(elbows), 65, 115, 25), atLeast(handsAboveElbows, 0.2, 0.3)), cue: armsCue(b, 'Hold your arms up like goalposts, elbows at a right angle.'), joint: 'shoulders' },
       { weight: 15, score: atMost(b.lean, 10, 12), cue: 'Lift your chest so your back is upright.', joint: 'hips' },
     ]
   },
@@ -369,8 +381,8 @@ const CHECKS: Record<string, (b: Body) => Check[]> = {
     const lineY = b.midShoulder.y + t * (b.midAnkle.y - b.midShoulder.y)
     const hipsHigh = b.midHip.y < lineY
     return [
-      { key: true, weight: 35, score: Math.min(atLeast(flat, 1.8, 0.5), within(b.up(b.midShoulder, b.midAnkle), -0.2, 1.2, 0.3)), cue: 'Come onto your hands and toes, side-on to the camera.' },
-      { key: true, weight: 40, score: atLeast(mean(seen(b.bodyAngle.l, b.bodyAngle.r)), 165, 18), cue: hipsHigh ? 'Lower your hips until your body is one straight line.' : 'Lift your hips until your body is one straight line.', joint: 'hips' },
+      { key: true, weight: 35, score: Math.min(atLeast(flat, 1.8, 0.5), within(b.up(b.midShoulder, b.midAnkle), -0.2, 1.2, 0.3), atLeast(lowest(seen(b.kneeAngle.l, b.kneeAngle.r)), 145, 20)), cue: 'Come onto your hands and toes with both legs straight, side-on to the camera.' },
+      { key: true, weight: 40, score: atLeast(mean(seen(b.bodyAngle.l, b.bodyAngle.r)), 158, 18), cue: hipsHigh ? 'Lower your hips until your body is one straight line.' : 'Lift your hips until your body is one straight line.', joint: 'hips' },
       { key: true, weight: 25, score: Math.min(atLeast(highest(seen(b.elbowAngle.l, b.elbowAngle.r)), 150, 20), atMost(lowest(seen(b.apart(b.wrist.l, b.shoulder.l), b.apart(b.wrist.r, b.shoulder.r))), 0.4, 0.3)), cue: 'Straighten your arms, with your shoulders above your wrists.', joint: 'shoulders' },
     ]
   },
@@ -383,15 +395,17 @@ const CHECKS: Record<string, (b: Body) => Check[]> = {
   ],
 
   bhujangasana: (b) => [
-    { key: true, weight: 35, score: Math.min(atMost(Math.abs(b.up(b.midHip, b.midAnkle) ?? 9), 0.35, 0.25), atLeast(b.apart(b.midHip, b.midAnkle), 1, 0.4)), cue: 'Lie on your front, side-on to the camera, with your hips and feet on the floor.', joint: 'hips' },
+    // The angle at the hips tells lying on the front from sitting with the legs out
+    { key: true, weight: 35, score: Math.min(atMost(Math.abs(b.up(b.midHip, b.midAnkle) ?? 9), 0.35, 0.25), atLeast(b.apart(b.midHip, b.midAnkle), 1, 0.4), atLeast(mean(seen(b.bodyAngle.l, b.bodyAngle.r)), 112, 12), atLeast(lowest(seen(b.kneeAngle.l, b.kneeAngle.r)), 150, 10)), cue: 'Lie on your front, side-on to the camera, with your legs straight and your hips and feet on the floor.', joint: 'hips' },
     { key: true, weight: 40, score: atLeast(b.up(b.midShoulder, b.midHip), 0.35, 0.25), cue: 'Press gently through your hands and lift your chest.', joint: 'shoulders' },
     { weight: 25, score: within(mean(seen(b.elbowAngle.l, b.elbowAngle.r)), 80, 172, 20), cue: 'Keep a small bend in your elbows, close to your ribs.' },
   ],
 
   sukhasana: (b) => [
     { key: true, weight: 40, score: atMost(b.up(b.midHip, b.midAnkle), 0.65, 0.3), cue: 'Sit down on the floor with your legs crossed.', joint: 'hips' },
-    { key: true, weight: 35, score: atMost(b.lean, 8, 10), cue: 'Sit tall, with your shoulders above your hips.', joint: 'hips' },
-    levelShoulders(b, 25),
+    { key: true, weight: 20, score: Math.min(1, ...seen(b.kneeAngle.l, b.kneeAngle.r).map((a) => atMost(a, 100, 25)), ...seen(b.up(b.knee.l, b.midHip), b.up(b.knee.r, b.midHip)).map((u) => within(u, -0.65, 0.35, 0.15))), cue: 'Cross your legs and let your knees drop out to the sides.', joint: 'knees' },
+    { key: true, weight: 25, score: atMost(b.lean, 8, 10), cue: 'Sit tall, with your shoulders above your hips.', joint: 'hips' },
+    levelShoulders(b, 15),
   ],
 }
 

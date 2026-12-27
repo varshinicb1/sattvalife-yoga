@@ -96,26 +96,31 @@ export function drawSkeleton(
   const drawAngleTag = (kp?: poseDetection.Keypoint, angle?: number) => {
     if (!kp || !angle || (kp.score ?? 0) < confidenceThreshold) return;
     
+    // The picture is shown as a mirror (camera-view.tsx), so turn the tag back round to be
+    // read, and size it for the screen rather than for the camera's pixels.
+    const size = Math.max(canvas.width / (canvas.clientWidth || canvas.width), canvas.height / (canvas.clientHeight || canvas.height));
+    ctx.save();
+    ctx.translate(kp.x, kp.y);
+    ctx.scale(-size, size);
+
     const text = `${angle}°`;
     ctx.font = 'bold 12px sans-serif';
-    const textMetrics = ctx.measureText(text);
     const padding = 4;
-    const bgW = textMetrics.width + padding * 2;
+    const bgW = ctx.measureText(text).width + padding * 2;
     const bgH = 18;
-    const posX = kp.x + 12;
-    const posY = kp.y - 8;
 
     ctx.fillStyle = 'rgba(26, 26, 24, 0.75)';
     ctx.beginPath();
     if (typeof ctx.roundRect === 'function') {
-      ctx.roundRect(posX, posY - 14, bgW, bgH, 4);
+      ctx.roundRect(12, -22, bgW, bgH, 4);
     } else {
-      ctx.rect(posX, posY - 14, bgW, bgH);
+      ctx.rect(12, -22, bgW, bgH);
     }
     ctx.fill();
 
     ctx.fillStyle = '#FFFFFF';
-    ctx.fillText(text, posX + padding, posY);
+    ctx.fillText(text, 12 + padding, -9);
+    ctx.restore();
   };
 
   const leftKnee = kpMap.left_knee || kpMap.leftKnee;

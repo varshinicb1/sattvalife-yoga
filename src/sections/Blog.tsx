@@ -55,22 +55,20 @@ export function JournalList({ posts }: { posts: BlogPost[] }) {
   )
 }
 
-/** Home: the three newest articles, including any the studio adds in the admin app. */
+/** Home: the newest articles as pictures with a title: one on phones, three on wide screens. */
 export function JournalTeaser() {
   const { blogPosts } = useCmsContent()
   return (
-    <ul className="section-body max-md:panel max-md:rule-metal-rows max-md:divide-y max-md:px-3 md:grid md:grid-cols-3 md:gap-5">
+    <ul className="section-body grid gap-5 md:grid-cols-3">
       {blogPosts.slice(0, 3).map((post, i) => (
-        <li key={post.slug}>
-          <Reveal delay={i * 0.06} className="h-full">
-            <Link to={`/blog/${post.slug}`} className="group grid h-full grid-cols-[5rem_1fr] items-center gap-4 py-3 md:panel md:block md:p-3">
-              <div className="overflow-hidden rounded-xl bg-cream-200">
-                <img src={post.image} alt="" loading="lazy" className="block aspect-square w-full object-cover object-[50%_30%] transition-transform duration-700 group-hover:scale-[1.03] md:aspect-[16/10]" />
-              </div>
-              <div className="md:mt-3">
-                <h3 className="text-lg leading-snug group-hover:text-ink-600 sm:text-xl">{post.title}</h3>
-                <p className="mt-1 text-sm text-ink-700">{readingMinutes(post)} min read</p>
-              </div>
+        <li key={post.slug} className={i > 0 ? 'max-md:hidden' : ''}>
+          <Reveal delay={i * 0.06}>
+            <Link to={`/blog/${post.slug}`} className="picture-card group aspect-[1/1] md:aspect-[4/5] lg:aspect-[4/3]">
+              <img src={post.image} alt="" loading="lazy" className="h-full w-full object-cover object-[50%_30%] transition-transform duration-700 group-hover:scale-[1.03]" />
+              <span className="picture-card-words">
+                <h3 className="text-2xl leading-tight !text-cream-50">{post.title}</h3>
+                <span className="mt-1.5 block text-base text-cream-100">{readingMinutes(post)} min read</span>
+              </span>
             </Link>
           </Reveal>
         </li>

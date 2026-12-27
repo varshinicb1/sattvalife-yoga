@@ -75,3 +75,15 @@ test('the menu bar fits at every width, down to the last button', async ({ page 
     await expect(header.getByText('Book a Session', { exact: true }).first()).toBeInViewport({ ratio: 1 })
   }
 })
+
+test('details folded on phones are still on the page, and a link to one opens it', async ({ page }) => {
+  await page.goto('/classes#online')
+  await expect(page.getByText('Live online yoga, breathwork and meditation').first()).toBeVisible()
+
+  await page.goto('/')
+  const story = page.getByRole('tablist').first()
+  for (const name of ['Meaning', 'Story', 'Purpose', 'Philosophy']) {
+    await story.getByRole('tab', { name }).click()
+    await expect(page.locator('[role=tabpanel]:visible').first()).toHaveAccessibleName(name)
+  }
+})

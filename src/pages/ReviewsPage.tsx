@@ -8,7 +8,7 @@ export default function ReviewsPage() {
       <PageHero
         eyebrow="Reviews"
         title="Kind words from our students"
-        intro="From first-timers to busy office teams, here is what people say after class. Every review below was left on Google."
+        intro="Every review here was left on Google."
         aside={<RatingSummary />}
       />
       <section className="section-y">

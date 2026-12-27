@@ -1,11 +1,13 @@
+import { readFileSync } from 'node:fs'
 import { expect, test, type Page } from '@playwright/test'
 import { analyzePosture, ASANA_LIBRARY, HOLD_SCORE } from '../src/components/posture-lab/pose-analysis'
 import { isPostureLabOpen } from '../src/config'
 
 /**
  * Posture corrections are checked with drawn stick figures, and the voice with a
- * stand-in for the browser's speech engine. Neither replaces trying it with a
- * person in front of a real camera.
+ * stand-in for the browser's speech engine. The scoring is also checked with the
+ * joints that the pose model found in photos of real people. None of this replaces
+ * trying it with a person in front of a real camera.
  */
 
 type Figure = Record<string, [number, number]>
@@ -38,6 +40,31 @@ const GOOD: Record<string, Figure> = {
 
 const keypoints = (f: Figure, { torso = 100, hide = [] as string[] } = {}) =>
   Object.entries(f).map(([name, [x, y]]) => ({ name, x: 400 + x * torso, y: 350 - y * torso, score: hide.includes(name) ? 0.1 : 0.9 }))
+
+/**
+ * Joints the pose model found in free stock photos of people, run through the
+ * Posture Lab as its camera (2026-12-27). `shows` is the pose in the photo, or null
+ * for something that is none of the poses. The numbers are photo ids on pexels.com.
+ * No photo of Goddess Pose with the arms up was found, so it is missing here.
+ */
+const REAL = JSON.parse(readFileSync(new URL('./fixtures/real-poses.json', import.meta.url), 'utf8')) as {
+  joints: string[]
+  photos: { photo: string; shows: string | null; note?: string; joints: [number, number, number][] }[]
+}
+
+test('an arm the camera cannot see is not called wrong', () => {
+  const [cue] = analyzePosture(keypoints(GOOD.virabhadrasana2, { hide: ['left_elbow', 'left_wrist'] }), 'virabhadrasana2').cues
+  expect(cue).toBe('Move to where the camera can see both of your arms.')
+})
+
+test('real people doing a pose are recognised, and other positions do not pass for it', () => {
+  for (const { photo, shows, note, joints } of REAL.photos) {
+    const found = joints.map(([x, y, score], i) => ({ name: REAL.joints[i], x, y, score }))
+    const held = ASANA_LIBRARY.map((a) => a.id).filter((id) => analyzePosture(found, id).score >= HOLD_SCORE)
+    expect(held, `photo ${photo}, ${shows ?? note}`).toEqual(shows ? [shows] : [])
+    if (shows) expect(analyzePosture(found).detectedPose, `photo ${photo}`).toBe(ASANA_LIBRARY.find((a) => a.id === shows)!.name)
+  }
+})
 
 test('every pose in the list is recognised when it is done well, near or far from the camera', () => {
   expect(Object.keys(GOOD).sort()).toEqual(ASANA_LIBRARY.map((a) => a.id).sort())
@@ -170,6 +197,10 @@ test('spoken tips start with the tap, follow the pose, praise the hold and stop 
   await show(page, GOOD.vrikshasana)
   await expect.poll(() => spoken(page)).toContain('Looking good. Hold the pose and breathe smoothly.')
   await expect.poll(() => spoken(page), { timeout: 25_000 }).toContain('Well done! You held Tree Pose for 15 seconds.')
+
+  // Walking out of the picture is worth saying too
+  await show(page, null)
+  await expect.poll(() => spoken(page)).toContain('Step back until the camera can see you from head to feet.')
 
   await page.getByRole('button', { name: /Stop/i }).first().click()
   const count = (await spoken(page)).length

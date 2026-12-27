@@ -8,6 +8,7 @@ import Paragraphs from '@/components/Paragraphs'
 import { ContactForm, EnquirySection } from '@/sections/Contact'
 import { OtherServices } from '@/sections/Services'
 import { CORPORATE, COURSES, REVIEWS } from '@/data/content'
+import { pounds } from '@/lib/booking'
 import { useWide } from '@/hooks/useWide'
 import { openBooking } from '@/lib/bookingStore'
 
@@ -77,10 +78,10 @@ export default function CorporatePage() {
             />
             <h2 className="mt-4 text-4xl leading-[1.12] sm:text-5xl">Healthier, happier teams</h2>
             <p className="mt-1.5 text-lg text-ink-700">
-              <span className="font-semibold text-ink-900">£{plan.price}</span> {plan.unit}, at your workplace or online.
+              <span className="font-semibold text-ink-900">{pounds(plan.price)}</span> {plan.unit}, at your workplace or online.
             </p>
             <button type="button" onClick={() => openBooking({ courseId: 'corporate' })} className="btn-primary btn-lg mt-4 w-full sm:w-auto">
-              Book at £{plan.price} a session
+              Book at {pounds(plan.price)} a session
             </button>
           </Reveal>
           <div className="lg:self-center">

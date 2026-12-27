@@ -66,6 +66,40 @@ test('a new start date, time and price reach the timetable, booking and search m
   await expect(page.locator('input[name="session"][value="wed-2027-01-06"]')).toHaveCount(0)
 })
 
+test('a class with its own price is sold through its own link, or on WhatsApp until it has one', async ({ page }) => {
+  const classes = (paymentLink: string) => CLASSES.map((c) => (c.id === 'wed' ? { ...c, price: 12.5, ownPrice: true, paymentLink } : c))
+  const open = async (paymentLink: string) => {
+    await page.unrouteAll()
+    await stub(page, { site: { content: { ...wedOpen, CLASSES: classes(paymentLink) } }, settings: { stripePaymentLinkDropIn: 'https://buy.stripe.com/madeUpDropIn' } })
+    await page.goto('/classes')
+    await expect(page.getByRole('article').filter({ hasText: 'Thurnby' })).toContainText('£12.50')
+    await page.getByRole('article').filter({ hasText: 'Thurnby' }).getByRole('button', { name: 'Book a Session' }).click()
+  }
+  const sheet = page.getByRole('dialog')
+  let paid = ''
+  await page.route(/buy\.stripe\.com/, (route) => { paid = route.request().url(); return route.fulfill({ body: 'Stripe' }) })
+
+  await open('')
+  await expect(sheet.getByRole('link', { name: /WhatsApp/ }).first()).toBeVisible()
+  await expect(sheet.getByRole('button', { name: /Continue to payment/ })).toHaveCount(0)
+  // Another class in the same sheet keeps the drop-in price and link
+  await sheet.locator('input[name="session"][value^="tue-"]').first().check({ force: true })
+  await expect(sheet.getByRole('button', { name: 'Continue to payment, £12', exact: true })).toBeVisible()
+
+  await open('https://buy.stripe.com/madeUpThurnby')
+  await page.route(/buy\.stripe\.com/, (route) => { paid = route.request().url(); return route.fulfill({ body: 'Stripe' }) })
+  await sheet.getByRole('button', { name: 'Continue to payment, £12.50' }).click()
+  await expect.poll(() => paid).toContain('/madeUpThurnby?client_reference_id=dropin-wed-2027-01-13')
+})
+
+test('nothing that says "coming soon" is left once a class has a start date', async ({ page }) => {
+  const venues = TIMETABLE.venues.map((v) => (v.id === 'wed' ? { ...v, firstDate: '2027-01-13' } : v))
+  await stub(page, { site: { content: { TIMETABLE: { ...TIMETABLE, venues }, CLASSES: CLASSES.map((c) => (c.id === 'wed' ? { ...c, price: 10 } : c)) } } })
+  await page.goto('/classes')
+  await expect(page.getByRole('article').filter({ hasText: 'Thurnby' })).toContainText('13 Jan')
+  await expect(page.locator('main')).not.toContainText(/confirming|to be confirmed|once the start date/i)
+})
+
 test('changes are remembered for the next visit, and undone ones disappear', async ({ page }) => {
   const line = page.getByText('Remembered line')
   await stub(page, { site: { content: { BRAND: { tagline: 'Remembered line' } } } })

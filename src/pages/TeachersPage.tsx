@@ -12,8 +12,8 @@ export default function TeachersPage() {
         eyebrow="About us"
         title="Who we are & what we stand for"
         intro="Yoga shared as it changed our own lives: gently, personally, with room for every body."
-        photo="serviceWomen"
-        crop="object-[50%_8%]"
+        photo="aboutTop"
+        crop="object-[50%_20%]"
       />
 
       <section className="section-y">

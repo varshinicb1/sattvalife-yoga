@@ -44,7 +44,7 @@ The domain is registered at GoDaddy with nameservers on Cloudflare (`aria` / `re
 - `www` → apex: a zone Redirect Rule ("www to apex") sends a 301 to `https://sattvalife.yoga` + path, keeping the query string.
 - "Always Use HTTPS" is on for the zone.
 - `cpanel`, `ftp` and `webmail` used to be CNAMEs to the apex; they now point at `mail.sattvalife.yoga` so they keep reaching the old Bluehost server (162.214.81.12).
-- Mail records (MX, SPF, DKIM, DMARC, `mail`, `autodiscover`, SRV) were not changed. Do not change them or the nameservers without the owner. A drafted fix for mail apps is in [docs/MAIL-DNS.md](docs/MAIL-DNS.md).
+- Mail records (MX, SPF, DKIM, DMARC, `mail`, `autodiscover`, SRV) were not changed in the move. Do not change them or the nameservers without the owner. On 2026-12-26 `mail` was set to DNS only with the owner's yes, so mail apps can connect: [docs/MAIL-DNS.md](docs/MAIL-DNS.md).
 
 Rollback to the old WordPress site: in Cloudflare DNS, change the `sattvalife.yoga` record back to `A 162.214.81.12` (proxied). Keep the Bluehost plan until the new site has been live for a couple of weeks.
 

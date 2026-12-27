@@ -204,6 +204,10 @@ export interface ClassEntry {
   venueId: Venue['id']
   /** null until the studio has set it. */
   price: number | null
+  /** true when the class costs something else than the drop-in plan. It is then sold through its own `paymentLink`. */
+  ownPrice: boolean
+  /** The Stripe link for its own price. Without a live one, the site offers WhatsApp for this class. */
+  paymentLink: string
   priceNote: string
   /** How a place is held. Places left are shown when booking, once the studio sets a limit. */
   availability: string
@@ -220,6 +224,8 @@ export const CLASSES: ClassEntry[] = [
     audience: 'All levels, beginners welcome',
     venueId: 'tue',
     price: 10,
+    ownPrice: false,
+    paymentLink: '',
     priceNote: 'drop in, or included in Monthly Flow',
     availability: 'Small group, drop-in. Book ahead to reserve your mat.',
     photo: 'classTue',
@@ -227,12 +233,14 @@ export const CLASSES: ClassEntry[] = [
   {
     id: 'wed',
     name: 'Wednesday Evening Yoga',
-    blurb: 'A second evening class, this time in Thurnby. We are confirming the start date, venue and price now. Ask us and we will tell you as soon as it opens.',
-    audience: 'To be confirmed',
+    blurb: 'A second evening class, this time in Thurnby.',
+    audience: '',
     venueId: 'wed',
     price: null,
-    priceNote: '',
-    availability: 'Booking opens once the start date is set.',
+    ownPrice: false,
+    paymentLink: '',
+    priceNote: 'drop in, or included in Monthly Flow',
+    availability: 'Book ahead to reserve your mat.',
     photo: 'classWed',
   },
 ]
